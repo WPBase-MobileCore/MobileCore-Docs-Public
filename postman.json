@@ -1,0 +1,2787 @@
+{
+  "info": {
+    "name": "MobileCore HTTP · 授权后逐项运行",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "api",
+      "value": "https://api.mobilecore.win"
+    },
+    {
+      "key": "store",
+      "value": "https://store.wpbase.org"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Discovery",
+      "item": [
+        {
+          "name": "读取服务发现 · GET /.well-known/mobilecore/v1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/.well-known/mobilecore/v1",
+            "description": "匿名公开。只接受预置受信任的 HTTPS 源。 网关无固定配额承诺，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Store",
+      "item": [
+        {
+          "name": "读取下载文件 · GET /Client/{id}/download",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{store}}/Client/11111111-2222-4333-8444-555555555555/download",
+            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。 只接受与元数据一致的长度和摘要。续传仅追加起点匹配的 206，200 重建文件。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "检查下载文件 · HEAD /Client/{id}/download",
+          "request": {
+            "method": "HEAD",
+            "header": [],
+            "url": "{{store}}/Client/11111111-2222-4333-8444-555555555555/download",
+            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。 只接受与元数据一致的长度和摘要。续传仅追加起点匹配的 206，200 重建文件。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取应用 · GET /api/v1/apps",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/apps?page=1&pageSize=24&q=reader",
+            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。q 最多 160 字符，category 最多 80。sort 支持 featured、name、newest、downloads、updated。minSystemVersion 为列表筛选。 默认全局 600 次/60 秒，429 遵守 Retry-After。ETag 与 If-None-Match，304 复用原响应。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取安装身份索引 · GET /api/v1/apps/catalog/identities",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/apps/catalog/identities?page=1",
+            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。每页 200 项，nextPage 为空时结束。在本地匹配 identityName 与 publisher。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取订单 · GET /api/v1/apps/library/orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/apps/library/orders?page=1",
+            "description": "第三方授权。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。 需要 profile.read 和服务端准入的 OAuth 客户端。 每页 20 项，nextPage 为空时结束。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "提交免费获取 · POST /api/v1/apps/{app}/acquire",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/apps/11111111-2222-4333-8444-555555555555/acquire",
+            "description": "第三方授权。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。 需要 profile.read 和服务端准入的 OAuth 客户端。 仅 kind=Free。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"kind\":\"Free\"}"
+            }
+          }
+        },
+        {
+          "name": "读取权益 · GET /api/v1/apps/{app}/ownership",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/apps/11111111-2222-4333-8444-555555555555/ownership",
+            "description": "第三方授权。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。 需要 profile.read 和服务端准入的 OAuth 客户端。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取评价 · GET /api/v1/apps/{app}/reviews",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/apps/11111111-2222-4333-8444-555555555555/reviews?page=1",
+            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。 每页 20 项，nextPage 为空时结束。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "删除我的评价 · DELETE /api/v1/apps/{app}/reviews/mine",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/apps/11111111-2222-4333-8444-555555555555/reviews/mine?revision=11111111-2222-4333-8444-555555555555",
+            "description": "第三方授权。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。 需要 profile.read 和服务端准入的 OAuth 客户端。 仅限本人。stars 为 1–5，text 最多 500 字符、12 个换行。编辑或删除须提交最新 revision。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "提交我的评价 · POST /api/v1/apps/{app}/reviews/mine",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/apps/11111111-2222-4333-8444-555555555555/reviews/mine",
+            "description": "第三方授权。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。 需要 profile.read 和服务端准入的 OAuth 客户端。 仅限本人。stars 为 1–5，text 最多 500 字符、12 个换行。编辑或删除须提交最新 revision。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"stars\":1,\"text\":null,\"revision\":null}"
+            }
+          }
+        },
+        {
+          "name": "提交举报 · POST /api/v1/apps/{app}/reviews/{reviewId}/report",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/apps/11111111-2222-4333-8444-555555555555/reviews/11111111-2222-4333-8444-555555555555/report",
+            "description": "第三方授权。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。 需要 profile.read 和服务端准入的 OAuth 客户端。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"revision\":\"11111111-2222-4333-8444-555555555555\"}"
+            }
+          }
+        },
+        {
+          "name": "读取应用详情 · GET /api/v1/apps/{idOrSlug}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/apps/mobilecore-store",
+            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。设备条件全部省略，或同时传 architecture、systemVersion、deviceFamily。架构不可为 Neutral，系统 Build 必须为正。channel 默认 Stable。 默认全局 600 次/60 秒，429 遵守 Retry-After。ETag 与 If-None-Match，304 复用原响应。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取相关推荐 · GET /api/v1/apps/{id}/related",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/apps/mobilecore-store/related?architecture=Arm&systemVersion=10.0.10586.0&deviceFamily=Windows.Mobile",
+            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。必须提供架构、系统版本和设备系列。最多 8 项。 默认全局 600 次/60 秒，429 遵守 Retry-After。ETag 与 If-None-Match，304 复用原响应。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取版本历史 · GET /api/v1/apps/{id}/versions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/apps/mobilecore-store/versions?page=1&pageSize=12",
+            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。version 精确查询时返回 releases 详情对象，普通分页返回 items。version 非空且最长 100。 默认全局 600 次/60 秒，429 遵守 Retry-After。ETag 与 If-None-Match，304 复用原响应。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取版本历史 · GET /api/v1/apps/{id}/versions/{versionId}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/apps/mobilecore-store/versions/11111111-2222-4333-8444-555555555555",
+            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。compare=true 请求权限差异基线。versionId 是发布记录 UUID。 默认全局 600 次/60 秒，429 遵守 Retry-After。ETag 与 If-None-Match，304 复用原响应。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取分类 · GET /api/v1/categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/categories",
+            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取开发者 · GET /api/v1/developers/{slug}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/developers/example-reader?page=1&pageSize=24",
+            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。 默认全局 600 次/60 秒，429 遵守 Retry-After。ETag 与 If-None-Match，304 复用原响应。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取推荐 · GET /api/v1/featured",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/featured",
+            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。默认 collection=featured，limit 默认 12，按集合处理。 默认全局 600 次/60 秒，429 遵守 Retry-After。ETag 与 If-None-Match，304 复用原响应。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取我的资料 · GET /api/v1/me",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/me",
+            "description": "第三方授权。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。 需要 profile.read 和服务端准入的 OAuth 客户端。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取软件包 · GET /api/v1/packages/{id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/packages/11111111-2222-4333-8444-555555555555",
+            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取依赖解析 · GET /api/v1/packages/{id}/dependencies/{dependencyId}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/packages/11111111-2222-4333-8444-555555555555/dependencies/11111111-2222-4333-8444-555555555555",
+            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。 302 指向可用包，无可信候选时 404。只跟随经验证的 HTTPS 目标。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取依赖框架 · GET /api/v1/packages/{id}/dependencies/{dependencyId}/framework",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/packages/11111111-2222-4333-8444-555555555555/dependencies/11111111-2222-4333-8444-555555555555/framework",
+            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取下载文件 · GET /api/v1/packages/{id}/dependencies/{dependencyId}/framework/{frameworkId}/download",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/packages/11111111-2222-4333-8444-555555555555/dependencies/11111111-2222-4333-8444-555555555555/framework/11111111-2222-4333-8444-555555555555/download",
+            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。 只接受与元数据一致的长度和摘要。续传仅追加起点匹配的 206，200 重建文件。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "检查下载文件 · HEAD /api/v1/packages/{id}/dependencies/{dependencyId}/framework/{frameworkId}/download",
+          "request": {
+            "method": "HEAD",
+            "header": [],
+            "url": "{{api}}/api/v1/packages/11111111-2222-4333-8444-555555555555/dependencies/11111111-2222-4333-8444-555555555555/framework/11111111-2222-4333-8444-555555555555/download",
+            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。 只接受与元数据一致的长度和摘要。续传仅追加起点匹配的 206，200 重建文件。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取下载文件 · GET /api/v1/packages/{id}/download",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/packages/11111111-2222-4333-8444-555555555555/download",
+            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。 只接受与元数据一致的长度和摘要。续传仅追加起点匹配的 206，200 重建文件。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "检查下载文件 · HEAD /api/v1/packages/{id}/download",
+          "request": {
+            "method": "HEAD",
+            "header": [],
+            "url": "{{api}}/api/v1/packages/11111111-2222-4333-8444-555555555555/download",
+            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。 只接受与元数据一致的长度和摘要。续传仅追加起点匹配的 206，200 重建文件。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取更新 · GET /api/v1/updates",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/updates?page=1&pageSize=24",
+            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。 默认全局 600 次/60 秒，429 遵守 Retry-After。ETag 与 If-None-Match，304 复用原响应。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "检查兼容更新 · POST /api/v1/updates/check",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/updates/check",
+            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。只读 POST。1–100 个已安装包，四段版本，Beta 包含 Stable 候选。灰度使用稳定的随机设备 UUID。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"systemVersion\":\"10.0.10586.0\",\"installedPackages\":[{\"identityName\":\"Example.Reader\",\"version\":\"1.0.0.0\",\"architecture\":\"Arm\",\"publisher\":\"CN=Example\"}],\"channel\":\"Stable\",\"deviceFamily\":\"Windows.Mobile\"}"
+            }
+          }
+        },
+        {
+          "name": "读取资源 · GET /assets/{id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/assets/11111111-2222-4333-8444-555555555555",
+            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。 默认全局 600 次/60 秒，429 遵守 Retry-After。私有，最多 300 秒。读取可有限退避重试。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Social",
+      "item": [
+        {
+          "name": "读取屏蔽列表 · GET /api/v1/blocks",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/blocks",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "删除评论 · DELETE /api/v1/comments/{commentId}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/comments/11111111-2222-4333-8444-555555555555",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "读取好友申请 · GET /api/v1/friend-requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/friend-requests",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "删除好友申请 · DELETE /api/v1/friend-requests/{requestId}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/friend-requests/11111111-2222-4333-8444-555555555555",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "提交好友申请 · POST /api/v1/friend-requests/{requestId}/accept",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/friend-requests/11111111-2222-4333-8444-555555555555/accept",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "提交好友申请 · POST /api/v1/friend-requests/{requestId}/reject",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/friend-requests/11111111-2222-4333-8444-555555555555/reject",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "读取好友 · GET /api/v1/friends",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/friends",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "删除好友 · DELETE /api/v1/friends/{userId}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/friends/11111111-2222-4333-8444-555555555555",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "提交动态 · POST /api/v1/posts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/posts",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"text\":\"你好\",\"visibility\":\"friends\",\"mediaIds\":null,\"share_ref\":null}"
+            }
+          }
+        },
+        {
+          "name": "删除动态 · DELETE /api/v1/posts/{postId}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/posts/11111111-2222-4333-8444-555555555555",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "读取动态 · GET /api/v1/posts/{postId}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/posts/11111111-2222-4333-8444-555555555555",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "修改动态 · PATCH /api/v1/posts/{postId}",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/posts/11111111-2222-4333-8444-555555555555",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"text\":null,\"visibility\":\"public\",\"mediaIds\":null}"
+            }
+          }
+        },
+        {
+          "name": "读取评论 · GET /api/v1/posts/{postId}/comments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/posts/11111111-2222-4333-8444-555555555555/comments",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "提交评论 · POST /api/v1/posts/{postId}/comments",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/posts/11111111-2222-4333-8444-555555555555/comments",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"text\":null,\"parentCommentId\":null,\"replyToCommentId\":null}"
+            }
+          }
+        },
+        {
+          "name": "删除点赞 · DELETE /api/v1/posts/{postId}/likes",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/posts/11111111-2222-4333-8444-555555555555/likes",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "提交点赞 · POST /api/v1/posts/{postId}/likes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/posts/11111111-2222-4333-8444-555555555555/likes",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "提交转发 · POST /api/v1/posts/{postId}/reposts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/posts/11111111-2222-4333-8444-555555555555/reposts",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"text\":\"你好\",\"visibility\":\"friends\"}"
+            }
+          }
+        },
+        {
+          "name": "提交举报 · POST /api/v1/reports",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/reports",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，report 策略每 60 秒 10 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"targetType\":null,\"targetId\":null,\"reason\":null,\"details\":null}"
+            }
+          }
+        },
+        {
+          "name": "读取动态 · GET /api/v1/search/posts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/search/posts?q=reader",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取关注列表或动态 · GET /api/v1/timeline/following",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/timeline/following",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取公开时间线 · GET /api/v1/timeline/public",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/timeline/public",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "删除屏蔽 · DELETE /api/v1/users/{userId}/block",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/users/11111111-2222-4333-8444-555555555555/block",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "提交屏蔽 · POST /api/v1/users/{userId}/block",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/users/11111111-2222-4333-8444-555555555555/block",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "删除关注 · DELETE /api/v1/users/{userId}/follow",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/users/11111111-2222-4333-8444-555555555555/follow",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "提交关注 · POST /api/v1/users/{userId}/follow",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/users/11111111-2222-4333-8444-555555555555/follow",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "读取关注者 · GET /api/v1/users/{userId}/followers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/users/11111111-2222-4333-8444-555555555555/followers",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取关注列表或动态 · GET /api/v1/users/{userId}/following",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/users/11111111-2222-4333-8444-555555555555/following",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "提交好友申请 · POST /api/v1/users/{userId}/friend-requests",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/users/11111111-2222-4333-8444-555555555555/friend-requests",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "读取动态 · GET /api/v1/users/{userId}/posts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/users/11111111-2222-4333-8444-555555555555/posts",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取关系 · GET /api/v1/users/{userId}/relationship",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/users/11111111-2222-4333-8444-555555555555/relationship",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取好友 · GET /api/v2/social/friends",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/social/friends",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "提交动态 · POST /api/v2/social/posts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v2/social/posts",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"text\":\"你好\",\"visibility\":\"friends\",\"media_ids\":null,\"share_ref\":null}"
+            }
+          }
+        },
+        {
+          "name": "读取动态 · GET /api/v2/social/posts/{postId}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/social/posts/11111111-2222-4333-8444-555555555555",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取关注列表或动态 · GET /api/v2/social/timeline/following",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/social/timeline/following",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取公开时间线 · GET /api/v2/social/timeline/public",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/social/timeline/public",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "删除屏蔽 · DELETE /api/v2/social/users/{userId}/block",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/social/users/11111111-2222-4333-8444-555555555555/block",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "提交屏蔽 · POST /api/v2/social/users/{userId}/block",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/social/users/11111111-2222-4333-8444-555555555555/block",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "删除关注 · DELETE /api/v2/social/users/{userId}/follow",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/social/users/11111111-2222-4333-8444-555555555555/follow",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "提交关注 · POST /api/v2/social/users/{userId}/follow",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/social/users/11111111-2222-4333-8444-555555555555/follow",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "读取关注者 · GET /api/v2/social/users/{userId}/followers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/social/users/11111111-2222-4333-8444-555555555555/followers",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取关注列表或动态 · GET /api/v2/social/users/{userId}/following",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/social/users/11111111-2222-4333-8444-555555555555/following",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取关系 · GET /api/v2/social/users/{userId}/relationship",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/social/users/11111111-2222-4333-8444-555555555555/relationship",
+            "description": "用户会话。按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Messaging",
+      "item": [
+        {
+          "name": "读取会话 · GET /api/v1/conversations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/conversations",
+            "description": "用户会话。限会话成员。屏蔽或非成员可能返回 404。撤回后清理正文、引用、附件缓存。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "提交会话 · POST /api/v1/conversations",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/conversations",
+            "description": "用户会话。限会话成员。屏蔽或非成员可能返回 404。撤回后清理正文、引用、附件缓存。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"type\":\"direct\",\"title\":null,\"memberIds\":[\"11111111-2222-4333-8444-555555555555\"]}"
+            }
+          }
+        },
+        {
+          "name": "读取会话 · GET /api/v1/conversations/{conversationId}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/conversations/11111111-2222-4333-8444-555555555555",
+            "description": "用户会话。限会话成员。屏蔽或非成员可能返回 404。撤回后清理正文、引用、附件缓存。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "修改会话 · PATCH /api/v1/conversations/{conversationId}",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/conversations/11111111-2222-4333-8444-555555555555",
+            "description": "用户会话。限会话成员。屏蔽或非成员可能返回 404。撤回后清理正文、引用、附件缓存。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":null}"
+            }
+          }
+        },
+        {
+          "name": "提交退出群聊 · POST /api/v1/conversations/{conversationId}/leave",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/conversations/11111111-2222-4333-8444-555555555555/leave",
+            "description": "用户会话。限会话成员。屏蔽或非成员可能返回 404。撤回后清理正文、引用、附件缓存。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "提交成员 · POST /api/v1/conversations/{conversationId}/members",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/conversations/11111111-2222-4333-8444-555555555555/members",
+            "description": "用户会话。限会话成员。屏蔽或非成员可能返回 404。撤回后清理正文、引用、附件缓存。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"userId\":null}"
+            }
+          }
+        },
+        {
+          "name": "删除成员 · DELETE /api/v1/conversations/{conversationId}/members/{userId}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/conversations/11111111-2222-4333-8444-555555555555/members/11111111-2222-4333-8444-555555555555",
+            "description": "用户会话。限会话成员。屏蔽或非成员可能返回 404。撤回后清理正文、引用、附件缓存。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "读取消息 · GET /api/v1/conversations/{conversationId}/messages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/conversations/11111111-2222-4333-8444-555555555555/messages",
+            "description": "用户会话。限会话成员。屏蔽或非成员可能返回 404。撤回后清理正文、引用、附件缓存。 cursor、afterSeq、beforeSeq 三选一，序号非负。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "提交消息 · POST /api/v1/conversations/{conversationId}/messages",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/conversations/11111111-2222-4333-8444-555555555555/messages",
+            "description": "用户会话。限会话成员。屏蔽或非成员可能返回 404。撤回后清理正文、引用、附件缓存。 使用同一客户端消息 ID 和相同正文恢复，首次 201，重复 200，载荷改变 409。 client_message_id 或 clientMessageId 长 1–64，不允许控制字符。kind 可取 text、image、file、card，默认 text。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"clientMessageId\":\"11111111-2222-4333-8444-555555555555\",\"kind\":\"text\",\"body\":\"你好\",\"mediaId\":null,\"replyToMessageId\":null,\"share_ref\":null,\"gallery\":null}"
+            }
+          }
+        },
+        {
+          "name": "提交撤回 · POST /api/v1/conversations/{conversationId}/messages/{messageId}/recall",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/conversations/11111111-2222-4333-8444-555555555555/messages/11111111-2222-4333-8444-555555555555/recall",
+            "description": "用户会话。限会话成员。屏蔽或非成员可能返回 404。撤回后清理正文、引用、附件缓存。 仅发送者，默认窗口 2 分钟。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "提交已读 · POST /api/v1/conversations/{conversationId}/read",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/conversations/11111111-2222-4333-8444-555555555555/read",
+            "description": "用户会话。限会话成员。屏蔽或非成员可能返回 404。撤回后清理正文、引用、附件缓存。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"upToServerSeq\":null}"
+            }
+          }
+        },
+        {
+          "name": "读取会话 · GET /api/v2/social/conversations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/social/conversations",
+            "description": "用户会话。限会话成员。屏蔽或非成员可能返回 404。撤回后清理正文、引用、附件缓存。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "提交会话 · POST /api/v2/social/conversations",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v2/social/conversations",
+            "description": "用户会话。限会话成员。屏蔽或非成员可能返回 404。撤回后清理正文、引用、附件缓存。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"type\":\"direct\",\"title\":null,\"member_ids\":[\"11111111-2222-4333-8444-555555555555\"]}"
+            }
+          }
+        },
+        {
+          "name": "读取会话 · GET /api/v2/social/conversations/{conversationId}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/social/conversations/11111111-2222-4333-8444-555555555555",
+            "description": "用户会话。限会话成员。屏蔽或非成员可能返回 404。撤回后清理正文、引用、附件缓存。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取消息 · GET /api/v2/social/conversations/{conversationId}/messages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/social/conversations/11111111-2222-4333-8444-555555555555/messages",
+            "description": "用户会话。限会话成员。屏蔽或非成员可能返回 404。撤回后清理正文、引用、附件缓存。 cursor、afterSeq、beforeSeq 三选一，序号非负。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "提交消息 · POST /api/v2/social/conversations/{conversationId}/messages",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v2/social/conversations/11111111-2222-4333-8444-555555555555/messages",
+            "description": "用户会话。限会话成员。屏蔽或非成员可能返回 404。撤回后清理正文、引用、附件缓存。 使用同一客户端消息 ID 和相同正文恢复，首次 201，重复 200，载荷改变 409。 client_message_id 或 clientMessageId 长 1–64，不允许控制字符。kind 可取 text、image、file、card，默认 text。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"client_message_id\":\"11111111-2222-4333-8444-555555555555\",\"kind\":\"text\",\"body\":\"你好\",\"media_id\":null,\"reply_to_message_id\":null,\"share_ref\":null,\"gallery\":null}"
+            }
+          }
+        },
+        {
+          "name": "提交已读 · POST /api/v2/social/conversations/{conversationId}/read",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v2/social/conversations/11111111-2222-4333-8444-555555555555/read",
+            "description": "用户会话。限会话成员。屏蔽或非成员可能返回 404。撤回后清理正文、引用、附件缓存。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"up_to_server_seq\":null}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Developer",
+      "item": [
+        {
+          "name": "列出可管理应用 · GET /api/v1/developer/applications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/developer/applications",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 需要 profile.read 和服务端准入的 OAuth 客户端。另需人工认证与应用管理权限。当前账号可管理的应用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "提交应用 · POST /api/v1/developer/apps",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/developer/apps",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 需要 profile.read 和服务端准入的 OAuth 客户端。另需人工认证与应用管理权限。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Example Reader\",\"slug\":\"example-reader\",\"shortDescription\":\"example\",\"fullDescription\":\"example\",\"categoryId\":\"11111111-2222-4333-8444-555555555555\",\"tags\":null}"
+            }
+          }
+        },
+        {
+          "name": "读取应用 · GET /api/v1/developer/apps/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/developer/apps/11111111-2222-4333-8444-555555555555",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 需要 profile.read 和服务端准入的 OAuth 客户端。另需人工认证与应用管理权限。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "设置应用 · PUT /api/v1/developer/apps/{id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/developer/apps/11111111-2222-4333-8444-555555555555",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 需要 profile.read 和服务端准入的 OAuth 客户端。另需人工认证与应用管理权限。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Example Reader\",\"slug\":\"example-reader\",\"shortDescription\":\"example\",\"fullDescription\":\"example\",\"categoryId\":\"11111111-2222-4333-8444-555555555555\",\"websiteUrl\":\"https://example.invalid/resource\",\"sourceUrl\":\"https://example.invalid/resource\",\"license\":\"example\",\"privacyPolicyUrl\":\"https://example.invalid/resource\",\"tags\":null}"
+            }
+          }
+        },
+        {
+          "name": "提交资源 · POST /api/v1/developer/apps/{id}/assets",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/developer/apps/11111111-2222-4333-8444-555555555555/assets?kind=text",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 需要 profile.read 和服务端准入的 OAuth 客户端。另需人工认证与应用管理权限。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "提交GitHub 同步 · POST /api/v1/developer/apps/{id}/github-sync",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/developer/apps/11111111-2222-4333-8444-555555555555/github-sync",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 需要 profile.read 和服务端准入的 OAuth 客户端。另需人工认证与应用管理权限。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tag\":null,\"token\":null,\"autoSubmitReview\":null}"
+            }
+          }
+        },
+        {
+          "name": "设置GitHub 同步 · PUT /api/v1/developer/apps/{id}/github-sync",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/developer/apps/11111111-2222-4333-8444-555555555555/github-sync",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 需要 profile.read 和服务端准入的 OAuth 客户端。另需人工认证与应用管理权限。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"gitHubRepo\":null,\"gitHubSyncEnabled\":false,\"gitHubIncludePrerelease\":false,\"gitHubAssetFilter\":null,\"gitHubDefaultChannel\":\"example\",\"gitHubAutoSubmitReview\":false}"
+            }
+          }
+        },
+        {
+          "name": "修改上架信息 · PATCH /api/v1/developer/apps/{id}/listing",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/developer/apps/11111111-2222-4333-8444-555555555555/listing",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 需要 profile.read 和服务端准入的 OAuth 客户端。另需人工认证与应用管理权限。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"expectedSlug\":\"example\",\"expectedUpdatedAtUtc\":\"2026-12-20T00:00:00Z\",\"name\":\"Example Reader\",\"shortDescription\":\"example\",\"fullDescription\":\"example\"}"
+            }
+          }
+        },
+        {
+          "name": "提交发布版本 · POST /api/v1/developer/apps/{id}/releases",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/developer/apps/11111111-2222-4333-8444-555555555555/releases",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 需要 profile.read 和服务端准入的 OAuth 客户端。另需人工认证与应用管理权限。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"displayVersion\":\"1.0\",\"packageVersion\":\"1.0.0.0\",\"channel\":\"Stable\",\"releaseNotes\":\"example\",\"minSystemVersion\":\"10.0.10240.0\"}"
+            }
+          }
+        },
+        {
+          "name": "提交送审 · POST /api/v1/developer/apps/{id}/releases/{releaseId}/submit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/developer/apps/11111111-2222-4333-8444-555555555555/releases/11111111-2222-4333-8444-555555555555/submit",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 需要 profile.read 和服务端准入的 OAuth 客户端。另需人工认证与应用管理权限。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "读取下载文件 · GET /api/v1/developer/packages/{id}/download",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/developer/packages/11111111-2222-4333-8444-555555555555/download",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 需要 profile.read 和服务端准入的 OAuth 客户端。另需人工认证与应用管理权限。 只接受与元数据一致的长度和摘要。续传仅追加起点匹配的 206，200 重建文件。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "提交软件包 · POST /api/v1/developer/releases/{releaseId}/packages",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/developer/releases/11111111-2222-4333-8444-555555555555/packages",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 需要 profile.read 和服务端准入的 OAuth 客户端。另需人工认证与应用管理权限。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "读取统计 · GET /api/v1/developer/stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/developer/stats",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 需要 profile.read 和服务端准入的 OAuth 客户端。另需人工认证与应用管理权限。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取应用 · GET /api/v2/apps",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/apps",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 应用所有者会话。首次登记应由已登录的开发者或平台协助完成。名称 1–120 字符。版本为三段数字。回调绝对地址不含片段或用户信息。每组 URI 至多 20 个，权限至多 32 项，说明 1–500 字符，definitions 为对象。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "提交应用 · POST /api/v2/apps",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v2/apps",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 应用所有者会话。首次登记应由已登录的开发者或平台协助完成。名称 1–120 字符。版本为三段数字。回调绝对地址不含片段或用户信息。每组 URI 至多 20 个，权限至多 32 项，说明 1–500 字符，definitions 为对象。 默认全局 600 次/60 秒，developer 策略每 60 秒 60 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Example Reader\",\"version\":\"1.0.0\",\"callback_uris\":[\"org.example.reader://oauth/callback\"],\"protocol_uris\":[\"org.example.reader://\"],\"scopes\":[{\"scope\":\"profile.read\",\"required\":true,\"description\":\"显示本人的昵称\"},{\"scope\":\"offline_access\",\"required\":false,\"description\":\"在授权期间维持登录\"}],\"definitions\":{}}"
+            }
+          }
+        },
+        {
+          "name": "读取应用 · GET /api/v2/apps/{appId}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/apps/example-reader",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 应用所有者会话。首次登记应由已登录的开发者或平台协助完成。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "提交版本历史 · POST /api/v2/apps/{appId}/versions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v2/apps/example-reader/versions",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 应用所有者会话。首次登记应由已登录的开发者或平台协助完成。 默认全局 600 次/60 秒，developer 策略每 60 秒 60 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"version\":\"1.1.0\",\"definitions\":{},\"status\":\"draft\"}"
+            }
+          }
+        },
+        {
+          "name": "提交激活版本 · POST /api/v2/apps/{appId}/versions/{version}/activate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/apps/example-reader/versions/1.0.0/activate",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 应用所有者会话。首次登记应由已登录的开发者或平台协助完成。 默认全局 600 次/60 秒，developer 策略每 60 秒 60 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "读取应用 · GET /api/v2/developer/apps",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/developer/apps",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 应用所有者会话。首次登记应由已登录的开发者或平台协助完成。 默认全局 600 次/60 秒，developer 策略每 60 秒 60 次，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取应用 · GET /api/v2/developer/apps/{appId}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/developer/apps/example-reader",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 应用所有者会话。首次登记应由已登录的开发者或平台协助完成。 默认全局 600 次/60 秒，developer 策略每 60 秒 60 次，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取审计记录 · GET /api/v2/developer/apps/{appId}/audit",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/developer/apps/example-reader/audit",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 应用所有者会话。首次登记应由已登录的开发者或平台协助完成。 默认全局 600 次/60 秒，developer 策略每 60 秒 60 次，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取诊断 · GET /api/v2/developer/apps/{appId}/diagnostics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/developer/apps/example-reader/diagnostics",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 应用所有者会话。首次登记应由已登录的开发者或平台协助完成。 默认全局 600 次/60 秒，developer 策略每 60 秒 60 次，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "提交停用 · POST /api/v2/developer/apps/{appId}/disable",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/developer/apps/example-reader/disable",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 应用所有者会话。首次登记应由已登录的开发者或平台协助完成。 默认全局 600 次/60 秒，developer 策略每 60 秒 60 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "提交启用 · POST /api/v2/developer/apps/{appId}/enable",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/developer/apps/example-reader/enable",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 应用所有者会话。首次登记应由已登录的开发者或平台协助完成。 默认全局 600 次/60 秒，developer 策略每 60 秒 60 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "提交撤销 · POST /api/v2/developer/apps/{appId}/revoke",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/developer/apps/example-reader/revoke",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 应用所有者会话。首次登记应由已登录的开发者或平台协助完成。 默认全局 600 次/60 秒，developer 策略每 60 秒 60 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "读取版本历史 · GET /api/v2/developer/apps/{appId}/versions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/developer/apps/example-reader/versions",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 应用所有者会话。首次登记应由已登录的开发者或平台协助完成。 默认全局 600 次/60 秒，developer 策略每 60 秒 60 次，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "提交激活版本 · POST /api/v2/developer/apps/{appId}/versions/{version}/activate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/developer/apps/example-reader/versions/1.0.0/activate",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 应用所有者会话。首次登记应由已登录的开发者或平台协助完成。 默认全局 600 次/60 秒，developer 策略每 60 秒 60 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "提交卡片预览 · POST /api/v2/developer/apps/{appId}/versions/{version}/card-types/{cardTypeId}/preview",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v2/developer/apps/example-reader/versions/1.0.0/card-types/example/preview",
+            "description": "第三方授权。仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 应用所有者会话。首次登记应由已登录的开发者或平台协助完成。 默认全局 600 次/60 秒，developer 策略每 60 秒 60 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"payload\":{\"title\":\"示例图书\"}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Media",
+      "item": [
+        {
+          "name": "提交媒体 · POST /api/v1/media",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/media",
+            "description": "用户会话。按资产归属和关联内容可见性读取。公开头像不得当作通用下载通道。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "读取头像 · GET /api/v1/media/avatar/{mediaId}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/media/avatar/11111111-2222-4333-8444-555555555555",
+            "description": "匿名公开。按资产归属和关联内容可见性读取。公开头像不得当作通用下载通道。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "提交文件 · POST /api/v1/media/files",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/media/files",
+            "description": "用户会话。按资产归属和关联内容可见性读取。公开头像不得当作通用下载通道。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "提交上传会话 · POST /api/v1/media/uploads",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/media/uploads",
+            "description": "用户会话。按资产归属和关联内容可见性读取。公开头像不得当作通用下载通道。JSON 上限 4096 字节。文件名 1–255 字符，不含路径，size 为正，sha256 是完整文件的 64 位十六进制摘要。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"kind\":\"file\",\"fileName\":\"example.txt\",\"size\":3,\"sha256\":\"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\"}"
+            }
+          }
+        },
+        {
+          "name": "删除上传会话 · DELETE /api/v1/media/uploads/{id}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/media/uploads/11111111-2222-4333-8444-555555555555",
+            "description": "用户会话。按资产归属和关联内容可见性读取。公开头像不得当作通用下载通道。PUT 的 offset 为字节偏移，摘要针对本块。409 按服务端 offset 恢复，422 重新检查摘要。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "读取上传会话 · GET /api/v1/media/uploads/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/media/uploads/11111111-2222-4333-8444-555555555555",
+            "description": "用户会话。按资产归属和关联内容可见性读取。公开头像不得当作通用下载通道。PUT 的 offset 为字节偏移，摘要针对本块。409 按服务端 offset 恢复，422 重新检查摘要。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "设置上传会话 · PUT /api/v1/media/uploads/{id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Chunk-Sha256",
+                "value": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/octet-stream"
+              }
+            ],
+            "url": "{{api}}/api/v1/media/uploads/11111111-2222-4333-8444-555555555555?offset=0",
+            "description": "用户会话。按资产归属和关联内容可见性读取。公开头像不得当作通用下载通道。PUT 的 offset 为字节偏移，摘要针对本块。409 按服务端 offset 恢复，422 重新检查摘要。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "abc"
+            }
+          }
+        },
+        {
+          "name": "提交完成上传 · POST /api/v1/media/uploads/{id}/complete",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/media/uploads/11111111-2222-4333-8444-555555555555/complete",
+            "description": "用户会话。按资产归属和关联内容可见性读取。公开头像不得当作通用下载通道。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "提交视频 · POST /api/v1/media/videos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/media/videos",
+            "description": "用户会话。按资产归属和关联内容可见性读取。公开头像不得当作通用下载通道。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "读取媒体 · GET /api/v1/media/{mediaId}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/media/11111111-2222-4333-8444-555555555555",
+            "description": "用户会话。按资产归属和关联内容可见性读取。公开头像不得当作通用下载通道。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取缩略图 · GET /api/v1/media/{mediaId}/thumbnail",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/media/11111111-2222-4333-8444-555555555555/thumbnail",
+            "description": "用户会话。按资产归属和关联内容可见性读取。公开头像不得当作通用下载通道。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "读取通知 · GET /api/v1/notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/notifications",
+            "description": "用户会话。只读取或更新当前收件人的数据。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "提交已读 · POST /api/v1/notifications/posts/{postId}/read",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/notifications/posts/11111111-2222-4333-8444-555555555555/read",
+            "description": "用户会话。只读取或更新当前收件人的数据。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"notificationIds\":[]}"
+            }
+          }
+        },
+        {
+          "name": "读取已读快照 · GET /api/v1/notifications/posts/{postId}/read-snapshot",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/notifications/posts/11111111-2222-4333-8444-555555555555/read-snapshot",
+            "description": "用户会话。只读取或更新当前收件人的数据。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "提交全部已读 · POST /api/v1/notifications/read-all",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/notifications/read-all",
+            "description": "用户会话。只读取或更新当前收件人的数据。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "读取未读数 · GET /api/v1/notifications/unread-count",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/notifications/unread-count",
+            "description": "用户会话。只读取或更新当前收件人的数据。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "提交已读 · POST /api/v1/notifications/{notificationId}/read",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/notifications/11111111-2222-4333-8444-555555555555/read",
+            "description": "用户会话。只读取或更新当前收件人的数据。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sync",
+      "item": [
+        {
+          "name": "提交跨设备同步 · POST /api/v1/sync",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/sync",
+            "description": "第三方授权。每个账号和应用分区隔离。只同步用户选择且服务端已登记的设置键。 需要 profile.read 和服务端准入的 OAuth 客户端。请求上限 64 KiB。每批最多 50 项，每页最多 100 项。200 也须检查 conflicts。游标超前返回 409。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。同设备、同 mutationId 原样重放，新编辑使用新 ID。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"deviceId\":\"11111111-2222-4333-8444-555555555555\",\"deviceName\":\"Example Phone\",\"cursor\":0,\"changes\":[]}"
+            }
+          }
+        },
+        {
+          "name": "读取设备 · GET /api/v1/sync/devices",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/sync/devices",
+            "description": "第三方授权。每个账号和应用分区隔离。只同步用户选择且服务端已登记的设置键。 需要 profile.read 和服务端准入的 OAuth 客户端。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "删除设备 · DELETE /api/v1/sync/devices/{deviceId}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/sync/devices/11111111-2222-4333-8444-555555555555",
+            "description": "第三方授权。每个账号和应用分区隔离。只同步用户选择且服务端已登记的设置键。 需要 profile.read 和服务端准入的 OAuth 客户端。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Account",
+      "item": [
+        {
+          "name": "读取系统信息 · GET /api/v1/system/info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/system/info",
+            "description": "匿名公开。仅处理本人获准的资料，禁止缓存他人隐私字段。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取我的资料 · GET /api/v1/users/me",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/users/me",
+            "description": "用户会话。仅处理本人获准的资料，禁止缓存他人隐私字段。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "修改我的资料 · PATCH /api/v1/users/me",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/users/me",
+            "description": "用户会话。仅处理本人获准的资料，禁止缓存他人隐私字段。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":null,\"nickname\":null,\"bio\":null,\"avatarMediaId\":null}"
+            }
+          }
+        },
+        {
+          "name": "读取搜索 · GET /api/v1/users/search",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/users/search?q=reader",
+            "description": "用户会话。仅处理本人获准的资料，禁止缓存他人隐私字段。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取用户 · GET /api/v1/users/{userId}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/users/11111111-2222-4333-8444-555555555555",
+            "description": "用户会话。仅处理本人获准的资料，禁止缓存他人隐私字段。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "WebSocket",
+      "item": [
+        {
+          "name": "读取实时连接 · GET /api/v1/ws",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Upgrade",
+                "value": "websocket"
+              },
+              {
+                "key": "Connection",
+                "value": "Upgrade"
+              },
+              {
+                "key": "Sec-WebSocket-Version",
+                "value": "13"
+              },
+              {
+                "key": "Sec-WebSocket-Key",
+                "value": "dGhlIHNhbXBsZSBub25jZQ=="
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/ws",
+            "description": "用户会话。仅同步当前会话有权访问的消息。 通过 WSS 握手，使用 Authorization 头。握手后按对应协议收发帧。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Activity",
+      "item": [
+        {
+          "name": "提交历史事件 · POST /api/v2/activities/events",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v2/activities/events",
+            "description": "第三方授权。尊重账号总开关、应用授权、活动类型、受众及好友关系。历史与实时授权分开。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"activity_type_id\":\"reading\",\"client_event_id\":\"event-1\",\"content_ref\":{\"app_id\":\"example-reader\",\"content_type_id\":\"book\",\"provider_content_id\":\"book-1\",\"owner_user_id\":null},\"occurred_at\":\"2026-12-20T00:00:00Z\",\"payload\":{},\"device_id\":null}"
+            }
+          }
+        },
+        {
+          "name": "提交实时活动 · POST /api/v2/activities/live",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v2/activities/live",
+            "description": "第三方授权。尊重账号总开关、应用授权、活动类型、受众及好友关系。历史与实时授权分开。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"activity_type_id\":\"reading\",\"client_activity_id\":\"session-1\",\"content_ref\":{\"app_id\":\"example-reader\",\"content_type_id\":\"book\",\"provider_content_id\":\"book-1\",\"owner_user_id\":null},\"started_at\":\"2026-12-20T00:00:00Z\",\"payload\":{},\"device_id\":null}"
+            }
+          }
+        },
+        {
+          "name": "删除实时活动 · DELETE /api/v2/activities/live/{activityId}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/activities/live/11111111-2222-4333-8444-555555555555",
+            "description": "第三方授权。尊重账号总开关、应用授权、活动类型、受众及好友关系。历史与实时授权分开。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "读取实时活动 · GET /api/v2/activities/live/{activityId}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/activities/live/11111111-2222-4333-8444-555555555555",
+            "description": "第三方授权。尊重账号总开关、应用授权、活动类型、受众及好友关系。历史与实时授权分开。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "修改实时活动 · PATCH /api/v2/activities/live/{activityId}",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v2/activities/live/11111111-2222-4333-8444-555555555555",
+            "description": "第三方授权。尊重账号总开关、应用授权、活动类型、受众及好友关系。历史与实时授权分开。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"state\":\"paused\",\"occurred_at\":\"2026-12-20T00:00:00Z\",\"payload\":{}}"
+            }
+          }
+        },
+        {
+          "name": "提交活动续期 · POST /api/v2/activities/live/{activityId}/heartbeat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v2/activities/live/11111111-2222-4333-8444-555555555555/heartbeat",
+            "description": "第三方授权。尊重账号总开关、应用授权、活动类型、受众及好友关系。历史与实时授权分开。 未变更载荷时发送空 JSON 对象。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "读取隐私设置 · GET /api/v2/activity/privacy",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/activity/privacy",
+            "description": "第三方授权。尊重账号总开关、应用授权、活动类型、受众及好友关系。历史与实时授权分开。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取应用共享设置 · GET /api/v2/activity/privacy/app",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/activity/privacy/app",
+            "description": "第三方授权。尊重账号总开关、应用授权、活动类型、受众及好友关系。历史与实时授权分开。PATCH 带最新 revision，修改状态要 presence.write，修改活动类型要 activity.write。409 SHARING_CHANGED 时重读后确认。直接修改 audience 仅限已获指定授权的应用类型。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "修改应用共享设置 · PATCH /api/v2/activity/privacy/app",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v2/activity/privacy/app",
+            "description": "第三方授权。尊重账号总开关、应用授权、活动类型、受众及好友关系。历史与实时授权分开。PATCH 带最新 revision，修改状态要 presence.write，修改活动类型要 activity.write。409 SHARING_CHANGED 时重读后确认。直接修改 audience 仅限已获指定授权的应用类型。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"revision\":\"REPLACE_WITH_REVISION\",\"presence_enabled\":false}"
+            }
+          }
+        },
+        {
+          "name": "读取活动时间线 · GET /api/v2/activity/timeline",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/activity/timeline",
+            "description": "第三方授权。尊重账号总开关、应用授权、活动类型、受众及好友关系。历史与实时授权分开。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取实时连接 · GET /api/v2/activity/ws",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Upgrade",
+                "value": "websocket"
+              },
+              {
+                "key": "Connection",
+                "value": "Upgrade"
+              },
+              {
+                "key": "Sec-WebSocket-Version",
+                "value": "13"
+              },
+              {
+                "key": "Sec-WebSocket-Key",
+                "value": "dGhlIHNhbXBsZSBub25jZQ=="
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/activity/ws",
+            "description": "第三方授权。尊重账号总开关、应用授权、活动类型、受众及好友关系。历史与实时授权分开。 通过 WSS 握手，使用 Authorization 头。握手后按对应协议收发帧。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取联系人 · GET /api/v2/people",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/people",
+            "description": "第三方授权。尊重账号总开关、应用授权、活动类型、受众及好友关系。历史与实时授权分开。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取个人活动 · GET /api/v2/people/{userId}/activity",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/people/11111111-2222-4333-8444-555555555555/activity",
+            "description": "第三方授权。尊重账号总开关、应用授权、活动类型、受众及好友关系。历史与实时授权分开。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Content",
+      "item": [
+        {
+          "name": "读取内容引用 · GET /api/v2/activity/{activityId}/content",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/activity/11111111-2222-4333-8444-555555555555/content",
+            "description": "第三方授权。检查内容归属、受众、撤销和接收人。不得扩大原受众或自动执行卡片动作。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取卡片模板 · GET /api/v2/cards/{appId}/{cardTypeId}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/cards/example-reader/example",
+            "description": "第三方授权。检查内容归属、受众、撤销和接收人。不得扩大原受众或自动执行卡片动作。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "撤销内容 · DELETE /api/v2/content",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v2/content",
+            "description": "第三方授权。检查内容归属、受众、撤销和接收人。不得扩大原受众或自动执行卡片动作。PUT 登记，POST 解析，DELETE 也传 JSON 引用。受众 self、friends、public、activity。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"app_id\":\"example-reader\",\"content_type_id\":\"book\",\"provider_content_id\":\"book-1\",\"owner_user_id\":null}"
+            }
+          }
+        },
+        {
+          "name": "解析内容 · POST /api/v2/content",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v2/content",
+            "description": "第三方授权。检查内容归属、受众、撤销和接收人。不得扩大原受众或自动执行卡片动作。PUT 登记，POST 解析，DELETE 也传 JSON 引用。受众 self、friends、public、activity。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"app_id\":\"example-reader\",\"content_type_id\":\"book\",\"provider_content_id\":\"book-1\",\"owner_user_id\":null}"
+            }
+          }
+        },
+        {
+          "name": "登记内容 · PUT /api/v2/content",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v2/content",
+            "description": "第三方授权。检查内容归属、受众、撤销和接收人。不得扩大原受众或自动执行卡片动作。PUT 登记，POST 解析，DELETE 也传 JSON 引用。受众 self、friends、public、activity。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"content_ref\":{\"app_id\":\"example-reader\",\"content_type_id\":\"book\",\"provider_content_id\":\"book-1\",\"owner_user_id\":null},\"card_type_id\":\"book\",\"payload\":{\"title\":\"示例图书\"},\"fallback_title\":\"示例图书\",\"fallback_url\":null,\"actions\":[],\"audience\":\"self\"}"
+            }
+          }
+        },
+        {
+          "name": "提交分享 · POST /api/v2/shares",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v2/shares",
+            "description": "第三方授权。检查内容归属、受众、撤销和接收人。不得扩大原受众或自动执行卡片动作。channel 为 post、dm、system 或 draft。只有 dm 提交非空 recipient_user_ids，draft 要求双方受众均为 self。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"content_ref\":{\"app_id\":\"example-reader\",\"content_type_id\":\"book\",\"provider_content_id\":\"book-1\",\"owner_user_id\":null},\"card_type_id\":\"book\",\"channel\":\"draft\",\"audience\":\"self\",\"recipient_user_ids\":null,\"message\":null,\"actions\":[]}"
+            }
+          }
+        },
+        {
+          "name": "删除分享 · DELETE /api/v2/shares/{shareRef}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/shares/EXAMPLE_REF",
+            "description": "第三方授权。检查内容归属、受众、撤销和接收人。不得扩大原受众或自动执行卡片动作。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。"
+          }
+        },
+        {
+          "name": "读取分享 · GET /api/v2/shares/{shareRef}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/shares/EXAMPLE_REF",
+            "description": "第三方授权。检查内容归属、受众、撤销和接收人。不得扩大原受众或自动执行卡片动作。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "OAuth",
+      "item": [
+        {
+          "name": "读取授权确认 · GET /api/v2/oauth/authorize",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v2/oauth/authorize?response_type=code&client_id=example-reader&redirect_uri=org.example.reader%3A%2F%2Foauth%2Fcallback&state=EXAMPLE_ONLY_32_BYTES_REPLACE_BEFORE_USE&code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM&code_challenge_method=S256&scope=profile.read+offline_access",
+            "description": "第三方授权。仅在系统浏览器展示同意页。不得记录授权码、令牌或完整回调地址。response_type=code、code_challenge_method=S256，state 为 32–256 字符。scope 用空格分隔。仅 GET 用于应用发起授权。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "提交撤销 · POST /api/v2/oauth/revoke",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v2/oauth/revoke",
+            "description": "第三方授权。仅在系统浏览器展示同意页。不得记录授权码、令牌或完整回调地址。token 填入本应用持有的令牌，client_id 必须匹配。成功无正文。 默认全局 600 次/60 秒，auth 策略每 60 秒 10 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"token\":\"REFRESH_TOKEN\",\"client_id\":\"example-reader\",\"token_type_hint\":\"refresh_token\"}"
+            }
+          }
+        },
+        {
+          "name": "换取或刷新令牌 · POST /api/v2/oauth/token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v2/oauth/token",
+            "description": "第三方授权。仅在系统浏览器展示同意页。不得记录授权码、令牌或完整回调地址。JSON。授权码模式必须带 code、client_id、redirect_uri、code_verifier。刷新模式带 grant_type=refresh_token、client_id、refresh_token。两种模式均禁止并发或盲重放。 默认全局 600 次/60 秒，auth 策略每 60 秒 10 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"grant_type\":\"authorization_code\",\"client_id\":\"example-reader\",\"redirect_uri\":\"org.example.reader://oauth/callback\",\"code\":\"CODE_FROM_CALLBACK\",\"code_verifier\":\"dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk\"}"
+            }
+          }
+        },
+        {
+          "name": "读取授权用户资料 · GET /api/v2/oauth/userinfo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/oauth/userinfo",
+            "description": "第三方授权。仅在系统浏览器展示同意页。不得记录授权码、令牌或完整回调地址。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Presence",
+      "item": [
+        {
+          "name": "读取在线状态 · GET /api/v2/people/{userId}/presence",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/people/11111111-2222-4333-8444-555555555555/presence",
+            "description": "第三方授权。状态过期或不可见时隐藏详情，不能推断用户离线。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "读取在线状态 · GET /api/v2/presence",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v2/presence",
+            "description": "第三方授权。状态过期或不可见时隐藏详情，不能推断用户离线。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "设置在线状态 · PUT /api/v2/presence",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v2/presence",
+            "description": "第三方授权。状态过期或不可见时隐藏详情，不能推断用户离线。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"state\":\"online\",\"ttl_seconds\":120,\"device_id\":\"example-phone\"}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

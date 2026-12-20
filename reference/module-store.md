@@ -1,0 +1,31 @@
+# Store
+
+- [**GET** /Client/{id}/download](get_Client_id_download.md)　读取下载文件 · 匿名公开
+- [**HEAD** /Client/{id}/download](head_Client_id_download.md)　检查下载文件 · 匿名公开
+- [**GET** /api/v1/apps](get_api_v1_apps.md)　读取应用 · 匿名公开
+- [**GET** /api/v1/apps/catalog/identities](get_api_v1_apps_catalog_identities.md)　读取安装身份索引 · 匿名公开
+- [**GET** /api/v1/apps/library/orders](get_api_v1_apps_library_orders.md)　读取订单 · 第三方授权
+- [**POST** /api/v1/apps/{app}/acquire](post_api_v1_apps_app_acquire.md)　提交免费获取 · 第三方授权
+- [**GET** /api/v1/apps/{app}/ownership](get_api_v1_apps_app_ownership.md)　读取权益 · 第三方授权
+- [**GET** /api/v1/apps/{app}/reviews](get_api_v1_apps_app_reviews.md)　读取评价 · 匿名公开
+- [**DELETE** /api/v1/apps/{app}/reviews/mine](delete_api_v1_apps_app_reviews_mine.md)　删除我的评价 · 第三方授权
+- [**POST** /api/v1/apps/{app}/reviews/mine](post_api_v1_apps_app_reviews_mine.md)　提交我的评价 · 第三方授权
+- [**POST** /api/v1/apps/{app}/reviews/{reviewId}/report](post_api_v1_apps_app_reviews_reviewId_report.md)　提交举报 · 第三方授权
+- [**GET** /api/v1/apps/{idOrSlug}](get_api_v1_apps_idOrSlug.md)　读取应用详情 · 匿名公开
+- [**GET** /api/v1/apps/{id}/related](get_api_v1_apps_id_related.md)　读取相关推荐 · 匿名公开
+- [**GET** /api/v1/apps/{id}/versions](get_api_v1_apps_id_versions.md)　读取版本历史 · 匿名公开
+- [**GET** /api/v1/apps/{id}/versions/{versionId}](get_api_v1_apps_id_versions_versionId.md)　读取版本历史 · 匿名公开
+- [**GET** /api/v1/categories](get_api_v1_categories.md)　读取分类 · 匿名公开
+- [**GET** /api/v1/developers/{slug}](get_api_v1_developers_slug.md)　读取开发者 · 匿名公开
+- [**GET** /api/v1/featured](get_api_v1_featured.md)　读取推荐 · 匿名公开
+- [**GET** /api/v1/me](get_api_v1_me.md)　读取我的资料 · 第三方授权
+- [**GET** /api/v1/packages/{id}](get_api_v1_packages_id.md)　读取软件包 · 匿名公开
+- [**GET** /api/v1/packages/{id}/dependencies/{dependencyId}](get_api_v1_packages_id_dependencies_dependencyId.md)　读取依赖解析 · 匿名公开
+- [**GET** /api/v1/packages/{id}/dependencies/{dependencyId}/framework](get_api_v1_packages_id_dependencies_dependencyId_framework.md)　读取依赖框架 · 匿名公开
+- [**GET** /api/v1/packages/{id}/dependencies/{dependencyId}/framework/{frameworkId}/download](get_api_v1_packages_id_dependencies_dependencyId_framework_frameworkId_download.md)　读取下载文件 · 匿名公开
+- [**HEAD** /api/v1/packages/{id}/dependencies/{dependencyId}/framework/{frameworkId}/download](head_api_v1_packages_id_dependencies_dependencyId_framework_frameworkId_download.md)　检查下载文件 · 匿名公开
+- [**GET** /api/v1/packages/{id}/download](get_api_v1_packages_id_download.md)　读取下载文件 · 匿名公开
+- [**HEAD** /api/v1/packages/{id}/download](head_api_v1_packages_id_download.md)　检查下载文件 · 匿名公开
+- [**GET** /api/v1/updates](get_api_v1_updates.md)　读取更新 · 匿名公开
+- [**POST** /api/v1/updates/check](post_api_v1_updates_check.md)　检查兼容更新 · 匿名公开
+- [**GET** /assets/{id}](get_assets_id.md)　读取资源 · 匿名公开

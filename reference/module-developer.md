@@ -1,0 +1,31 @@
+# Developer
+
+- [**GET** /api/v1/developer/applications](get_api_v1_developer_applications.md)　列出可管理应用 · 第三方授权
+- [**POST** /api/v1/developer/applications](post_api_v1_developer_applications.md)　申请开发者资格（停用） · 已停用写入
+- [**POST** /api/v1/developer/apps](post_api_v1_developer_apps.md)　提交应用 · 第三方授权
+- [**GET** /api/v1/developer/apps/{id}](get_api_v1_developer_apps_id.md)　读取应用 · 第三方授权
+- [**PUT** /api/v1/developer/apps/{id}](put_api_v1_developer_apps_id.md)　设置应用 · 第三方授权
+- [**POST** /api/v1/developer/apps/{id}/assets](post_api_v1_developer_apps_id_assets.md)　提交资源 · 第三方授权
+- [**POST** /api/v1/developer/apps/{id}/github-sync](post_api_v1_developer_apps_id_github_sync.md)　提交GitHub 同步 · 第三方授权
+- [**PUT** /api/v1/developer/apps/{id}/github-sync](put_api_v1_developer_apps_id_github_sync.md)　设置GitHub 同步 · 第三方授权
+- [**PATCH** /api/v1/developer/apps/{id}/listing](patch_api_v1_developer_apps_id_listing.md)　修改上架信息 · 第三方授权
+- [**POST** /api/v1/developer/apps/{id}/releases](post_api_v1_developer_apps_id_releases.md)　提交发布版本 · 第三方授权
+- [**POST** /api/v1/developer/apps/{id}/releases/{releaseId}/submit](post_api_v1_developer_apps_id_releases_releaseId_submit.md)　提交送审 · 第三方授权
+- [**GET** /api/v1/developer/packages/{id}/download](get_api_v1_developer_packages_id_download.md)　读取下载文件 · 第三方授权
+- [**POST** /api/v1/developer/releases/{releaseId}/packages](post_api_v1_developer_releases_releaseId_packages.md)　提交软件包 · 第三方授权
+- [**GET** /api/v1/developer/stats](get_api_v1_developer_stats.md)　读取统计 · 第三方授权
+- [**GET** /api/v2/apps](get_api_v2_apps.md)　读取应用 · 第三方授权
+- [**POST** /api/v2/apps](post_api_v2_apps.md)　提交应用 · 第三方授权
+- [**GET** /api/v2/apps/{appId}](get_api_v2_apps_appId.md)　读取应用 · 第三方授权
+- [**POST** /api/v2/apps/{appId}/versions](post_api_v2_apps_appId_versions.md)　提交版本历史 · 第三方授权
+- [**POST** /api/v2/apps/{appId}/versions/{version}/activate](post_api_v2_apps_appId_versions_version_activate.md)　提交激活版本 · 第三方授权
+- [**GET** /api/v2/developer/apps](get_api_v2_developer_apps.md)　读取应用 · 第三方授权
+- [**GET** /api/v2/developer/apps/{appId}](get_api_v2_developer_apps_appId.md)　读取应用 · 第三方授权
+- [**GET** /api/v2/developer/apps/{appId}/audit](get_api_v2_developer_apps_appId_audit.md)　读取审计记录 · 第三方授权
+- [**GET** /api/v2/developer/apps/{appId}/diagnostics](get_api_v2_developer_apps_appId_diagnostics.md)　读取诊断 · 第三方授权
+- [**POST** /api/v2/developer/apps/{appId}/disable](post_api_v2_developer_apps_appId_disable.md)　提交停用 · 第三方授权
+- [**POST** /api/v2/developer/apps/{appId}/enable](post_api_v2_developer_apps_appId_enable.md)　提交启用 · 第三方授权
+- [**POST** /api/v2/developer/apps/{appId}/revoke](post_api_v2_developer_apps_appId_revoke.md)　提交撤销 · 第三方授权
+- [**GET** /api/v2/developer/apps/{appId}/versions](get_api_v2_developer_apps_appId_versions.md)　读取版本历史 · 第三方授权
+- [**POST** /api/v2/developer/apps/{appId}/versions/{version}/activate](post_api_v2_developer_apps_appId_versions_version_activate.md)　提交激活版本 · 第三方授权
+- [**POST** /api/v2/developer/apps/{appId}/versions/{version}/card-types/{cardTypeId}/preview](post_api_v2_developer_apps_appId_versions_version_card_types_cardTypeId_preview.md)　提交卡片预览 · 第三方授权

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>提交分享 · MobileCore</title><link rel="stylesheet" href="site.css"></head>
+<body><div class="top"><div><a href="index.html"><b>MobileCore</b></a><a href="search.html">API 检索</a><a href="wp8.html">WP8.x</a><a href="store.html">Store</a><a href="social.html">Social</a><a href="integration.html">应用接入</a></div></div>
+<div class="page article"><div class="tag">开发者参考　/　2026.12.20</div><h1>提交分享</h1>
+<p><strong>Content · 第三方授权 · v2 草案</strong></p>
+<pre><code>POST https://api.mobilecore.win/api/v2/shares
+</code></pre>
+<p>检查内容归属、受众、撤销和接收人。不得扩大原受众或自动执行卡片动作。channel 为 post、dm、system 或 draft。只有 dm 提交非空 recipient_user_ids，draft 要求双方受众均为 self。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。</p>
+<p><strong>鉴权</strong>　Authorization 头使用 Bearer。content.share。未声明通用分页。 兼容状态见<a href="changes.html">变更记录</a>。</p>
+<h2>参数</h2>
+<p>未列出的位置无额外业务参数。— 表示未声明固定值，允许 null 与可省略分别判断。字段必填列以绑定契约为准，条件要求见上文。</p>
+<p><strong>正文</strong>　application/json</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>content_ref</td>
+<td>ContentRefDto</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>content_ref.app_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>content_ref.content_type_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>content_ref.provider_content_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>content_ref.owner_user_id</td>
+<td>null/string (uuid)</td>
+<td>未标必填</td>
+<td>—</td>
+</tr>
+<tr>
+<td>card_type_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>channel</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>audience</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>recipient_user_ids</td>
+<td>null/array → string (uuid)</td>
+<td>是</td>
+<td>maxItems=32</td>
+</tr>
+<tr>
+<td>message</td>
+<td>null/string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>actions</td>
+<td>JsonElement</td>
+<td>是</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2>HTTP 与 curl</h2>
+<p>示例为合成数据，请替换标识、令牌与时间。写操作只在获准的测试环境运行。</p>
+<pre><code class="language-http">POST /api/v2/shares HTTP/1.1
+Host: api.mobilecore.win
+Authorization: Bearer ACCESS_TOKEN
+Content-Type: application/json
+Content-Length: 232
+
+{&quot;content_ref&quot;:{&quot;app_id&quot;:&quot;example-reader&quot;,&quot;content_type_id&quot;:&quot;book&quot;,&quot;provider_content_id&quot;:&quot;book-1&quot;,&quot;owner_user_id&quot;:null},&quot;card_type_id&quot;:&quot;book&quot;,&quot;channel&quot;:&quot;draft&quot;,&quot;audience&quot;:&quot;self&quot;,&quot;recipient_user_ids&quot;:null,&quot;message&quot;:null,&quot;actions&quot;:[]}
+</code></pre>
+<pre><code class="language-bash">curl -i -X POST 'https://api.mobilecore.win/api/v2/shares' -H &quot;Authorization: Bearer $ACCESS_TOKEN&quot; -H 'Content-Type: application/json' --data-binary '{&quot;content_ref&quot;:{&quot;app_id&quot;:&quot;example-reader&quot;,&quot;content_type_id&quot;:&quot;book&quot;,&quot;provider_content_id&quot;:&quot;book-1&quot;,&quot;owner_user_id&quot;:null},&quot;card_type_id&quot;:&quot;book&quot;,&quot;channel&quot;:&quot;draft&quot;,&quot;audience&quot;:&quot;self&quot;,&quot;recipient_user_ids&quot;:null,&quot;message&quot;:null,&quot;actions&quot;:[]}'
+</code></pre>
+<h2>响应</h2>
+<pre><code class="language-http">HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  &quot;share_ref&quot;: &quot;EXAMPLE_REF&quot;,
+  &quot;owner_user_id&quot;: &quot;11111111-2222-4333-8444-555555555555&quot;,
+  &quot;app_id&quot;: &quot;example-reader&quot;,
+  &quot;content_ref&quot;: {
+    &quot;app_id&quot;: &quot;example-reader&quot;,
+    &quot;content_type_id&quot;: &quot;book&quot;,
+    &quot;provider_content_id&quot;: &quot;book-1&quot;,
+    &quot;owner_user_id&quot;: null
+  },
+  &quot;card_type_id&quot;: &quot;book&quot;,
+  &quot;channel&quot;: &quot;Stable&quot;,
+  &quot;audience&quot;: &quot;self&quot;,
+  &quot;created_at&quot;: &quot;2026-12-20T00:00:00Z&quot;,
+  &quot;revoked_at&quot;: null
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>share_ref</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>owner_user_id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>app_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>content_ref</td>
+<td>ContentRefDto</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>content_ref.app_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>content_ref.content_type_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>content_ref.provider_content_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>content_ref.owner_user_id</td>
+<td>null/string (uuid)</td>
+<td>未标必填</td>
+<td>—</td>
+</tr>
+<tr>
+<td>card_type_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>channel</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>audience</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>created_at</td>
+<td>string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>revoked_at</td>
+<td>null/string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>状态</strong>　201 Created · 400 Bad Request · 401 Unauthorized · 403 Forbidden · 429 Too Many Requests</p>
+<p><strong>错误</strong>　常见 code 包括 VALIDATION_FAILED、AUTH_REQUIRED、FORBIDDEN、NOT_FOUND。本模块还可能返回 SHARE_INVALID、SHARE_AUDIENCE_INVALID。错误体可能为空，先判断 HTTP 状态。参见<a href="transport.html">处理规则</a>。</p></div>
+<div class="foot"><a href="scopes.html">权限矩阵</a>　<a href="transport.html">错误处理</a>　<a href="changes.html">兼容性</a>　<a href="index.html">返回首页</a></div></body></html>

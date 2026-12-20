@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>读取应用详情 · MobileCore</title><link rel="stylesheet" href="site.css"></head>
+<body><div class="top"><div><a href="index.html"><b>MobileCore</b></a><a href="search.html">API 检索</a><a href="wp8.html">WP8.x</a><a href="store.html">Store</a><a href="social.html">Social</a><a href="integration.html">应用接入</a></div></div>
+<div class="page article"><div class="tag">开发者参考　/　2026.12.20</div><h1>读取应用详情</h1>
+<p><strong>Store · 匿名公开 · v1</strong></p>
+<pre><code>GET https://api.mobilecore.win/api/v1/apps/{idOrSlug}
+</code></pre>
+<p>已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。设备条件全部省略，或同时传 architecture、systemVersion、deviceFamily。架构不可为 Neutral，系统 Build 必须为正。channel 默认 Stable。 默认全局 600 次/60 秒，429 遵守 Retry-After。ETag 与 If-None-Match，304 复用原响应。读取可有限退避重试。</p>
+<p><strong>鉴权</strong>　无需资源访问令牌。未声明通用分页。 兼容状态见<a href="changes.html">变更记录</a>。</p>
+<h2>参数</h2>
+<p>未列出的位置无额外业务参数。— 表示未声明固定值，允许 null 与可省略分别判断。字段必填列以绑定契约为准，条件要求见上文。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>path · idOrSlug</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>query · architecture</td>
+<td>string</td>
+<td>否</td>
+<td>—</td>
+</tr>
+<tr>
+<td>query · systemVersion</td>
+<td>string</td>
+<td>否</td>
+<td>—</td>
+</tr>
+<tr>
+<td>query · deviceFamily</td>
+<td>string</td>
+<td>否</td>
+<td>—</td>
+</tr>
+<tr>
+<td>query · channel</td>
+<td>string</td>
+<td>否</td>
+<td>—</td>
+</tr>
+<tr>
+<td>header · If-None-Match</td>
+<td>string</td>
+<td>否</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>正文</strong>　无</p>
+<h2>HTTP 与 curl</h2>
+<p>示例为合成数据，请替换标识、令牌与时间。写操作只在获准的测试环境运行。</p>
+<pre><code class="language-http">GET /api/v1/apps/mobilecore-store HTTP/1.1
+Host: api.mobilecore.win
+
+
+</code></pre>
+<pre><code class="language-bash">curl -i -X GET 'https://api.mobilecore.win/api/v1/apps/mobilecore-store'
+</code></pre>
+<h2>响应</h2>
+<pre><code class="language-http">HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  &quot;id&quot;: &quot;11111111-2222-4333-8444-555555555555&quot;,
+  &quot;slug&quot;: &quot;example-reader&quot;,
+  &quot;name&quot;: &quot;Example Reader&quot;,
+  &quot;shortDescription&quot;: &quot;example&quot;,
+  &quot;fullDescription&quot;: &quot;example&quot;,
+  &quot;iconUrl&quot;: null,
+  &quot;developerName&quot;: &quot;example&quot;,
+  &quot;developerSlug&quot;: &quot;example&quot;,
+  &quot;developerDescription&quot;: &quot;example&quot;,
+  &quot;categoryName&quot;: &quot;example&quot;,
+  &quot;categorySlug&quot;: &quot;example&quot;,
+  &quot;websiteUrl&quot;: &quot;https://example.invalid/resource&quot;,
+  &quot;sourceUrl&quot;: &quot;https://example.invalid/resource&quot;,
+  &quot;license&quot;: &quot;example&quot;,
+  &quot;privacyPolicyUrl&quot;: &quot;https://example.invalid/resource&quot;,
+  &quot;tags&quot;: [],
+  &quot;status&quot;: &quot;Published&quot;,
+  &quot;firstPublishedAtUtc&quot;: null,
+  &quot;updatedAtUtc&quot;: &quot;2026-12-20T00:00:00Z&quot;,
+  &quot;downloadCount&quot;: 1,
+  &quot;currentRelease&quot;: null,
+  &quot;releases&quot;: [
+    {
+      &quot;id&quot;: &quot;11111111-2222-4333-8444-555555555555&quot;,
+      &quot;displayVersion&quot;: &quot;1.0&quot;,
+      &quot;packageVersion&quot;: &quot;1.0.0.0&quot;,
+      &quot;channel&quot;: &quot;Stable&quot;,
+      &quot;reviewStatus&quot;: &quot;Approved&quot;,
+      &quot;releaseNotes&quot;: &quot;example&quot;,
+      &quot;minSystemVersion&quot;: &quot;10.0.10240.0&quot;,
+      &quot;maxSystemVersion&quot;: null,
+      &quot;createdAtUtc&quot;: &quot;2026-12-20T00:00:00Z&quot;,
+      &quot;publishedAtUtc&quot;: &quot;2026-12-20T00:00:00Z&quot;,
+      &quot;isWithdrawn&quot;: false,
+      &quot;isArchived&quot;: false,
+      &quot;packages&quot;: [
+        {
+          &quot;id&quot;: &quot;11111111-2222-4333-8444-555555555555&quot;,
+          &quot;fileName&quot;: &quot;example.txt&quot;,
+          &quot;format&quot;: &quot;Appx&quot;,
+          &quot;architecture&quot;: &quot;Arm&quot;,
+          &quot;size&quot;: 1,
+          &quot;sha256&quot;: &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+          &quot;identityName&quot;: &quot;Example.Reader&quot;,
+          &quot;publisher&quot;: &quot;CN=Example&quot;,
+          &quot;version&quot;: &quot;1.0.0.0&quot;,
+          &quot;minSystemVersion&quot;: &quot;10.0.10240.0&quot;,
+          &quot;maxSystemVersion&quot;: null,
+          &quot;signatureStatus&quot;: &quot;Present&quot;,
+          &quot;signatureSummary&quot;: &quot;example&quot;,
+          &quot;compatibilityBasis&quot;: &quot;Manifest&quot;,
+          &quot;compatibilityNote&quot;: &quot;example&quot;,
+          &quot;downloadUrl&quot;: &quot;https://api.mobilecore.win/api/v1/packages/11111111-2222-4333-8444-555555555555/download&quot;,
+          &quot;dependencies&quot;: [],
+          &quot;certificates&quot;: [],
+          &quot;permissionsSummary&quot;: null
+        }
+      ],
+      &quot;rolloutPercent&quot;: 100
+    }
+  ],
+  &quot;assets&quot;: [
+    {
+      &quot;id&quot;: &quot;11111111-2222-4333-8444-555555555555&quot;,
+      &quot;kind&quot;: &quot;text&quot;,
+      &quot;fileName&quot;: &quot;example.txt&quot;,
+      &quot;url&quot;: &quot;https://example.invalid/resource&quot;,
+      &quot;sortOrder&quot;: 1
+    }
+  ],
+  &quot;versionsComplete&quot;: true,
+  &quot;versionCount&quot;: 1
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>slug</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>name</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>shortDescription</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>fullDescription</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>iconUrl</td>
+<td>string/null</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>developerName</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>developerSlug</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>developerDescription</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>categoryName</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>categorySlug</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>websiteUrl</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>sourceUrl</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>license</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>privacyPolicyUrl</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>tags</td>
+<td>array → string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>status</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>firstPublishedAtUtc</td>
+<td>string/null (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>updatedAtUtc</td>
+<td>string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>downloadCount</td>
+<td>integer</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease</td>
+<td>object/null</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.displayVersion</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packageVersion</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.channel</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.reviewStatus</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.releaseNotes</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.minSystemVersion</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.maxSystemVersion</td>
+<td>string/null</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.createdAtUtc</td>
+<td>string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.publishedAtUtc</td>
+<td>string/null (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.isWithdrawn</td>
+<td>boolean</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.isArchived</td>
+<td>boolean</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages</td>
+<td>array → object</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].fileName</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].format</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].architecture</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].size</td>
+<td>integer</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].sha256</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].identityName</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].publisher</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].version</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].minSystemVersion</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].maxSystemVersion</td>
+<td>string/null</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].signatureStatus</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].signatureSummary</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].compatibilityBasis</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].compatibilityNote</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].downloadUrl</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].dependencies</td>
+<td>array → object</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].dependencies[].name</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].dependencies[].publisher</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].dependencies[].minVersion</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].dependencies[].architecture</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].dependencies[].sourceNote</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].dependencies[].resolutionUrl</td>
+<td>string/null</td>
+<td>未标必填</td>
+<td>default=null</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].certificates</td>
+<td>array → object</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].certificates[].subject</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].certificates[].thumbprint</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].certificates[].notBeforeUtc</td>
+<td>string/null (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].certificates[].notAfterUtc</td>
+<td>string/null (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].certificates[].sourceNote</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].applicationSlug</td>
+<td>string/null</td>
+<td>未标必填</td>
+<td>default=null</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].releaseId</td>
+<td>string/null (uuid)</td>
+<td>未标必填</td>
+<td>default=null</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].targetDeviceFamilies</td>
+<td>array/null → object</td>
+<td>未标必填</td>
+<td>default=null</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].targetDeviceFamilies[].name</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].targetDeviceFamilies[].minVersion</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].targetDeviceFamilies[].maxVersionTested</td>
+<td>string/null</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].variantFileName</td>
+<td>string/null</td>
+<td>未标必填</td>
+<td>default=null</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].bundleVersion</td>
+<td>string/null</td>
+<td>未标必填</td>
+<td>default=null</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].variantSignatureStatus</td>
+<td>string/null</td>
+<td>未标必填</td>
+<td>default=null</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].capabilities</td>
+<td>array/null → object</td>
+<td>未标必填</td>
+<td>default=null</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].capabilities[].kind</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].capabilities[].name</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].previous</td>
+<td>object/null</td>
+<td>未标必填</td>
+<td>default=null</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].previous.version</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].previous.capabilities</td>
+<td>array → object</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].previous.capabilities[].kind</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].previous.capabilities[].name</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.packages[].permissionsSummary</td>
+<td>string/null</td>
+<td>未标必填</td>
+<td>—</td>
+</tr>
+<tr>
+<td>currentRelease.rolloutPercent</td>
+<td>integer</td>
+<td>未标必填</td>
+<td>default=100</td>
+</tr>
+<tr>
+<td>releases</td>
+<td>array → object</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].displayVersion</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packageVersion</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].channel</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].reviewStatus</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].releaseNotes</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].minSystemVersion</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].maxSystemVersion</td>
+<td>string/null</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].createdAtUtc</td>
+<td>string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].publishedAtUtc</td>
+<td>string/null (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].isWithdrawn</td>
+<td>boolean</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].isArchived</td>
+<td>boolean</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages</td>
+<td>array → object</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].fileName</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].format</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].architecture</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].size</td>
+<td>integer</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].sha256</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].identityName</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].publisher</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].version</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].minSystemVersion</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].maxSystemVersion</td>
+<td>string/null</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].signatureStatus</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].signatureSummary</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].compatibilityBasis</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].compatibilityNote</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].downloadUrl</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].dependencies</td>
+<td>array → object</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].dependencies[].name</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].dependencies[].publisher</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].dependencies[].minVersion</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].dependencies[].architecture</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].dependencies[].sourceNote</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].dependencies[].resolutionUrl</td>
+<td>string/null</td>
+<td>未标必填</td>
+<td>default=null</td>
+</tr>
+<tr>
+<td>releases[].packages[].certificates</td>
+<td>array → object</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].certificates[].subject</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].certificates[].thumbprint</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].certificates[].notBeforeUtc</td>
+<td>string/null (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].certificates[].notAfterUtc</td>
+<td>string/null (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].certificates[].sourceNote</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].applicationSlug</td>
+<td>string/null</td>
+<td>未标必填</td>
+<td>default=null</td>
+</tr>
+<tr>
+<td>releases[].packages[].releaseId</td>
+<td>string/null (uuid)</td>
+<td>未标必填</td>
+<td>default=null</td>
+</tr>
+<tr>
+<td>releases[].packages[].targetDeviceFamilies</td>
+<td>array/null → object</td>
+<td>未标必填</td>
+<td>default=null</td>
+</tr>
+<tr>
+<td>releases[].packages[].targetDeviceFamilies[].name</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].targetDeviceFamilies[].minVersion</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].targetDeviceFamilies[].maxVersionTested</td>
+<td>string/null</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].variantFileName</td>
+<td>string/null</td>
+<td>未标必填</td>
+<td>default=null</td>
+</tr>
+<tr>
+<td>releases[].packages[].bundleVersion</td>
+<td>string/null</td>
+<td>未标必填</td>
+<td>default=null</td>
+</tr>
+<tr>
+<td>releases[].packages[].variantSignatureStatus</td>
+<td>string/null</td>
+<td>未标必填</td>
+<td>default=null</td>
+</tr>
+<tr>
+<td>releases[].packages[].capabilities</td>
+<td>array/null → object</td>
+<td>未标必填</td>
+<td>default=null</td>
+</tr>
+<tr>
+<td>releases[].packages[].capabilities[].kind</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].capabilities[].name</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].previous</td>
+<td>object/null</td>
+<td>未标必填</td>
+<td>default=null</td>
+</tr>
+<tr>
+<td>releases[].packages[].previous.version</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].previous.capabilities</td>
+<td>array → object</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].previous.capabilities[].kind</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].previous.capabilities[].name</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].packages[].permissionsSummary</td>
+<td>string/null</td>
+<td>未标必填</td>
+<td>—</td>
+</tr>
+<tr>
+<td>releases[].rolloutPercent</td>
+<td>integer</td>
+<td>未标必填</td>
+<td>default=100</td>
+</tr>
+<tr>
+<td>assets</td>
+<td>array → object</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>assets[].id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>assets[].kind</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>assets[].fileName</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>assets[].url</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>assets[].sortOrder</td>
+<td>integer</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>assets[].sha256</td>
+<td>string/null</td>
+<td>未标必填</td>
+<td>default=null</td>
+</tr>
+<tr>
+<td>assets[].isCurrentIcon</td>
+<td>boolean/null</td>
+<td>未标必填</td>
+<td>default=null</td>
+</tr>
+<tr>
+<td>rating</td>
+<td>object/null</td>
+<td>未标必填</td>
+<td>default=null</td>
+</tr>
+<tr>
+<td>rating.count</td>
+<td>integer</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>rating.average</td>
+<td>string/number/null</td>
+<td>是</td>
+<td>pattern="^-?(?:0&#124;[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$"</td>
+</tr>
+<tr>
+<td>rating.byStars</td>
+<td>array → integer</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>rating.textCount</td>
+<td>integer</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>versionsComplete</td>
+<td>boolean</td>
+<td>未标必填</td>
+<td>default=false</td>
+</tr>
+<tr>
+<td>versionCount</td>
+<td>integer/null</td>
+<td>未标必填</td>
+<td>default=null</td>
+</tr>
+</tbody>
+</table>
+<p><strong>状态</strong>　200 OK · 304 Not Modified · 400 Bad Request · 404 Not Found · 429 Too Many Requests</p>
+<p><strong>错误</strong>　常见 code 包括 VALIDATION_FAILED、AUTH_REQUIRED、FORBIDDEN、NOT_FOUND。本模块还可能返回 FREE_ONLY、RANGE_NOT_SATISFIABLE。错误体可能为空，先判断 HTTP 状态。参见<a href="transport.html">处理规则</a>。</p></div>
+<div class="foot"><a href="scopes.html">权限矩阵</a>　<a href="transport.html">错误处理</a>　<a href="changes.html">兼容性</a>　<a href="index.html">返回首页</a></div></body></html>

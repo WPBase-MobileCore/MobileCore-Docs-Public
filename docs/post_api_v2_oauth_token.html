@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>换取或刷新令牌 · MobileCore</title><link rel="stylesheet" href="site.css"></head>
+<body><div class="top"><div><a href="index.html"><b>MobileCore</b></a><a href="search.html">API 检索</a><a href="wp8.html">WP8.x</a><a href="store.html">Store</a><a href="social.html">Social</a><a href="integration.html">应用接入</a></div></div>
+<div class="page article"><div class="tag">开发者参考　/　2026.12.20</div><h1>换取或刷新令牌</h1>
+<p><strong>OAuth · 第三方授权 · v2 草案</strong></p>
+<pre><code>POST https://api.mobilecore.win/api/v2/oauth/token
+</code></pre>
+<p>仅在系统浏览器展示同意页。不得记录授权码、令牌或完整回调地址。JSON。授权码模式必须带 code、client_id、redirect_uri、code_verifier。刷新模式带 grant_type=refresh_token、client_id、refresh_token。两种模式均禁止并发或盲重放。 默认全局 600 次/60 秒，auth 策略每 60 秒 10 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。</p>
+<p><strong>鉴权</strong>　无需资源访问令牌。未声明通用分页。 兼容状态见<a href="changes.html">变更记录</a>。</p>
+<h2>参数</h2>
+<p>未列出的位置无额外业务参数。— 表示未声明固定值，允许 null 与可省略分别判断。字段必填列以绑定契约为准，条件要求见上文。</p>
+<p><strong>正文</strong>　application/json</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>grant_type</td>
+<td>string</td>
+<td>是</td>
+<td>enum=["authorization_code","refresh_token"]</td>
+</tr>
+<tr>
+<td>code</td>
+<td>null/string</td>
+<td>未标必填</td>
+<td>—</td>
+</tr>
+<tr>
+<td>redirect_uri</td>
+<td>null/string</td>
+<td>未标必填</td>
+<td>—</td>
+</tr>
+<tr>
+<td>code_verifier</td>
+<td>null/string</td>
+<td>未标必填</td>
+<td>minLength=43，maxLength=128</td>
+</tr>
+<tr>
+<td>client_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>refresh_token</td>
+<td>null/string</td>
+<td>未标必填</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2>HTTP 与 curl</h2>
+<p>示例为合成数据，请替换标识、令牌与时间。写操作只在获准的测试环境运行。</p>
+<pre><code class="language-http">POST /api/v2/oauth/token HTTP/1.1
+Host: api.mobilecore.win
+Content-Type: application/json
+Content-Length: 207
+
+{&quot;grant_type&quot;:&quot;authorization_code&quot;,&quot;client_id&quot;:&quot;example-reader&quot;,&quot;redirect_uri&quot;:&quot;org.example.reader://oauth/callback&quot;,&quot;code&quot;:&quot;CODE_FROM_CALLBACK&quot;,&quot;code_verifier&quot;:&quot;dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk&quot;}
+</code></pre>
+<pre><code class="language-bash">curl -i -X POST 'https://api.mobilecore.win/api/v2/oauth/token' -H 'Content-Type: application/json' --data-binary '{&quot;grant_type&quot;:&quot;authorization_code&quot;,&quot;client_id&quot;:&quot;example-reader&quot;,&quot;redirect_uri&quot;:&quot;org.example.reader://oauth/callback&quot;,&quot;code&quot;:&quot;CODE_FROM_CALLBACK&quot;,&quot;code_verifier&quot;:&quot;dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk&quot;}'
+</code></pre>
+<h2>响应</h2>
+<pre><code class="language-http">HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  &quot;access_token&quot;: &quot;ACCESS_TOKEN&quot;,
+  &quot;token_type&quot;: &quot;Bearer&quot;,
+  &quot;expires_in&quot;: 900,
+  &quot;refresh_token&quot;: &quot;REFRESH_TOKEN&quot;,
+  &quot;scope&quot;: &quot;profile.read offline_access&quot;,
+  &quot;consent_id&quot;: &quot;11111111-2222-4333-8444-555555555555&quot;
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>access_token</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>token_type</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>expires_in</td>
+<td>integer/string (int32)</td>
+<td>是</td>
+<td>pattern="^-?(?:0&#124;[1-9]\d*)$"</td>
+</tr>
+<tr>
+<td>refresh_token</td>
+<td>null/string</td>
+<td>未标必填</td>
+<td>—</td>
+</tr>
+<tr>
+<td>scope</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>consent_id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>状态</strong>　200 OK · 400 Bad Request · 401 Unauthorized · 429 Too Many Requests</p>
+<p><strong>错误</strong>　常见 code 包括 VALIDATION_FAILED、AUTH_REQUIRED、FORBIDDEN、NOT_FOUND。本模块还可能返回 OAUTH_INVALID_REQUEST、OAUTH_INVALID_CLIENT、OAUTH_INVALID_GRANT、OAUTH_UNSUPPORTED_GRANT_TYPE。错误体可能为空，先判断 HTTP 状态。参见<a href="transport.html">处理规则</a>。</p></div>
+<div class="foot"><a href="scopes.html">权限矩阵</a>　<a href="transport.html">错误处理</a>　<a href="changes.html">兼容性</a>　<a href="index.html">返回首页</a></div></body></html>

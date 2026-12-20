@@ -1,0 +1,23 @@
+# Messaging
+
+- [**GET** /api/v1/conversations](get_api_v1_conversations.md)　读取会话 · 用户会话
+- [**POST** /api/v1/conversations](post_api_v1_conversations.md)　提交会话 · 用户会话
+- [**GET** /api/v1/conversations/{conversationId}](get_api_v1_conversations_conversationId.md)　读取会话 · 用户会话
+- [**PATCH** /api/v1/conversations/{conversationId}](patch_api_v1_conversations_conversationId.md)　修改会话 · 用户会话
+- [**POST** /api/v1/conversations/{conversationId}/leave](post_api_v1_conversations_conversationId_leave.md)　提交退出群聊 · 用户会话
+- [**POST** /api/v1/conversations/{conversationId}/members](post_api_v1_conversations_conversationId_members.md)　提交成员 · 用户会话
+- [**DELETE** /api/v1/conversations/{conversationId}/members/{userId}](delete_api_v1_conversations_conversationId_members_userId.md)　删除成员 · 用户会话
+- [**GET** /api/v1/conversations/{conversationId}/messages](get_api_v1_conversations_conversationId_messages.md)　读取消息 · 用户会话
+- [**POST** /api/v1/conversations/{conversationId}/messages](post_api_v1_conversations_conversationId_messages.md)　提交消息 · 用户会话
+- [**POST** /api/v1/conversations/{conversationId}/messages/{messageId}/recall](post_api_v1_conversations_conversationId_messages_messageId_recall.md)　提交撤回 · 用户会话
+- [**POST** /api/v1/conversations/{conversationId}/read](post_api_v1_conversations_conversationId_read.md)　提交已读 · 用户会话
+- [**GET** /api/v2/social/conversations](get_api_v2_social_conversations.md)　读取会话 · 用户会话
+- [**POST** /api/v2/social/conversations](post_api_v2_social_conversations.md)　提交会话 · 用户会话
+- [**GET** /api/v2/social/conversations/{conversationId}](get_api_v2_social_conversations_conversationId.md)　读取会话 · 用户会话
+- [**GET** /api/v2/social/conversations/{conversationId}/messages](get_api_v2_social_conversations_conversationId_messages.md)　读取消息 · 用户会话
+- [**POST** /api/v2/social/conversations/{conversationId}/messages](post_api_v2_social_conversations_conversationId_messages.md)　提交消息 · 用户会话
+- [**POST** /api/v2/social/conversations/{conversationId}/read](post_api_v2_social_conversations_conversationId_read.md)　提交已读 · 用户会话
+- [**GET** /api/v2/social/conversations/{id}/draft](get_api_v2_social_conversations_id_draft.md)　读取草稿 · 第一方专用
+- [**PUT** /api/v2/social/conversations/{id}/draft](put_api_v2_social_conversations_id_draft.md)　设置草稿 · 第一方专用
+- [**GET** /api/v2/social/conversations/{id}/search](get_api_v2_social_conversations_id_search.md)　读取搜索 · 第一方专用
+- [**PATCH** /api/v2/social/conversations/{id}/settings](patch_api_v2_social_conversations_id_settings.md)　修改会话设置 · 第一方专用

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>API Changelog 与兼容性 · MobileCore</title><link rel="stylesheet" href="site.css"></head>
+<body><div class="top"><div><a href="index.html"><b>MobileCore</b></a><a href="search.html">API 检索</a><a href="wp8.html">WP8.x</a><a href="store.html">Store</a><a href="social.html">Social</a><a href="integration.html">应用接入</a></div></div>
+<div class="page article"><div class="tag">开发者参考　/　2026.12.20</div><h1>API Changelog 与兼容性</h1>
+<p>本页记录 2026 年 12 月 20 日参考版的契约核对结果，不表示当天部署了全部功能。版本判断以路径、注册政策和实际响应为准。没有正式停止服务的日期时，不推测下线时间。</p>
+<table>
+<thead>
+<tr>
+<th>范围</th>
+<th>现状和迁移建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/api/v1 与 /api/v2</td>
+<td>并存。v2 仍按草案兼容。没有全局废弃 v1。v2 Social 仍需 v1 执行部分好友、互动、附件和撤回操作</td>
+</tr>
+<tr>
+<td>字段命名</td>
+<td>v1 消息常用 clientMessageId，v2 使用 client_message_id。v2 的 beforeSeq、afterSeq 仍是驼峰查询名。按字段映射，读端允许未知字段</td>
+</tr>
+<tr>
+<td>OAuth</td>
+<td>token 与 revoke 接收 JSON。刷新会轮换，不能并发复用。用户信息含 subject 与 sub，按实际返回字段读取</td>
+</tr>
+<tr>
+<td>活动</td>
+<td>读取单个 live 需要 activity.write 和 activity.read。共享偏好引入 revision 冲突检查。心跳可以发空对象</td>
+</tr>
+<tr>
+<td>商店</td>
+<td>分页历史与精确历史有两种响应。目录筛选使用 minSystemVersion，详情设备筛选用 systemVersion。区分签名包和离线套件</td>
+</tr>
+<tr>
+<td>旧版更新</td>
+<td><a href="get_updates_social_json.html">Social 旧更新清单</a>是兼容入口，可能未配置。新客户端按包身份走 updates/check。没有官方删除日期</td>
+</tr>
+<tr>
+<td>开发者资格</td>
+<td>POST /api/v1/developer/applications 当前固定 403，转人工认证。不要依赖它自动批准。OAuth 登记走 v2 apps</td>
+</tr>
+<tr>
+<td>文件</td>
+<td>附件小文件仍可走 multipart。分块暂存会话有有效期，上传偏移与下载 Range 不可混用</td>
+</tr>
+<tr>
+<td>设备</td>
+<td>现有 UWP SDK 和已上架 Windows 10 客户端不能直接装到 WP8.x。无可靠回跳、TLS 或签名验证时按设备指南降级</td>
+</tr>
+</tbody>
+</table>
+<h2>与自动生成契约的差异</h2>
+<p>按独立服务合并 v1、v2。补充三个 WebSocket 握手、来电 wake、上传分块、应用共享偏好和多个 IResult 响应类型。内部服务校验、审核管理、网页表单和直接密码登录不属于公开第三方规范。不要从自动生成页面推断“看不到路由就不存在”或“有 Bearer 就能调用”。</p>
+<h2>升级检查清单</h2>
+<p>同一应用保留准确 Package Identity、Publisher、PhoneProductId、Client ID、回调、协议、证书链及本地数据路径。比较四段版本，核对实际变体、授权状态和兼容范围。升级后应复测热启动、冷启动、令牌刷新、断网、回调、同步冲突和历史包读取。未完成原机验证前不承诺原位升级。</p></div>
+<div class="foot"><a href="scopes.html">权限矩阵</a>　<a href="transport.html">错误处理</a>　<a href="changes.html">兼容性</a>　<a href="index.html">返回首页</a></div></body></html>

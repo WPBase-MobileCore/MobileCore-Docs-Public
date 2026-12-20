@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Store · MobileCore</title><link rel="stylesheet" href="site.css"></head>
+<body><div class="top"><div><a href="index.html"><b>MobileCore</b></a><a href="search.html">API 检索</a><a href="wp8.html">WP8.x</a><a href="store.html">Store</a><a href="social.html">Social</a><a href="integration.html">应用接入</a></div></div>
+<div class="page catalog"><div class="tag">开发者参考　/　2026.12.20</div><h1>Store</h1>
+<ul>
+<li><a href="get_Client_id_download.html"><strong>GET</strong> /Client/{id}/download</a>　读取下载文件 · 匿名公开</li>
+<li><a href="head_Client_id_download.html"><strong>HEAD</strong> /Client/{id}/download</a>　检查下载文件 · 匿名公开</li>
+<li><a href="get_api_v1_apps.html"><strong>GET</strong> /api/v1/apps</a>　读取应用 · 匿名公开</li>
+<li><a href="get_api_v1_apps_catalog_identities.html"><strong>GET</strong> /api/v1/apps/catalog/identities</a>　读取安装身份索引 · 匿名公开</li>
+<li><a href="get_api_v1_apps_library_orders.html"><strong>GET</strong> /api/v1/apps/library/orders</a>　读取订单 · 第三方授权</li>
+<li><a href="post_api_v1_apps_app_acquire.html"><strong>POST</strong> /api/v1/apps/{app}/acquire</a>　提交免费获取 · 第三方授权</li>
+<li><a href="get_api_v1_apps_app_ownership.html"><strong>GET</strong> /api/v1/apps/{app}/ownership</a>　读取权益 · 第三方授权</li>
+<li><a href="get_api_v1_apps_app_reviews.html"><strong>GET</strong> /api/v1/apps/{app}/reviews</a>　读取评价 · 匿名公开</li>
+<li><a href="delete_api_v1_apps_app_reviews_mine.html"><strong>DELETE</strong> /api/v1/apps/{app}/reviews/mine</a>　删除我的评价 · 第三方授权</li>
+<li><a href="post_api_v1_apps_app_reviews_mine.html"><strong>POST</strong> /api/v1/apps/{app}/reviews/mine</a>　提交我的评价 · 第三方授权</li>
+<li><a href="post_api_v1_apps_app_reviews_reviewId_report.html"><strong>POST</strong> /api/v1/apps/{app}/reviews/{reviewId}/report</a>　提交举报 · 第三方授权</li>
+<li><a href="get_api_v1_apps_idOrSlug.html"><strong>GET</strong> /api/v1/apps/{idOrSlug}</a>　读取应用详情 · 匿名公开</li>
+<li><a href="get_api_v1_apps_id_related.html"><strong>GET</strong> /api/v1/apps/{id}/related</a>　读取相关推荐 · 匿名公开</li>
+<li><a href="get_api_v1_apps_id_versions.html"><strong>GET</strong> /api/v1/apps/{id}/versions</a>　读取版本历史 · 匿名公开</li>
+<li><a href="get_api_v1_apps_id_versions_versionId.html"><strong>GET</strong> /api/v1/apps/{id}/versions/{versionId}</a>　读取版本历史 · 匿名公开</li>
+<li><a href="get_api_v1_categories.html"><strong>GET</strong> /api/v1/categories</a>　读取分类 · 匿名公开</li>
+<li><a href="get_api_v1_developers_slug.html"><strong>GET</strong> /api/v1/developers/{slug}</a>　读取开发者 · 匿名公开</li>
+<li><a href="get_api_v1_featured.html"><strong>GET</strong> /api/v1/featured</a>　读取推荐 · 匿名公开</li>
+<li><a href="get_api_v1_me.html"><strong>GET</strong> /api/v1/me</a>　读取我的资料 · 第三方授权</li>
+<li><a href="get_api_v1_packages_id.html"><strong>GET</strong> /api/v1/packages/{id}</a>　读取软件包 · 匿名公开</li>
+<li><a href="get_api_v1_packages_id_dependencies_dependencyId.html"><strong>GET</strong> /api/v1/packages/{id}/dependencies/{dependencyId}</a>　读取依赖解析 · 匿名公开</li>
+<li><a href="get_api_v1_packages_id_dependencies_dependencyId_framework.html"><strong>GET</strong> /api/v1/packages/{id}/dependencies/{dependencyId}/framework</a>　读取依赖框架 · 匿名公开</li>
+<li><a href="get_api_v1_packages_id_dependencies_dependencyId_framework_frameworkId_download.html"><strong>GET</strong> /api/v1/packages/{id}/dependencies/{dependencyId}/framework/{frameworkId}/download</a>　读取下载文件 · 匿名公开</li>
+<li><a href="head_api_v1_packages_id_dependencies_dependencyId_framework_frameworkId_download.html"><strong>HEAD</strong> /api/v1/packages/{id}/dependencies/{dependencyId}/framework/{frameworkId}/download</a>　检查下载文件 · 匿名公开</li>
+<li><a href="get_api_v1_packages_id_download.html"><strong>GET</strong> /api/v1/packages/{id}/download</a>　读取下载文件 · 匿名公开</li>
+<li><a href="head_api_v1_packages_id_download.html"><strong>HEAD</strong> /api/v1/packages/{id}/download</a>　检查下载文件 · 匿名公开</li>
+<li><a href="get_api_v1_updates.html"><strong>GET</strong> /api/v1/updates</a>　读取更新 · 匿名公开</li>
+<li><a href="post_api_v1_updates_check.html"><strong>POST</strong> /api/v1/updates/check</a>　检查兼容更新 · 匿名公开</li>
+<li><a href="get_assets_id.html"><strong>GET</strong> /assets/{id}</a>　读取资源 · 匿名公开</li>
+</ul></div>
+<div class="foot"><a href="scopes.html">权限矩阵</a>　<a href="transport.html">错误处理</a>　<a href="changes.html">兼容性</a>　<a href="index.html">返回首页</a></div></body></html>

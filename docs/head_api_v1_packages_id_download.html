@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>检查下载文件 · MobileCore</title><link rel="stylesheet" href="site.css"></head>
+<body><div class="top"><div><a href="index.html"><b>MobileCore</b></a><a href="search.html">API 检索</a><a href="wp8.html">WP8.x</a><a href="store.html">Store</a><a href="social.html">Social</a><a href="integration.html">应用接入</a></div></div>
+<div class="page article"><div class="tag">开发者参考　/　2026.12.20</div><h1>检查下载文件</h1>
+<p><strong>Store · 匿名公开 · v1</strong></p>
+<pre><code>HEAD https://api.mobilecore.win/api/v1/packages/{id}/download
+</code></pre>
+<p>已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。 只接受与元数据一致的长度和摘要。续传仅追加起点匹配的 206，200 重建文件。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。</p>
+<p><strong>鉴权</strong>　无需资源访问令牌。未声明通用分页。 兼容状态见<a href="changes.html">变更记录</a>。</p>
+<h2>参数</h2>
+<p>未列出的位置无额外业务参数。— 表示未声明固定值，允许 null 与可省略分别判断。字段必填列以绑定契约为准，条件要求见上文。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>path · id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>正文</strong>　无</p>
+<h2>HTTP 与 curl</h2>
+<p>示例为合成数据，请替换标识、令牌与时间。写操作只在获准的测试环境运行。</p>
+<pre><code class="language-http">HEAD /api/v1/packages/11111111-2222-4333-8444-555555555555/download HTTP/1.1
+Host: api.mobilecore.win
+
+
+</code></pre>
+<pre><code class="language-bash">curl -I 'https://api.mobilecore.win/api/v1/packages/11111111-2222-4333-8444-555555555555/download'
+</code></pre>
+<h2>响应</h2>
+<pre><code class="language-http">HTTP/1.1 200 OK
+Content-Length: 1024
+ETag: &quot;example&quot;
+</code></pre>
+<p><strong>状态</strong>　200 OK · 404 Not Found · 429 Too Many Requests</p>
+<p><strong>错误</strong>　常见 code 包括 VALIDATION_FAILED、AUTH_REQUIRED、FORBIDDEN、NOT_FOUND。本模块还可能返回 FREE_ONLY、RANGE_NOT_SATISFIABLE。错误体可能为空，先判断 HTTP 状态。参见<a href="transport.html">处理规则</a>。</p></div>
+<div class="foot"><a href="scopes.html">权限矩阵</a>　<a href="transport.html">错误处理</a>　<a href="changes.html">兼容性</a>　<a href="index.html">返回首页</a></div></body></html>

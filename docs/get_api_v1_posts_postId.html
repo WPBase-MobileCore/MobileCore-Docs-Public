@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>读取动态 · MobileCore</title><link rel="stylesheet" href="site.css"></head>
+<body><div class="top"><div><a href="index.html"><b>MobileCore</b></a><a href="search.html">API 检索</a><a href="wp8.html">WP8.x</a><a href="store.html">Store</a><a href="social.html">Social</a><a href="integration.html">应用接入</a></div></div>
+<div class="page article"><div class="tag">开发者参考　/　2026.12.20</div><h1>读取动态</h1>
+<p><strong>Social · 用户会话 · v1</strong></p>
+<pre><code>GET https://api.mobilecore.win/api/v1/posts/{postId}
+</code></pre>
+<p>按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。</p>
+<p><strong>鉴权</strong>　Authorization 头使用 Bearer。未声明固定范围。未声明通用分页。 兼容状态见<a href="changes.html">变更记录</a>。</p>
+<h2>参数</h2>
+<p>未列出的位置无额外业务参数。— 表示未声明固定值，允许 null 与可省略分别判断。字段必填列以绑定契约为准，条件要求见上文。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>path · postId</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>正文</strong>　无</p>
+<h2>HTTP 与 curl</h2>
+<p>示例为合成数据，请替换标识、令牌与时间。写操作只在获准的测试环境运行。</p>
+<pre><code class="language-http">GET /api/v1/posts/11111111-2222-4333-8444-555555555555 HTTP/1.1
+Host: api.mobilecore.win
+Authorization: Bearer ACCESS_TOKEN
+
+
+</code></pre>
+<pre><code class="language-bash">curl -i -X GET 'https://api.mobilecore.win/api/v1/posts/11111111-2222-4333-8444-555555555555' -H &quot;Authorization: Bearer $ACCESS_TOKEN&quot;
+</code></pre>
+<h2>响应</h2>
+<pre><code class="language-http">HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  &quot;id&quot;: &quot;11111111-2222-4333-8444-555555555555&quot;,
+  &quot;author&quot;: {
+    &quot;id&quot;: &quot;11111111-2222-4333-8444-555555555555&quot;,
+    &quot;username&quot;: &quot;example_reader&quot;,
+    &quot;nickname&quot;: &quot;示例&quot;,
+    &quot;avatarMediaId&quot;: null
+  },
+  &quot;text&quot;: &quot;你好&quot;,
+  &quot;visibility&quot;: &quot;friends&quot;,
+  &quot;mediaIds&quot;: [],
+  &quot;repostOf&quot;: {
+    &quot;id&quot;: &quot;11111111-2222-4333-8444-555555555555&quot;,
+    &quot;author&quot;: {
+      &quot;id&quot;: &quot;11111111-2222-4333-8444-555555555555&quot;,
+      &quot;username&quot;: &quot;example_reader&quot;,
+      &quot;nickname&quot;: &quot;示例&quot;,
+      &quot;avatarMediaId&quot;: null
+    },
+    &quot;text&quot;: null,
+    &quot;mediaIds&quot;: [],
+    &quot;deleted&quot;: false,
+    &quot;restricted&quot;: false
+  },
+  &quot;likeCount&quot;: 1,
+  &quot;commentCount&quot;: 1,
+  &quot;likedByViewer&quot;: false,
+  &quot;createdAtUtc&quot;: &quot;2026-12-20T00:00:00Z&quot;,
+  &quot;updatedAtUtc&quot;: &quot;2026-12-20T00:00:00Z&quot;,
+  &quot;editedAtUtc&quot;: null,
+  &quot;share&quot;: {
+    &quot;available&quot;: false,
+    &quot;share&quot;: {
+      &quot;share_ref&quot;: &quot;EXAMPLE_REF&quot;,
+      &quot;owner_user_id&quot;: &quot;11111111-2222-4333-8444-555555555555&quot;,
+      &quot;app_id&quot;: &quot;example-reader&quot;,
+      &quot;content_ref&quot;: {
+        &quot;app_id&quot;: &quot;example-reader&quot;,
+        &quot;content_type_id&quot;: &quot;book&quot;,
+        &quot;provider_content_id&quot;: &quot;book-1&quot;,
+        &quot;owner_user_id&quot;: null
+      },
+      &quot;card_type_id&quot;: &quot;book&quot;,
+      &quot;channel&quot;: &quot;Stable&quot;,
+      &quot;audience&quot;: &quot;self&quot;,
+      &quot;created_at&quot;: &quot;2026-12-20T00:00:00Z&quot;,
+      &quot;revoked_at&quot;: null
+    },
+    &quot;card&quot;: {
+      &quot;schema_version&quot;: &quot;example&quot;,
+      &quot;app_id&quot;: &quot;example-reader&quot;,
+      &quot;card_type_id&quot;: &quot;book&quot;,
+      &quot;template_version&quot;: &quot;example&quot;,
+      &quot;template_hash&quot;: &quot;example&quot;,
+      &quot;content_ref&quot;: {
+        &quot;app_id&quot;: &quot;example-reader&quot;,
+        &quot;content_type_id&quot;: &quot;book&quot;,
+        &quot;provider_content_id&quot;: &quot;book-1&quot;,
+        &quot;owner_user_id&quot;: null
+      },
+      &quot;payload&quot;: {},
+      &quot;fallback_title&quot;: &quot;示例图书&quot;,
+      &quot;fallback_url&quot;: null,
+      &quot;actions&quot;: [],
+      &quot;issued_at&quot;: &quot;2026-12-20T00:00:00Z&quot;,
+      &quot;expires_at&quot;: null
+    },
+    &quot;fallback&quot;: {
+      &quot;title&quot;: &quot;example&quot;,
+      &quot;source_app_id&quot;: &quot;example&quot;,
+      &quot;available&quot;: false,
+      &quot;url&quot;: null
+    },
+    &quot;deep_link&quot;: {
+      &quot;app_id&quot;: &quot;example-reader&quot;,
+      &quot;app_name&quot;: &quot;example&quot;,
+      &quot;icon_url&quot;: null,
+      &quot;protocol_uris&quot;: [],
+      &quot;uri&quot;: null
+    },
+    &quot;template&quot;: {}
+  }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>author</td>
+<td>UserSummaryResponse</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>author.id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>author.username</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>author.nickname</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>author.avatarMediaId</td>
+<td>null/string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>text</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>visibility</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>mediaIds</td>
+<td>array → string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>repostOf</td>
+<td>null / RepostReferenceResponse</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>repostOf.id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>repostOf.author</td>
+<td>null / UserSummaryResponse</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>repostOf.author.id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>repostOf.author.username</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>repostOf.author.nickname</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>repostOf.author.avatarMediaId</td>
+<td>null/string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>repostOf.text</td>
+<td>null/string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>repostOf.mediaIds</td>
+<td>array → string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>repostOf.deleted</td>
+<td>boolean</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>repostOf.restricted</td>
+<td>boolean</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>likeCount</td>
+<td>integer/string (int32)</td>
+<td>是</td>
+<td>pattern="^-?(?:0&#124;[1-9]\d*)$"</td>
+</tr>
+<tr>
+<td>commentCount</td>
+<td>integer/string (int32)</td>
+<td>是</td>
+<td>pattern="^-?(?:0&#124;[1-9]\d*)$"</td>
+</tr>
+<tr>
+<td>likedByViewer</td>
+<td>boolean</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>createdAtUtc</td>
+<td>string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>updatedAtUtc</td>
+<td>string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>editedAtUtc</td>
+<td>null/string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share</td>
+<td>null / ShareResolveResponse</td>
+<td>未标必填</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.available</td>
+<td>boolean</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.share</td>
+<td>ShareRecordDto</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.share.share_ref</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.share.owner_user_id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.share.app_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.share.content_ref</td>
+<td>ContentRefDto</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.share.content_ref.app_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.share.content_ref.content_type_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.share.content_ref.provider_content_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.share.content_ref.owner_user_id</td>
+<td>null/string (uuid)</td>
+<td>未标必填</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.share.card_type_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.share.channel</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.share.audience</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.share.created_at</td>
+<td>string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.share.revoked_at</td>
+<td>null/string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.card</td>
+<td>null / CardEnvelopeDto</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.card.schema_version</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.card.app_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.card.card_type_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.card.template_version</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.card.template_hash</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.card.content_ref</td>
+<td>ContentRefDto</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.card.content_ref.app_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.card.content_ref.content_type_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.card.content_ref.provider_content_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.card.content_ref.owner_user_id</td>
+<td>null/string (uuid)</td>
+<td>未标必填</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.card.payload</td>
+<td>JsonElement</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.card.fallback_title</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.card.fallback_url</td>
+<td>null/string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.card.actions</td>
+<td>array → CardActionDto</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.card.actions[].action_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.card.actions[].label</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.card.actions[].uri</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.card.actions[].requires_installed_app</td>
+<td>boolean</td>
+<td>未标必填</td>
+<td>default=true</td>
+</tr>
+<tr>
+<td>share.card.issued_at</td>
+<td>string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.card.expires_at</td>
+<td>null/string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.fallback</td>
+<td>CardFallbackDto</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.fallback.title</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.fallback.source_app_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.fallback.available</td>
+<td>boolean</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.fallback.url</td>
+<td>null/string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.deep_link</td>
+<td>null / ShareDeepLinkDto</td>
+<td>未标必填</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.deep_link.app_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.deep_link.app_name</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.deep_link.icon_url</td>
+<td>null/string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.deep_link.protocol_uris</td>
+<td>array → string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.deep_link.uri</td>
+<td>null/string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>share.template</td>
+<td>JSON</td>
+<td>未标必填</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>状态</strong>　200 OK · 401 Unauthorized · 403 Forbidden · 404 Not Found · 429 Too Many Requests</p>
+<p><strong>错误</strong>　常见 code 包括 VALIDATION_FAILED、AUTH_REQUIRED、FORBIDDEN、NOT_FOUND。本模块还可能返回 SOCIAL_BLOCKED、SOCIAL_SELF_ACTION、SOCIAL_ALREADY_FRIENDS。错误体可能为空，先判断 HTTP 状态。参见<a href="transport.html">处理规则</a>。</p></div>
+<div class="foot"><a href="scopes.html">权限矩阵</a>　<a href="transport.html">错误处理</a>　<a href="changes.html">兼容性</a>　<a href="index.html">返回首页</a></div></body></html>

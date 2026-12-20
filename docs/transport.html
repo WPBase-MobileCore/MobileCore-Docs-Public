@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HTTP、错误与重试 · MobileCore</title><link rel="stylesheet" href="site.css"></head>
+<body><div class="top"><div><a href="index.html"><b>MobileCore</b></a><a href="search.html">API 检索</a><a href="wp8.html">WP8.x</a><a href="store.html">Store</a><a href="social.html">Social</a><a href="integration.html">应用接入</a></div></div>
+<div class="page article"><div class="tag">开发者参考　/　2026.12.20</div><h1>HTTP、错误与重试</h1>
+<h2>入口与服务发现</h2>
+<p>默认服务源为 https://api.mobilecore.win，网页商店为 https://store.wpbase.org。对<a href="get_well_known_mobilecore_v1.html">发现文档</a>使用匿名 GET，拒绝重定向、非 HTTPS、未知来源和重复键。首行 MobileCore/1，第二行 revision=1，其余行按首个等号分为服务名和源。当前 Identity、OAuth、Social、Store、Activity、Storage、Sync、Updates 指向同一 API 源。固定一次操作使用的源，失败时退回已验证配置，不能将令牌转发到未知主机。</p>
+<h2>请求约定</h2>
+<ul>
+<li>默认 UTF-8 JSON。Content-Type 按条目选择，Content-Length 交由 HTTP 库按实际字节生成。GET 不带请求体，DELETE content 是带 JSON 的特例。二进制流和 204 没有 JSON 示例。多段表单由库生成 boundary，示例中的 abc 只展示编码，不是有效安装包或图片。</li>
+<li>参数名保持原样，路径分段和查询参数分别编码。字符串 UUID 按标准带连字符格式发送。时间使用带时区的 ISO 8601，四段版本保持字符串。游标是不透明字符串，页码与序号是整数。部分 .NET 绑定器兼容数字字符串，发送时优先 JSON 数字。</li>
+<li>只在相同来源的授权请求发送 Authorization: Bearer。签名地址、授权参数、cookie、消息体和设备标识均不得写入公开日志。示例的时间、数字、标识及业务内容为结构示意，未实际创建这些资源。生成请求后仍要按模板、当前所有权和实际时钟补充字段。</li>
+<li>对已缓存的公开元数据采用 If-None-Match。304 只能复用相同源、相同查询和同一安全上下文的缓存。私信、通知、位置和令牌不进入共享缓存。分页改变筛选、账号或排序时清空旧游标。不要假设相邻页没有重叠。</li>
+</ul>
+<h2>异常分支</h2>
+<pre><code class="language-http">HTTP/1.1 400 Bad Request
+Content-Type: application/problem+json
+
+{&quot;status&quot;:400,&quot;title&quot;:&quot;请求参数无效。&quot;,&quot;code&quot;:&quot;VALIDATION_FAILED&quot;,&quot;errors&quot;:{&quot;page&quot;:[&quot;页码无效。&quot;]}}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>客户端动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200、201、204</td>
+<td>分别处理结果、创建结果和无正文。200 中仍可能有同步冲突</td>
+</tr>
+<tr>
+<td>206、304</td>
+<td>检查字节区间或缓存身份</td>
+</tr>
+<tr>
+<td>302</td>
+<td>仅在授权浏览器或显式支持的依赖解析中处理，重新验证目标</td>
+</tr>
+<tr>
+<td>400、415、422</td>
+<td>核对字段、正文编码、媒体类型和摘要。不要原样重试校验失败的请求</td>
+</tr>
+<tr>
+<td>401</td>
+<td>检查令牌是否已失效，按授权状态串行刷新一次</td>
+</tr>
+<tr>
+<td>403</td>
+<td>检查 scope、所有权、客户端准入及角色。不要循环登录</td>
+</tr>
+<tr>
+<td>404</td>
+<td>可能未公开、不可见、已撤回或不存在，停止读取并隐藏敏感信息</td>
+</tr>
+<tr>
+<td>409</td>
+<td>根据业务码重读版本、上传偏移或幂等记录。保留待确认修改</td>
+</tr>
+<tr>
+<td>413、416</td>
+<td>检查大小和字节范围，必要时重建临时文件</td>
+</tr>
+<tr>
+<td>429、503</td>
+<td>有 Retry-After 时遵守。无提示时使用带抖动的有界退避</td>
+</tr>
+<tr>
+<td>超时、5xx</td>
+<td>区分传输中断和业务失败。读取可有限重试，写操作先核对是否已经生效</td>
+</tr>
+</tbody>
+</table>
+<p>错误格式可能为 Problem Details、只有 code 的对象、浏览器 HTML 或空正文。遇到未知 code 按 HTTP 状态降级。traceId 如存在可供私下排查。限流数字为源码默认配置，代理、部署和账号风控可能更严格。接口页列出模块相关错误供识别，不保证每个处理分支都会返回全部代码。</p></div>
+<div class="foot"><a href="scopes.html">权限矩阵</a>　<a href="transport.html">错误处理</a>　<a href="changes.html">兼容性</a>　<a href="index.html">返回首页</a></div></body></html>

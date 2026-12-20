@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>修改会话 · MobileCore</title><link rel="stylesheet" href="site.css"></head>
+<body><div class="top"><div><a href="index.html"><b>MobileCore</b></a><a href="search.html">API 检索</a><a href="wp8.html">WP8.x</a><a href="store.html">Store</a><a href="social.html">Social</a><a href="integration.html">应用接入</a></div></div>
+<div class="page article"><div class="tag">开发者参考　/　2026.12.20</div><h1>修改会话</h1>
+<p><strong>Messaging · 用户会话 · v1</strong></p>
+<pre><code>PATCH https://api.mobilecore.win/api/v1/conversations/{conversationId}
+</code></pre>
+<p>限会话成员。屏蔽或非成员可能返回 404。撤回后清理正文、引用、附件缓存。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。</p>
+<p><strong>鉴权</strong>　Authorization 头使用 Bearer。未声明固定范围。未声明通用分页。 兼容状态见<a href="changes.html">变更记录</a>。</p>
+<h2>参数</h2>
+<p>未列出的位置无额外业务参数。— 表示未声明固定值，允许 null 与可省略分别判断。字段必填列以绑定契约为准，条件要求见上文。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>path · conversationId</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>正文</strong>　application/json</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>title</td>
+<td>null/string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2>HTTP 与 curl</h2>
+<p>示例为合成数据，请替换标识、令牌与时间。写操作只在获准的测试环境运行。</p>
+<pre><code class="language-http">PATCH /api/v1/conversations/11111111-2222-4333-8444-555555555555 HTTP/1.1
+Host: api.mobilecore.win
+Authorization: Bearer ACCESS_TOKEN
+Content-Type: application/json
+Content-Length: 14
+
+{&quot;title&quot;:null}
+</code></pre>
+<pre><code class="language-bash">curl -i -X PATCH 'https://api.mobilecore.win/api/v1/conversations/11111111-2222-4333-8444-555555555555' -H &quot;Authorization: Bearer $ACCESS_TOKEN&quot; -H 'Content-Type: application/json' --data-binary '{&quot;title&quot;:null}'
+</code></pre>
+<h2>响应</h2>
+<pre><code class="language-http">HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  &quot;id&quot;: &quot;11111111-2222-4333-8444-555555555555&quot;,
+  &quot;type&quot;: &quot;example&quot;,
+  &quot;title&quot;: null,
+  &quot;createdBy&quot;: {
+    &quot;id&quot;: &quot;11111111-2222-4333-8444-555555555555&quot;,
+    &quot;username&quot;: &quot;example_reader&quot;,
+    &quot;nickname&quot;: &quot;示例&quot;,
+    &quot;avatarMediaId&quot;: null
+  },
+  &quot;members&quot;: [],
+  &quot;lastMessage&quot;: {
+    &quot;id&quot;: &quot;11111111-2222-4333-8444-555555555555&quot;,
+    &quot;senderId&quot;: &quot;11111111-2222-4333-8444-555555555555&quot;,
+    &quot;kind&quot;: &quot;text&quot;,
+    &quot;body&quot;: null,
+    &quot;serverSeq&quot;: 1,
+    &quot;createdAtUtc&quot;: &quot;2026-12-20T00:00:00Z&quot;,
+    &quot;isRecalled&quot;: false
+  },
+  &quot;unreadCount&quot;: 1,
+  &quot;createdAtUtc&quot;: &quot;2026-12-20T00:00:00Z&quot;,
+  &quot;updatedAtUtc&quot;: &quot;2026-12-20T00:00:00Z&quot;,
+  &quot;lastMessageAtUtc&quot;: null,
+  &quot;lastActivityAtUtc&quot;: &quot;2026-12-20T00:00:00Z&quot;,
+  &quot;avatarId&quot;: null,
+  &quot;announcement&quot;: null,
+  &quot;typingUntil&quot;: null
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>type</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>title</td>
+<td>null/string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>createdBy</td>
+<td>ConversationUserResponse</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>createdBy.id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>createdBy.username</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>createdBy.nickname</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>createdBy.avatarMediaId</td>
+<td>null/string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>members</td>
+<td>array → ConversationMemberResponse</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>members[].userId</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>members[].username</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>members[].nickname</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>members[].avatarMediaId</td>
+<td>null/string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>members[].role</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>members[].joinedAtUtc</td>
+<td>string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>members[].lastReadServerSeq</td>
+<td>integer/string (int64)</td>
+<td>是</td>
+<td>pattern="^-?(?:0&#124;[1-9]\d*)$"</td>
+</tr>
+<tr>
+<td>lastMessage</td>
+<td>null / ConversationLastMessageResponse</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>lastMessage.id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>lastMessage.senderId</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>lastMessage.kind</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>lastMessage.body</td>
+<td>null/string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>lastMessage.serverSeq</td>
+<td>integer/string (int64)</td>
+<td>是</td>
+<td>pattern="^-?(?:0&#124;[1-9]\d*)$"</td>
+</tr>
+<tr>
+<td>lastMessage.createdAtUtc</td>
+<td>string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>lastMessage.isRecalled</td>
+<td>boolean</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>unreadCount</td>
+<td>integer/string (int32)</td>
+<td>是</td>
+<td>pattern="^-?(?:0&#124;[1-9]\d*)$"</td>
+</tr>
+<tr>
+<td>createdAtUtc</td>
+<td>string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>updatedAtUtc</td>
+<td>string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>lastMessageAtUtc</td>
+<td>null/string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>lastActivityAtUtc</td>
+<td>string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>pinned</td>
+<td>boolean</td>
+<td>未标必填</td>
+<td>default=false</td>
+</tr>
+<tr>
+<td>muted</td>
+<td>boolean</td>
+<td>未标必填</td>
+<td>default=false</td>
+</tr>
+<tr>
+<td>avatarId</td>
+<td>null/string (uuid)</td>
+<td>未标必填</td>
+<td>—</td>
+</tr>
+<tr>
+<td>announcement</td>
+<td>null/string</td>
+<td>未标必填</td>
+<td>—</td>
+</tr>
+<tr>
+<td>typingUntil</td>
+<td>null/string (date-time)</td>
+<td>未标必填</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>状态</strong>　200 OK · 400 Bad Request · 401 Unauthorized · 403 Forbidden · 404 Not Found · 429 Too Many Requests</p>
+<p><strong>错误</strong>　常见 code 包括 VALIDATION_FAILED、AUTH_REQUIRED、FORBIDDEN、NOT_FOUND。本模块还可能返回 MESSAGING_CLIENT_MESSAGE_ID_CONFLICT、MESSAGING_RECALL_WINDOW_EXPIRED、MESSAGING_NOT_MESSAGE_SENDER。错误体可能为空，先判断 HTTP 状态。参见<a href="transport.html">处理规则</a>。</p></div>
+<div class="foot"><a href="scopes.html">权限矩阵</a>　<a href="transport.html">错误处理</a>　<a href="changes.html">兼容性</a>　<a href="index.html">返回首页</a></div></body></html>

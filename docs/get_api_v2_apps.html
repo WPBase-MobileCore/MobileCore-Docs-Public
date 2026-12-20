@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>读取应用 · MobileCore</title><link rel="stylesheet" href="site.css"></head>
+<body><div class="top"><div><a href="index.html"><b>MobileCore</b></a><a href="search.html">API 检索</a><a href="wp8.html">WP8.x</a><a href="store.html">Store</a><a href="social.html">Social</a><a href="integration.html">应用接入</a></div></div>
+<div class="page article"><div class="tag">开发者参考　/　2026.12.20</div><h1>读取应用</h1>
+<p><strong>Developer · 第三方授权 · v2 草案</strong></p>
+<pre><code>GET https://api.mobilecore.win/api/v2/apps
+</code></pre>
+<p>仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 应用所有者会话。首次登记应由已登录的开发者或平台协助完成。名称 1–120 字符。版本为三段数字。回调绝对地址不含片段或用户信息。每组 URI 至多 20 个，权限至多 32 项，说明 1–500 字符，definitions 为对象。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。</p>
+<p><strong>鉴权</strong>　Authorization 头使用 Bearer。未声明固定范围。按响应下一页标志继续，筛选条件变化时重置。 兼容状态见<a href="changes.html">变更记录</a>。</p>
+<h2>参数</h2>
+<p>未列出的位置无额外业务参数。— 表示未声明固定值，允许 null 与可省略分别判断。字段必填列以绑定契约为准，条件要求见上文。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>query · cursor</td>
+<td>string</td>
+<td>否</td>
+<td>—</td>
+</tr>
+<tr>
+<td>query · limit</td>
+<td>integer/string (int32)</td>
+<td>否</td>
+<td>default=50，pattern="^-?(?:0&#124;[1-9]\d*)$"</td>
+</tr>
+</tbody>
+</table>
+<p><strong>正文</strong>　无</p>
+<h2>HTTP 与 curl</h2>
+<p>示例为合成数据，请替换标识、令牌与时间。写操作只在获准的测试环境运行。</p>
+<pre><code class="language-http">GET /api/v2/apps HTTP/1.1
+Host: api.mobilecore.win
+Authorization: Bearer ACCESS_TOKEN
+
+
+</code></pre>
+<pre><code class="language-bash">curl -i -X GET 'https://api.mobilecore.win/api/v2/apps' -H &quot;Authorization: Bearer $ACCESS_TOKEN&quot;
+</code></pre>
+<h2>响应</h2>
+<pre><code class="language-http">HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  &quot;items&quot;: [
+    {
+      &quot;app_id&quot;: &quot;example-reader&quot;,
+      &quot;name&quot;: &quot;Example Reader&quot;,
+      &quot;current_version&quot;: &quot;example&quot;,
+      &quot;status&quot;: &quot;example&quot;,
+      &quot;license&quot;: null,
+      &quot;icon_url&quot;: null,
+      &quot;callback_uris&quot;: [],
+      &quot;protocol_uris&quot;: [],
+      &quot;scopes&quot;: [],
+      &quot;definitions&quot;: {},
+      &quot;created_at&quot;: &quot;2026-12-20T00:00:00Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-12-20T00:00:00Z&quot;
+    }
+  ],
+  &quot;next_cursor&quot;: null
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>items</td>
+<td>array → AppResponse</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].app_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].name</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].current_version</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].status</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].license</td>
+<td>null/string</td>
+<td>未标必填</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].icon_url</td>
+<td>null/string</td>
+<td>未标必填</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].callback_uris</td>
+<td>array → string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].protocol_uris</td>
+<td>array → string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].scopes</td>
+<td>array → AppScopeResponse</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].scopes[].scope</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].scopes[].required</td>
+<td>boolean</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].scopes[].description</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].definitions</td>
+<td>JsonElement</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].created_at</td>
+<td>string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].updated_at</td>
+<td>string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>next_cursor</td>
+<td>null/string</td>
+<td>未标必填</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>状态</strong>　200 OK · 400 Bad Request · 401 Unauthorized · 403 Forbidden · 429 Too Many Requests</p>
+<p><strong>错误</strong>　常见 code 包括 VALIDATION_FAILED、AUTH_REQUIRED、FORBIDDEN、NOT_FOUND。本模块还可能返回 DEVELOPER_VERIFICATION_REQUIRED、APP_REGISTRY_CONFLICT、CARD_PREVIEW_INVALID。错误体可能为空，先判断 HTTP 状态。参见<a href="transport.html">处理规则</a>。</p></div>
+<div class="foot"><a href="scopes.html">权限矩阵</a>　<a href="transport.html">错误处理</a>　<a href="changes.html">兼容性</a>　<a href="index.html">返回首页</a></div></body></html>

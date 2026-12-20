@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>提交已读 · MobileCore</title><link rel="stylesheet" href="site.css"></head>
+<body><div class="top"><div><a href="index.html"><b>MobileCore</b></a><a href="search.html">API 检索</a><a href="wp8.html">WP8.x</a><a href="store.html">Store</a><a href="social.html">Social</a><a href="integration.html">应用接入</a></div></div>
+<div class="page article"><div class="tag">开发者参考　/　2026.12.20</div><h1>提交已读</h1>
+<p><strong>Notifications · 用户会话 · v1</strong></p>
+<pre><code>POST https://api.mobilecore.win/api/v1/notifications/{notificationId}/read
+</code></pre>
+<p>只读取或更新当前收件人的数据。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。</p>
+<p><strong>鉴权</strong>　Authorization 头使用 Bearer。未声明固定范围。未声明通用分页。 兼容状态见<a href="changes.html">变更记录</a>。</p>
+<h2>参数</h2>
+<p>未列出的位置无额外业务参数。— 表示未声明固定值，允许 null 与可省略分别判断。字段必填列以绑定契约为准，条件要求见上文。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>path · notificationId</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>正文</strong>　无</p>
+<h2>HTTP 与 curl</h2>
+<p>示例为合成数据，请替换标识、令牌与时间。写操作只在获准的测试环境运行。</p>
+<pre><code class="language-http">POST /api/v1/notifications/11111111-2222-4333-8444-555555555555/read HTTP/1.1
+Host: api.mobilecore.win
+Authorization: Bearer ACCESS_TOKEN
+
+
+</code></pre>
+<pre><code class="language-bash">curl -i -X POST 'https://api.mobilecore.win/api/v1/notifications/11111111-2222-4333-8444-555555555555/read' -H &quot;Authorization: Bearer $ACCESS_TOKEN&quot;
+</code></pre>
+<h2>响应</h2>
+<pre><code class="language-http">HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  &quot;id&quot;: &quot;11111111-2222-4333-8444-555555555555&quot;,
+  &quot;type&quot;: &quot;example&quot;,
+  &quot;actor&quot;: {
+    &quot;id&quot;: &quot;11111111-2222-4333-8444-555555555555&quot;,
+    &quot;username&quot;: &quot;example_reader&quot;,
+    &quot;nickname&quot;: &quot;示例&quot;,
+    &quot;avatarMediaId&quot;: null
+  },
+  &quot;subjectId&quot;: null,
+  &quot;commentId&quot;: null,
+  &quot;createdAtUtc&quot;: &quot;2026-12-20T00:00:00Z&quot;,
+  &quot;readAtUtc&quot;: null,
+  &quot;isRead&quot;: false
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>type</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>actor</td>
+<td>NotificationActorResponse</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>actor.id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>actor.username</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>actor.nickname</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>actor.avatarMediaId</td>
+<td>null/string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>subjectId</td>
+<td>null/string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>commentId</td>
+<td>null/string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>createdAtUtc</td>
+<td>string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>readAtUtc</td>
+<td>null/string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>isRead</td>
+<td>boolean</td>
+<td>是</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>状态</strong>　200 OK · 401 Unauthorized · 403 Forbidden · 404 Not Found · 429 Too Many Requests</p>
+<p><strong>错误</strong>　常见 code 包括 VALIDATION_FAILED、AUTH_REQUIRED、FORBIDDEN、NOT_FOUND。错误体可能为空，先判断 HTTP 状态。参见<a href="transport.html">处理规则</a>。</p></div>
+<div class="foot"><a href="scopes.html">权限矩阵</a>　<a href="transport.html">错误处理</a>　<a href="changes.html">兼容性</a>　<a href="index.html">返回首页</a></div></body></html>

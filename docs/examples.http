@@ -1,0 +1,38 @@
+### 读取服务发现
+GET https://api.mobilecore.win/.well-known/mobilecore/v1
+Accept: */*
+
+
+### 读取应用
+GET https://api.mobilecore.win/api/v1/apps?page=1&pageSize=24&q=reader
+Accept: */*
+
+
+### 读取安装身份索引
+GET https://api.mobilecore.win/api/v1/apps/catalog/identities?page=1
+Accept: */*
+
+
+### 读取分类
+GET https://api.mobilecore.win/api/v1/categories
+Accept: */*
+
+
+### 读取推荐
+GET https://api.mobilecore.win/api/v1/featured
+Accept: */*
+
+
+### 读取系统信息
+GET https://api.mobilecore.win/api/v1/system/info
+Accept: */*
+
+
+### 读取更新
+GET https://api.mobilecore.win/api/v1/updates?page=1&pageSize=24
+Accept: */*
+
+
+### 读取授权确认
+GET https://api.mobilecore.win/api/v2/oauth/authorize?response_type=code&client_id=example-reader&redirect_uri=org.example.reader%3A%2F%2Foauth%2Fcallback&state=EXAMPLE_ONLY_32_BYTES_REPLACE_BEFORE_USE&code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM&code_challenge_method=S256&scope=profile.read+offline_access
+Accept: */*
