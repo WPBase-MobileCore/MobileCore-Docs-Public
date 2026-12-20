@@ -41,6 +41,8 @@
 
 ## 浏览与贡献
 
+[HTTPS 文档站](https://wpbase-mobilecore.github.io/MobileCore-Docs-Public/) · [离线包与机器可读文件](https://github.com/WPBase-MobileCore/MobileCore-Docs-Public/releases/tag/docs-2026.12.20)
+
 下载本仓库后直接打开 docs/index.html，或从上方 Markdown 链接开始。网页无需构建或运行脚本即可阅读。报告错误请注明方法、路径、系统、状态码、最小脱敏复现和预期结果。请先阅读[贡献说明](CONTRIBUTING.md)。
 
 原创文档及随附示例采用 [CC BY 4.0](LICENSE)。署名时请注明 MobileCore 文档贡献者并链接至原文。
