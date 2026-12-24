@@ -1,0 +1,37 @@
+name: Documentation or contract error
+description: Report an incorrect API description, example, or generated page.
+title: "[Docs]: "
+labels: [documentation]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Affected page or file
+      description: URL and source Markdown path, if known.
+    validations:
+      required: true
+  - type: input
+    id: operation
+    attributes:
+      label: Method and path
+      placeholder: GET /api/v1/...
+  - type: textarea
+    id: problem
+    attributes:
+      label: Incorrect text and proposed correction
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Contract evidence
+      description: OpenAPI path, schema, response code, or sanitized synthetic example.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety confirmation
+      options:
+        - label: No tokens, personal data, log secrets, or private implementation included.
+          required: true

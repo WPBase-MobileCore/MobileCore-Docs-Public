@@ -1,0 +1,26 @@
+name: Documentation improvement
+description: Propose new reference content or a documentation workflow improvement.
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Reader problem and use case
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed content or change
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Public contract sources
+      description: OpenAPI operation/schema, public guide, or synthetic example.
+  - type: textarea
+    id: impact
+    attributes:
+      label: Compatibility and translation impact
