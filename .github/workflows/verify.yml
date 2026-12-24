@@ -16,3 +16,15 @@ jobs:
       - run: python build.py
       - run: python validate.py openapi.json
       - run: git diff --exit-code -- docs
+
+  shared-docs-ci:
+    name: Shared documentation CI
+    uses: WPBase-MobileCore/.github/.github/workflows/docs-ci.yml@d1de92fed7adb660e4b9ef229e7feec058db7f8f
+    with:
+      python-version: '3.12'
+      requirements-file: requirements.txt
+      build-command: python build.py
+      validation-commands: '["python validate.py openapi.json"]'
+      generated-path: docs
+      artifact-name: mobilecore-docs-verified
+      artifact-path: docs/
