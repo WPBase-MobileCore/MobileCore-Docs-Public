@@ -44,7 +44,8 @@ Content-Type: application/json
       "name": "Example Reader",
       "slug": "example-reader",
       "description": "example",
-      "sortOrder": 1
+      "sortOrder": 1,
+      "isDependency": false
     }
   ]
 }
@@ -58,6 +59,7 @@ Content-Type: application/json
 | items[].slug | string | 是 | — |
 | items[].description | string | 是 | — |
 | items[].sortOrder | integer | 是 | — |
+| items[].isDependency | boolean | 是 | 独立依赖分类标记，不计入应用总数 |
 
 
 **状态**　200 OK · 429 Too Many Requests

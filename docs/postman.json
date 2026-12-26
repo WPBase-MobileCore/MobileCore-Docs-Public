@@ -363,6 +363,51 @@
             "url": "{{api}}/assets/11111111-2222-4333-8444-555555555555",
             "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。 默认全局 600 次/60 秒，429 遵守 Retry-After。私有，最多 300 秒。读取可有限退避重试。"
           }
+        },
+        {
+          "name": "读取依赖组件 · GET /api/v1/dependencies",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/dependencies",
+            "description": "匿名公开。列出已审核、隐藏上架且来源为 Microsoft Store 的固定框架组件。依赖分类独立展示，不计入应用总数。仅返回签名原件与已核验摘要。 框架只接受审核提升的 Verified；精确 Microsoft 零售字节/发布者/身份/版本/架构/SHA-256 匹配不是服务端证书链验证。"
+          }
+        },
+        {
+          "name": "独立解析依赖组件 · GET /api/v1/dependencies/resolve",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/dependencies/resolve?name=Microsoft.NET.Native.Framework.1.7&publisher=CN%3DMicrosoft%20Corporation%2C%20O%3DMicrosoft%20Corporation%2C%20L%3DRedmond%2C%20S%3DWashington%2C%20C%3DUS&architecture=Arm&minVersion=1.7.25531.0",
+            "description": "匿名公开。按名称、发布者、最低版本、架构和系统版本独立解析已收录框架。只接受固定的 Microsoft 发布者与已审核摘要；没有匹配来源时返回 404 FRAMEWORK_SOURCE_UNVERIFIED，不重定向到任意 URL。 框架只接受审核提升的 Verified；精确 Microsoft 零售字节/发布者/身份/版本/架构/SHA-256 匹配不是服务端证书链验证。"
+          }
+        },
+        {
+          "name": "读取依赖组件元数据 · GET /api/v1/dependencies/{id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/dependencies/11111111-2222-4333-8444-555555555555",
+            "description": "匿名公开。只返回仍处于隐藏上架、已审核、来源固定且摘要匹配的框架包。 框架只接受审核提升的 Verified；精确 Microsoft 零售字节/发布者/身份/版本/架构/SHA-256 匹配不是服务端证书链验证。"
+          }
+        },
+        {
+          "name": "读取依赖组件文件 · GET /api/v1/dependencies/{id}/download",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/dependencies/11111111-2222-4333-8444-555555555555/download",
+            "description": "匿名公开。下载已固定摘要的微软零售框架原件。支持与普通包下载相同的 Range/If-Range 语义；未收录、撤回或摘要不符时返回 404。 框架只接受审核提升的 Verified；精确 Microsoft 零售字节/发布者/身份/版本/架构/SHA-256 匹配不是服务端证书链验证。"
+          }
+        },
+        {
+          "name": "检查依赖组件文件 · HEAD /api/v1/dependencies/{id}/download",
+          "request": {
+            "method": "HEAD",
+            "header": [],
+            "url": "{{api}}/api/v1/dependencies/11111111-2222-4333-8444-555555555555/download",
+            "description": "匿名公开。只返回下载响应头，不传输正文。 框架只接受审核提升的 Verified；精确 Microsoft 零售字节/发布者/身份/版本/架构/SHA-256 匹配不是服务端证书链验证。"
+          }
         }
       ]
     },
@@ -1800,6 +1845,56 @@
               "raw": "{\"payload\":{\"title\":\"示例图书\"}}"
             }
           }
+        },
+        {
+          "name": "读取我的所有权认领 · GET /api/v1/developer/ownership-claims",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/developer/ownership-claims",
+            "description": "第三方授权。仅返回当前认证开发者提交的外部应用所有权认领及审核状态；不会因原应用显示名称相同而自动批准。 审核与转移仅管理员通过 /api/v1/admin/external-apps/claims 与 /decision 处理，不属于第三方公开契约。"
+          }
+        },
+        {
+          "name": "提交所有权认领 · POST /api/v1/developer/apps/{id}/ownership-claims",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/developer/apps/22222222-2222-4222-8222-222222222222/ownership-claims",
+            "description": "第三方授权。仅已认证且状态正常的开发者可提交。需说明原创或授权证明；GitHub 仓库必须与原收录仓库一致，Microsoft Store 收录不允许仅凭 GitHub 自动证明。管理员批准后才转移管理权并保留应用 ID、版本、包、下载、评分和历史。 审核与转移仅管理员通过 /api/v1/admin/external-apps/claims 与 /decision 处理，不属于第三方公开契约。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"proofSummary\":\"我是该仓库的维护者，并附上发布记录。\",\"proofUrl\":\"https://example.invalid/proof\",\"githubRepo\":\"example/demo-app\"}"
+            }
+          }
+        },
+        {
+          "name": "验证 GitHub 认领文件 · POST /api/v1/developer/ownership-claims/{id}/verify-github",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/developer/ownership-claims/11111111-2222-4333-8444-555555555555/verify-github",
+            "description": "第三方授权。读取原仓库 .mobilecore-claims/{nonce}.txt 并核对随机 nonce 与应用 GUID。验证通过只代表材料已核对，管理员仍会复核并决定是否转移。 审核与转移仅管理员通过 /api/v1/admin/external-apps/claims 与 /decision 处理，不属于第三方公开契约。"
+          }
         }
       ]
     },
@@ -2542,8 +2637,8 @@
                 "value": "Bearer {{accessToken}}"
               }
             ],
-            "url": "{{api}}/api/v2/cards/example-reader/example",
-            "description": "第三方授权。检查内容归属、受众、撤销和接收人。不得扩大原受众或自动执行卡片动作。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+            "url": "{{api}}/api/v2/cards/mobilecore-store-uwp/store.app",
+            "description": "第三方授权。读取已注册的 Store Card 2.1 模板。第一方 app_id 为 mobilecore-store-uwp、mega-social、mobilecore-social-uwp 或 mobilecore-social-android；card_type_id 与 content_type_id 为 store.app 或 store.wish。store.app.default 与 store.wish.default 的 template_version 均为 1.0.0。将最后一个路径段替换为 store.wish 可读取许愿模板。检查内容归属、受众、撤销和接收人，不得扩大原受众或自动执行卡片动作。 第一方模板缓存 300 秒；icon_url/name 来自已注册应用，缺失时可为 null。"
           }
         },
         {
@@ -2779,6 +2874,186 @@
               "mode": "raw",
               "raw": "{\"state\":\"online\",\"ttl_seconds\":120,\"device_id\":\"example-phone\"}"
             }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wishes",
+      "item": [
+        {
+          "name": "读取许愿池 · GET /api/v1/wishes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/wishes?sort=hot&q=reader&page=1&pageSize=24",
+            "description": "匿名公开。公开浏览需求收集条目，支持按最热、最新、进行中、已完成排序及状态、分类、平台、关联应用和关键词筛选。已隐藏、已删除或已合并条目不会公开返回。 author.oauthSubject 未绑定时为 null；isMine 由服务端计算，匿名访问为 false。"
+          }
+        },
+        {
+          "name": "发布许愿 · POST /api/v1/wishes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Idempotency-Key",
+                "value": "example-idempotency-key-001"
+              }
+            ],
+            "url": "{{api}}/api/v1/wishes",
+            "description": "第三方授权。登录用户请求开发新应用或请求收录已有应用。Idempotency-Key（优先）或 X-Idempotency-Key 按当前作者与规范化正文请求哈希绑定；同键同正文返回已有条目（200），同键不同正文返回 409 CONFLICT。R4 之前 request_hash 为空的旧行继续按原键重放。点赞不代表管理员最终审批结果。 author.oauthSubject 为稳定 OAuth subject（未绑定时为 null）；isMine 由服务端比较当前用户与 author.id。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"请求上架示例应用\",\"description\":\"希望 MobileCore 收录并上架一款适合 Windows 10 Mobile 的示例应用。\",\"requestType\":\"ListExisting\",\"categorySlug\":\"tools\",\"targetPlatforms\":[\"windows-10-mobile\",\"android\"],\"sourceUrl\":\"https://example.invalid/app\",\"gitHubRepo\":\"example/demo-app\"}"
+            }
+          }
+        },
+        {
+          "name": "读取我的许愿 · GET /api/v1/wishes/mine",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/wishes/mine?page=1&pageSize=24",
+            "description": "第三方授权。分页读取当前登录用户发布的许愿，包含待处理、已认领或已关闭等非公开管理状态。 每项 isMine 为 true；author.oauthSubject 可能为 null。"
+          }
+        },
+        {
+          "name": "读取许愿详情 · GET /api/v1/wishes/{id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/wishes/11111111-2222-4333-8444-555555555555",
+            "description": "匿名公开。公开读取单条未隐藏许愿的完整说明、关联应用、认领开发者与公开进度事件。登录用户可携带会话读取 likedByMe。 author.oauthSubject 未绑定时为 null；isMine 由服务端计算，匿名访问为 false。"
+          }
+        },
+        {
+          "name": "修改我的许愿 · PATCH /api/v1/wishes/{id}",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/wishes/11111111-2222-4333-8444-555555555555",
+            "description": "第三方授权。仅发布者本人可修改待处理或已关注状态的许愿；已认领、开发中、完成、隐藏或合并后不可直接编辑。 author.oauthSubject 未绑定时为 null；isMine 由服务端计算，匿名访问为 false。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"请求上架示例应用\",\"description\":\"希望 MobileCore 收录并上架一款适合 Windows 10 Mobile 的示例应用。\",\"requestType\":\"ListExisting\",\"categorySlug\":\"tools\",\"targetPlatforms\":[\"windows-10-mobile\",\"android\"],\"sourceUrl\":\"https://example.invalid/app\",\"githubRepo\":\"example/demo-app\"}"
+            }
+          }
+        },
+        {
+          "name": "删除我的许愿 · DELETE /api/v1/wishes/{id}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/wishes/11111111-2222-4333-8444-555555555555",
+            "description": "第三方授权。仅发布者本人可删除待处理或已关注的许愿；进入认领或开发流程后需联系管理员处理。 author.oauthSubject 未绑定时为 null；isMine 由服务端计算，匿名访问为 false。"
+          }
+        },
+        {
+          "name": "赞许愿 · POST /api/v1/wishes/{id}/likes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/wishes/11111111-2222-4333-8444-555555555555/likes",
+            "description": "第三方授权。同一账号对同一条许愿最多一个赞；重复调用幂等并返回最新计数。 author.oauthSubject 未绑定时为 null；isMine 由服务端计算，匿名访问为 false。"
+          }
+        },
+        {
+          "name": "取消赞许愿 · DELETE /api/v1/wishes/{id}/likes",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{api}}/api/v1/wishes/11111111-2222-4333-8444-555555555555/likes",
+            "description": "第三方授权。取消当前账号的赞；未点赞时重复调用保持幂等。 author.oauthSubject 未绑定时为 null；isMine 由服务端计算，匿名访问为 false。"
+          }
+        },
+        {
+          "name": "认领许愿 · POST /api/v1/wishes/{id}/claim",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/wishes/11111111-2222-4333-8444-555555555555/claim",
+            "description": "第三方授权。仅已认证且状态正常的开发者可认领；可同时关联自己可管理的 Store 应用。已完成、重复、隐藏或已删除的许愿会被拒绝。 需要 Developer 或 Administrator 角色以及 CanManage=true 的有效 Developer 成员资格；note 去空白后最多保留 500 字符。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"note\":\"计划在下次更新上架。\",\"linkedApplicationId\":\"33333333-3333-4333-8333-333333333333\"}"
+            }
+          }
+        },
+        {
+          "name": "关联自己的应用 · PUT /api/v1/wishes/{id}/linked-app",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/api/v1/wishes/11111111-2222-4333-8444-555555555555/linked-app",
+            "description": "第三方授权。已认领该许愿的开发者可将自己可管理的 Store 应用关联到许愿；标记完成时应用必须已发布上架。 调用者必须是该许愿的认领开发者且成员资格有效；关联应用必须属于同一开发者。",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"applicationId\":\"33333333-3333-4333-8333-333333333333\"}"
+            }
+          }
+        },
+        {
+          "name": "读取应用相关许愿 · GET /api/v1/apps/{idOrSlug}/wishes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/api/v1/apps/example-app/wishes?limit=6",
+            "description": "匿名公开。返回关联到已公开普通应用（不含依赖分类或隐藏框架）的公开许愿，最多 20 条。 author.oauthSubject 未绑定时为 null；isMine 由服务端计算，匿名访问为 false。"
           }
         }
       ]

@@ -13,6 +13,22 @@
 | 开发者资格 | POST /api/v1/developer/applications 当前固定 403，转人工认证。不要依赖它自动批准。OAuth 登记走 v2 apps |
 | 文件 | 附件小文件仍可走 multipart。分块暂存会话有有效期，上传偏移与下载 Range 不可混用 |
 | 设备 | 现有 UWP SDK 和已上架 Windows 10 客户端不能直接装到 WP8.x。无可靠回跳、TLS 或签名验证时按设备指南降级 |
+| 依赖组件与许愿池 | 新增依赖组件列表/独立解析/下载与许愿池公开、成员、开发者认领接口；分类响应增加 isDependency。依赖分类不计入应用总数。外部收录应用通过来源归属字段区分原公布者与 MobileCore 维护者 |
+| 框架签名信任 | 隐藏 Microsoft 框架在审核时仅对固定发布者、APPX、精确名称/版本/架构/SHA-256 pin、大小/系统范围均匹配且外层签名为 `Present` 的第一方零售原件提升为 `Verified`，然后才允许收录与解析。保证是精确字节与独立审核摘要匹配，不是服务端完成 Microsoft 证书链验证；已有 `Present` 行会失败关闭至重新审核，Windows 部署端仍须验证签名 |
+| 再分发授权 | `redistributionAllowed=false` 的外部应用仍显示公开元数据，但服务端不返回可分发版本、包、安装身份、更新、依赖/框架解析与下载内容；不得镜像安装包 |
+| 许愿幂等 | `Idempotency-Key` 优先，`X-Idempotency-Key` 次之，按当前作者与规范化正文哈希绑定。同键同正文返回原条目，同键不同正文返回 409 `CONFLICT`；R4 前空哈希旧行继续重放 |
+| 许愿 viewer 字段 | `author.oauthSubject` 是稳定 OAuth subject，未绑定时为 `null`；`isMine` 由服务端比较当前用户与 `author.id`，匿名访问为 `false`。客户端不得用 `oauthSubject` 推断本地作者身份 |
+| 开发者认领资格 | 许愿认领要求 Developer 或 Administrator 角色，并要求 `CanManage=true` 的有效 Developer 成员资格；管理员角色本身不够。关联应用必须属于同一开发者 |
+| 商店/许愿卡片 | 已注册 `store.app`/`store.wish` Card 2.1，第一方 app ID、模板版本、哈希、payload 与动作见[第一方卡片契约](cards-store.md)。客户端仅接受固定商店域名和严格 slug/GUID，原生打开失败时回退网页 |
+
+## R4 迁移与回滚边界
+
+- 先备份数据库并验证恢复流程，再应用 R4 迁移；迁移成功不代表线上部署或客户端验收完成。
+- `wishes.request_hash` 对既有行默认空字符串。空哈希旧行按原幂等键继续重放，不能检测旧行正文变化；R4 后新写入的行才保存请求哈希。
+- 第一方卡片迁移对四个第一方应用写入规范定义；相同 ID 的定义以规范内容为准，无关定义保留，并只补充缺失的协议回调与 scope。其 `Down` 故意为空，回滚不会删除这些补充项。
+- 原始 R4 迁移的 `Up` 会把 `mobilecore-framework-%` 应用的原分类写入备份表；`Down` 先恢复这些分类再删除备份表，但仍会删除许愿、认领、来源历史等表/列，且不会删除已植入的依赖分类。不要把 `Down` 当作无损回滚；需要回滚时使用已验证的备份与兼容应用版本。
+- Android Social OAuth 客户端迁移只在不存在时创建 `mobilecore-social-android`；预先存在的注册不被接管，`Down` 只删除该迁移自己拥有并登记的应用行。
+- 回滚客户端前先确认服务端仍返回其所需字段。新增响应字段应按未知字段兼容读取，但旧客户端不能假装支持 Card 2.1 或新的幂等冲突语义。
 
 ## 与自动生成契约的差异
 

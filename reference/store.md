@@ -48,3 +48,15 @@ curl -D headers.txt -H 'Range: bytes=1024-' -H "If-Range: $ETAG" "$URL" -o next.
 ## 可选的用户功能
 
 获准的 Store 客户端先读 [me](get_api_v1_me.md) 的 permissions，再开放订单、免费获取和评价。写评价时使用当前 revision，发生冲突重读。普通第三方应用没有自动的审核、发布和安装权限。
+
+## 外部收录与来源归属
+
+外部收录应用（GitHub、Microsoft Store 或其他已审核来源）与开发者自行上架分开记录。详情中的 originalAuthor、originalPublisher、sourcePlatform、sourceLabel、originalListingUrl、repositoryUrl、productId 与 maintenanceLabel 仅表示来源归属，不代表原作者已注册或认证 MobileCore 账号；未认领时不得把署名显示成已认证开发者。`redistributionAllowed=false` 时应用元数据仍公开，但服务端同时拒绝公开版本、包、安装身份、更新候选、依赖/框架解析以及下载、HEAD、Range 和离线套件中的对应内容；客户端只展示元数据、原始页面与安全外链，不镜像安装包。原作者认领需要开发者身份、证明材料和审计记录；[开发者所有权认领](post_api_v1_developer_apps_id_ownership_claims.md)经管理员批准后只转移管理权，保留应用 ID、版本、包、下载、评分、评论和历史。
+
+## 依赖组件与独立解析
+
+[依赖列表](get_api_v1_dependencies.md)只返回已审核、隐藏上架、已固定摘要的微软零售框架原件。框架审核会把同时满足固定 Microsoft 发布者、APPX 格式、精确名称/版本/架构/SHA-256 pin、已提交大小与系统范围、外层签名 `Present` 的第一方零售原件提升为 `Verified`，随后才允许框架准入与解析。该保证是“字节与独立审核的 Microsoft 零售 APPX 摘要及身份匹配”，不是服务端完成 Microsoft 证书链验证；已有 `Present` 发布行会失败关闭，直到重新审核。Windows 部署端仍须执行签名信任检查。[独立解析](get_api_v1_dependencies_resolve.md)供本地包安装器按 name、publisher、architecture、minVersion 和 systemVersion 查找匹配框架；缺少来源时返回 404 FRAMEWORK_SOURCE_UNVERIFIED，不跟着父包 ID 或任意 URL 下载。依赖分类由 [categories](get_api_v1_categories.md) 的 isDependency 标识，不计入应用总数。客户端仍需在下载后核对大小、SHA-256、架构、版本、发布者和签名，并分别处理 XAP 与 APPX/APPXBUNDLE。
+
+## 许愿池与共享卡片
+
+[许愿池列表](get_api_v1_wishes.md)、[许愿详情](get_api_v1_wishes_id.md)与[应用关联许愿](get_api_v1_apps_idOrSlug_wishes.md)支持公开浏览请求开发新应用或请求收录已有应用。[发布](post_api_v1_wishes.md)使用用户会话并支持 `Idempotency-Key`（优先）或 `X-Idempotency-Key`：同一作者、同一键与同一规范化正文返回原条目，同一键配不同正文返回 409 `CONFLICT`。同一账号对同一条目最多一个赞，赞与取消赞均幂等。只有已验证且状态正常的开发者可通过[认领](post_api_v1_wishes_id_claim.md)和[关联应用](put_api_v1_wishes_id_linked_app.md)更新进度；可用应用由[开发者应用选择器](get_api_v1_developer_applications.md)返回。商店与许愿卡片使用已注册的 Card 2.1 共享内容 `store.app`/`store.wish`，模板、动作与回退地址见[第一方卡片契约](cards-store.md)；客户端必须先验证来源、应用 slug、许愿 GUID 和域名，再尝试原生打开或回退网页。

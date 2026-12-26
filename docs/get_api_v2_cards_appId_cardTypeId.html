@@ -5,7 +5,7 @@
 <p><strong>Content · 第三方授权 · v2 草案</strong></p>
 <pre><code>GET https://api.mobilecore.win/api/v2/cards/{appId}/{cardTypeId}
 </code></pre>
-<p>检查内容归属、受众、撤销和接收人。不得扩大原受众或自动执行卡片动作。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。</p>
+<p>检查内容归属、受众、撤销和接收人。不得扩大原受众或自动执行卡片动作。R4 第一方 Store 注册 <code>mobilecore-store-uwp</code>、<code>mega-social</code>、<code>mobilecore-social-uwp</code>、<code>mobilecore-social-android</code> 的 <code>store.app</code>/<code>store.wish</code> Card 2.1 模板；版本均为 <code>1.0.0</code>，哈希与动作见<a href="cards-store.html">第一方卡片契约</a>。默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。</p>
 <p><strong>鉴权</strong>　Authorization 头使用 Bearer。未声明固定范围。未声明通用分页。 兼容状态见<a href="changes.html">变更记录</a>。</p>
 <h2>参数</h2>
 <p>未列出的位置无额外业务参数。— 表示未声明固定值，允许 null 与可省略分别判断。字段必填列以绑定契约为准，条件要求见上文。</p>
@@ -36,29 +36,29 @@
 <p><strong>正文</strong>　无</p>
 <h2>HTTP 与 curl</h2>
 <p>示例为合成数据，请替换标识、令牌与时间。写操作只在获准的测试环境运行。</p>
-<pre><code class="language-http">GET /api/v2/cards/example-reader/example HTTP/1.1
+<pre><code class="language-http">GET /api/v2/cards/mobilecore-store-uwp/store.app HTTP/1.1
 Host: api.mobilecore.win
 Authorization: Bearer ACCESS_TOKEN
 
 
 </code></pre>
-<pre><code class="language-bash">curl -i -X GET 'https://api.mobilecore.win/api/v2/cards/example-reader/example' -H &quot;Authorization: Bearer $ACCESS_TOKEN&quot;
+<pre><code class="language-bash">curl -i -X GET 'https://api.mobilecore.win/api/v2/cards/mobilecore-store-uwp/store.app' -H &quot;Authorization: Bearer $ACCESS_TOKEN&quot;
 </code></pre>
 <h2>响应</h2>
 <pre><code class="language-http">HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-  &quot;app_id&quot;: &quot;example-reader&quot;,
-  &quot;name&quot;: &quot;Example Reader&quot;,
+  &quot;app_id&quot;: &quot;mobilecore-store-uwp&quot;,
+  &quot;name&quot;: &quot;MobileCore Store UWP&quot;,
   &quot;icon_url&quot;: null,
-  &quot;card_type_id&quot;: &quot;book&quot;,
-  &quot;content_type_id&quot;: &quot;book&quot;,
-  &quot;display_name&quot;: &quot;example&quot;,
-  &quot;template_version&quot;: &quot;example&quot;,
-  &quot;template_hash&quot;: &quot;example&quot;,
-  &quot;template&quot;: {},
-  &quot;cache_ttl_seconds&quot;: 1
+  &quot;card_type_id&quot;: &quot;store.app&quot;,
+  &quot;content_type_id&quot;: &quot;store.app&quot;,
+  &quot;display_name&quot;: &quot;Store App&quot;,
+  &quot;template_version&quot;: &quot;1.0.0&quot;,
+  &quot;template_hash&quot;: &quot;68e4154776d6eb87&quot;,
+  &quot;template&quot;: {&quot;nodes&quot;: [{&quot;type&quot;: &quot;stack&quot;, &quot;children&quot;: [{&quot;type&quot;: &quot;image&quot;, &quot;field&quot;: &quot;iconUrl&quot;, &quot;aspect&quot;: &quot;square&quot;}, {&quot;type&quot;: &quot;text&quot;, &quot;field&quot;: &quot;name&quot;, &quot;style&quot;: &quot;title&quot;, &quot;max_lines&quot;: 2}, {&quot;type&quot;: &quot;text&quot;, &quot;field&quot;: &quot;shortDescription&quot;, &quot;style&quot;: &quot;body&quot;, &quot;max_lines&quot;: 3}, {&quot;type&quot;: &quot;text&quot;, &quot;field&quot;: &quot;developerName&quot;, &quot;style&quot;: &quot;caption&quot;}, {&quot;type&quot;: &quot;badge&quot;, &quot;field&quot;: &quot;categoryName&quot;}, {&quot;type&quot;: &quot;action&quot;, &quot;style&quot;: &quot;primary&quot;, &quot;action_id&quot;: &quot;open_app&quot;, &quot;label_field&quot;: &quot;name&quot;}], &quot;direction&quot;: &quot;vertical&quot;}], &quot;version&quot;: &quot;1.0.0&quot;, &quot;template_id&quot;: &quot;store.app.default&quot;},
+  &quot;cache_ttl_seconds&quot;: 300
 }
 </code></pre>
 <table>
@@ -79,9 +79,9 @@ Content-Type: application/json
 </tr>
 <tr>
 <td>name</td>
-<td>string</td>
+<td>string/null</td>
 <td>是</td>
-<td>—</td>
+<td>已注册应用名称；缺失时为 null</td>
 </tr>
 <tr>
 <td>icon_url</td>

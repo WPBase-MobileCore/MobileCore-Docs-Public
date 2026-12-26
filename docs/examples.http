@@ -36,3 +36,44 @@ Accept: */*
 ### 读取授权确认
 GET https://api.mobilecore.win/api/v2/oauth/authorize?response_type=code&client_id=example-reader&redirect_uri=org.example.reader%3A%2F%2Foauth%2Fcallback&state=EXAMPLE_ONLY_32_BYTES_REPLACE_BEFORE_USE&code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM&code_challenge_method=S256&scope=profile.read+offline_access
 Accept: */*
+
+### 读取依赖组件
+GET https://api.mobilecore.win/api/v1/dependencies
+Accept: */*
+
+
+### 读取依赖组件独立解析
+GET https://api.mobilecore.win/api/v1/dependencies/resolve?name=Microsoft.NET.Native.Framework.1.7&publisher=CN%3DMicrosoft%20Corporation%2C%20O%3DMicrosoft%20Corporation%2C%20L%3DRedmond%2C%20S%3DWashington%2C%20C%3DUS&architecture=Arm&minVersion=1.7.25531.0&systemVersion=10.0.15063.0
+Accept: */*
+
+
+### 读取许愿池
+GET https://api.mobilecore.win/api/v1/wishes?sort=hot&page=1&pageSize=24
+Accept: */*
+
+
+### 读取我的所有权认领
+GET https://api.mobilecore.win/api/v1/developer/ownership-claims
+Authorization: Bearer $TOKEN
+Accept: */*
+
+
+### 发布许愿（同一作者、键与规范化正文重试时返回原条目）
+POST https://api.mobilecore.win/api/v1/wishes
+Authorization: Bearer $TOKEN
+X-Idempotency-Key: example-wish-request-001
+Content-Type: application/json
+
+{"title":"请求上架示例应用","description":"希望 MobileCore 收录并上架一款适合 Windows 10 Mobile 的示例应用。","requestType":"ListExisting","categorySlug":"tools","targetPlatforms":["windows-10-mobile","android"],"sourceUrl":"https://example.invalid/app","gitHubRepo":"example/demo-app"}
+
+
+### 读取 Store 应用卡片模板（Card 2.1）
+GET https://api.mobilecore.win/api/v2/cards/mobilecore-store-uwp/store.app
+Authorization: Bearer $TOKEN
+Accept: */*
+
+
+### 读取 Store 许愿卡片模板（Card 2.1）
+GET https://api.mobilecore.win/api/v2/cards/mobilecore-store-uwp/store.wish
+Authorization: Bearer $TOKEN
+Accept: */*
