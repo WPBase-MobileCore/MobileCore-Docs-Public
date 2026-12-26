@@ -348,7 +348,7 @@
               }
             ],
             "url": "{{api}}/api/v1/updates/check",
-            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。只读 POST。1–100 个已安装包，四段版本，Beta 包含 Stable 候选。灰度使用稳定的随机设备 UUID。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
+            "description": "匿名公开。已公开商品可匿名浏览。订单、评价和权益绑定当前用户，禁止提交无关安装清单。只读 POST。1–100 个已安装包，四段版本，Beta 包含 Stable 候选。灰度使用稳定的随机设备 UUID。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。 Curated 外部收录应用的服务端自动更新准入在必需归属/许可信息不完整时失败关闭；空结果不等于已经是最新版本。",
             "body": {
               "mode": "raw",
               "raw": "{\"systemVersion\":\"10.0.10586.0\",\"installedPackages\":[{\"identityName\":\"Example.Reader\",\"version\":\"1.0.0.0\",\"architecture\":\"Arm\",\"publisher\":\"CN=Example\"}],\"channel\":\"Stable\",\"deviceFamily\":\"Windows.Mobile\"}"
