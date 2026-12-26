@@ -39,7 +39,7 @@
     "android"
   ],
   "sourceUrl": "https://example.invalid/app",
-  "githubRepo": "example/demo-app"
+  "gitHubRepo": "example/demo-app"
 }</p>
 <pre><code>
 ## HTTP 与 curl
@@ -52,12 +52,12 @@ Host: api.mobilecore.win
 Authorization: Bearer $TOKEN
 Content-Type: application/json
 
-{&quot;title&quot;:&quot;请求上架示例应用&quot;,&quot;description&quot;:&quot;希望 MobileCore 收录并上架一款适合 Windows 10 Mobile 的示例应用。&quot;,&quot;requestType&quot;:&quot;ListExisting&quot;,&quot;categorySlug&quot;:&quot;tools&quot;,&quot;targetPlatforms&quot;:[&quot;windows-10-mobile&quot;,&quot;android&quot;],&quot;sourceUrl&quot;:&quot;https://example.invalid/app&quot;,&quot;githubRepo&quot;:&quot;example/demo-app&quot;}
+{&quot;title&quot;:&quot;请求上架示例应用&quot;,&quot;description&quot;:&quot;希望 MobileCore 收录并上架一款适合 Windows 10 Mobile 的示例应用。&quot;,&quot;requestType&quot;:&quot;ListExisting&quot;,&quot;categorySlug&quot;:&quot;tools&quot;,&quot;targetPlatforms&quot;:[&quot;windows-10-mobile&quot;,&quot;android&quot;],&quot;sourceUrl&quot;:&quot;https://example.invalid/app&quot;,&quot;gitHubRepo&quot;:&quot;example/demo-app&quot;}
 </code></pre>
 <pre><code class="language-bash">curl -i -X PATCH '/api/v1/wishes/11111111-2222-4333-8444-555555555555' \
   -H 'Authorization: Bearer $TOKEN' \
   -H 'Content-Type: application/json' \
-  -d '{&quot;title&quot;:&quot;请求上架示例应用&quot;,&quot;description&quot;:&quot;希望 MobileCore 收录并上架一款适合 Windows 10 Mobile 的示例应用。&quot;,&quot;requestType&quot;:&quot;ListExisting&quot;,&quot;categorySlug&quot;:&quot;tools&quot;,&quot;targetPlatforms&quot;:[&quot;windows-10-mobile&quot;,&quot;android&quot;],&quot;sourceUrl&quot;:&quot;https://example.invalid/app&quot;,&quot;githubRepo&quot;:&quot;example/demo-app&quot;}'
+  -d '{&quot;title&quot;:&quot;请求上架示例应用&quot;,&quot;description&quot;:&quot;希望 MobileCore 收录并上架一款适合 Windows 10 Mobile 的示例应用。&quot;,&quot;requestType&quot;:&quot;ListExisting&quot;,&quot;categorySlug&quot;:&quot;tools&quot;,&quot;targetPlatforms&quot;:[&quot;windows-10-mobile&quot;,&quot;android&quot;],&quot;sourceUrl&quot;:&quot;https://example.invalid/app&quot;,&quot;gitHubRepo&quot;:&quot;example/demo-app&quot;}'
 </code></pre>
 <h2>响应</h2>
 <p><strong>状态</strong>　200 · 400 · 401 · 403 · 404 · 409 · 429</p>
@@ -77,12 +77,13 @@ Content-Type: application/json
     &quot;android&quot;
   ],
   &quot;sourceUrl&quot;: &quot;https://example.invalid/app&quot;,
-  &quot;githubRepo&quot;: &quot;example/demo-app&quot;,
+  &quot;gitHubRepo&quot;: &quot;example/demo-app&quot;,
   &quot;author&quot;: {
     &quot;id&quot;: &quot;22222222-2222-4222-8222-222222222222&quot;,
     &quot;displayName&quot;: &quot;示例用户&quot;,
     &quot;username&quot;: &quot;example-user&quot;,
-    &quot;avatarUrl&quot;: &quot;&quot;
+    &quot;avatarUrl&quot;: &quot;&quot;,
+    &quot;oauthSubject&quot;: &quot;example-oauth-subject&quot;
   },
   &quot;createdAtUtc&quot;: &quot;2026-12-26T00:00:00Z&quot;,
   &quot;updatedAtUtc&quot;: &quot;2026-12-26T00:00:00Z&quot;,
@@ -90,6 +91,7 @@ Content-Type: application/json
   &quot;statusLabel&quot;: &quot;待处理&quot;,
   &quot;likeCount&quot;: 2,
   &quot;likedByMe&quot;: false,
+  &quot;isMine&quot;: true,
   &quot;linkedApplication&quot;: null,
   &quot;claimedByDeveloperName&quot;: &quot;&quot;,
   &quot;claimedByUsername&quot;: &quot;&quot;,
@@ -166,7 +168,7 @@ Content-Type: application/json
 <td>—</td>
 </tr>
 <tr>
-<td>githubRepo</td>
+<td>gitHubRepo</td>
 <td>string</td>
 <td>是</td>
 <td>—</td>
@@ -200,6 +202,12 @@ Content-Type: application/json
 <td>string</td>
 <td>是</td>
 <td>—</td>
+</tr>
+<tr>
+<td>author.oauthSubject</td>
+<td>string/null</td>
+<td>是</td>
+<td>稳定 OAuth subject；未绑定时为 null，不是本地用户 GUID</td>
 </tr>
 <tr>
 <td>createdAtUtc</td>
@@ -236,6 +244,12 @@ Content-Type: application/json
 <td>boolean</td>
 <td>是</td>
 <td>—</td>
+</tr>
+<tr>
+<td>isMine</td>
+<td>boolean</td>
+<td>是</td>
+<td>服务端比较当前用户与 author.id；匿名访问为 false</td>
 </tr>
 <tr>
 <td>linkedApplication</td>

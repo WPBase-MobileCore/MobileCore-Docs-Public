@@ -5,7 +5,7 @@
 <p><strong>Developer · 第三方授权 · v1</strong></p>
 <pre><code>GET https://api.mobilecore.win/api/v1/developer/ownership-claims
 </code></pre>
-<p>读取当前开发者提交的外部应用所有权认领。 仅返回当前认证开发者提交的外部应用所有权认领及审核状态；不会因原应用显示名称相同而自动批准。</p>
+<p>读取当前开发者提交的外部应用所有权认领。 仅返回当前认证开发者提交的外部应用所有权认领及审核状态；不会因原应用显示名称相同而自动批准。审核列表与批准/拒绝仅管理员通过 <code>GET /api/v1/admin/external-apps/claims</code> 和 <code>POST /api/v1/admin/external-apps/claims/{id}/decision</code> 处理，不属于第三方公开契约。</p>
 <p><strong>鉴权</strong>　需要 Bearer 令牌或对应登录会话；写操作还需满足角色与服务端策略。</p>
 <h2>参数</h2>
 <p>未列出的位置无额外业务参数。</p>

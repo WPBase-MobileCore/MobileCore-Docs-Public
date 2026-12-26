@@ -5,7 +5,7 @@
 <p><strong>Wishes · 匿名公开 · v1</strong></p>
 <pre><code>GET https://api.mobilecore.win/api/v1/wishes
 </code></pre>
-<p>浏览许愿池。点赞仅表达关注，不代表管理员最终审批结果。 公开浏览需求收集条目，支持按最热、最新、进行中、已完成排序及状态、分类、平台、关联应用和关键词筛选。已隐藏、已删除或已合并条目不会公开返回。</p>
+<p>浏览许愿池。点赞仅表达关注，不代表管理员最终审批结果。 公开浏览需求收集条目，支持按最热、最新、进行中、已完成排序及状态、分类、平台、关联应用和关键词筛选。已隐藏、已删除或已合并条目不会公开返回。<code>author.oauthSubject</code> 是稳定 OAuth subject，未绑定时为 <code>null</code>；<code>isMine</code> 由服务端比较当前用户与 <code>author.id</code>，匿名访问为 <code>false</code>。</p>
 <p><strong>鉴权</strong>　无需资源访问令牌。</p>
 <h2>参数</h2>
 <table>
@@ -106,12 +106,13 @@ Content-Type: application/json
         &quot;android&quot;
       ],
       &quot;sourceUrl&quot;: &quot;https://example.invalid/app&quot;,
-      &quot;githubRepo&quot;: &quot;example/demo-app&quot;,
+      &quot;gitHubRepo&quot;: &quot;example/demo-app&quot;,
       &quot;author&quot;: {
         &quot;id&quot;: &quot;22222222-2222-4222-8222-222222222222&quot;,
         &quot;displayName&quot;: &quot;示例用户&quot;,
         &quot;username&quot;: &quot;example-user&quot;,
-        &quot;avatarUrl&quot;: &quot;&quot;
+        &quot;avatarUrl&quot;: &quot;&quot;,
+        &quot;oauthSubject&quot;: &quot;example-oauth-subject&quot;
       },
       &quot;createdAtUtc&quot;: &quot;2026-12-26T00:00:00Z&quot;,
       &quot;updatedAtUtc&quot;: &quot;2026-12-26T00:00:00Z&quot;,
@@ -119,6 +120,7 @@ Content-Type: application/json
       &quot;statusLabel&quot;: &quot;待处理&quot;,
       &quot;likeCount&quot;: 2,
       &quot;likedByMe&quot;: false,
+      &quot;isMine&quot;: false,
       &quot;linkedApplication&quot;: null,
       &quot;claimedByDeveloperName&quot;: &quot;&quot;,
       &quot;claimedByUsername&quot;: &quot;&quot;,
@@ -207,7 +209,7 @@ Content-Type: application/json
 <td>—</td>
 </tr>
 <tr>
-<td>items[].githubRepo</td>
+<td>items[].gitHubRepo</td>
 <td>string</td>
 <td>是</td>
 <td>—</td>
@@ -241,6 +243,12 @@ Content-Type: application/json
 <td>string</td>
 <td>是</td>
 <td>—</td>
+</tr>
+<tr>
+<td>items[].author.oauthSubject</td>
+<td>string/null</td>
+<td>是</td>
+<td>稳定 OAuth subject；未绑定时为 null，不是本地用户 GUID</td>
 </tr>
 <tr>
 <td>items[].createdAtUtc</td>
@@ -277,6 +285,12 @@ Content-Type: application/json
 <td>boolean</td>
 <td>是</td>
 <td>—</td>
+</tr>
+<tr>
+<td>items[].isMine</td>
+<td>boolean</td>
+<td>是</td>
+<td>服务端比较当前用户与 author.id；匿名访问为 false</td>
 </tr>
 <tr>
 <td>items[].linkedApplication</td>

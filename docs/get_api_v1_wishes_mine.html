@@ -5,7 +5,7 @@
 <p><strong>Wishes · 第三方授权 · v1</strong></p>
 <pre><code>GET https://api.mobilecore.win/api/v1/wishes/mine
 </code></pre>
-<p>读取当前账号发布的许愿。 分页读取当前登录用户发布的许愿，包含待处理、已认领或已关闭等非公开管理状态。</p>
+<p>读取当前账号发布的许愿。 分页读取当前登录用户发布的许愿，包含待处理、已认领或已关闭等非公开管理状态。每项 <code>isMine</code> 由服务端计算为 <code>true</code>；<code>author.oauthSubject</code> 未绑定时为 <code>null</code>。</p>
 <p><strong>鉴权</strong>　需要 Bearer 令牌或对应登录会话；写操作还需满足角色与服务端策略。</p>
 <h2>参数</h2>
 <table>
@@ -66,12 +66,13 @@ Content-Type: application/json
         &quot;android&quot;
       ],
       &quot;sourceUrl&quot;: &quot;https://example.invalid/app&quot;,
-      &quot;githubRepo&quot;: &quot;example/demo-app&quot;,
+      &quot;gitHubRepo&quot;: &quot;example/demo-app&quot;,
       &quot;author&quot;: {
         &quot;id&quot;: &quot;22222222-2222-4222-8222-222222222222&quot;,
         &quot;displayName&quot;: &quot;示例用户&quot;,
         &quot;username&quot;: &quot;example-user&quot;,
-        &quot;avatarUrl&quot;: &quot;&quot;
+        &quot;avatarUrl&quot;: &quot;&quot;,
+        &quot;oauthSubject&quot;: &quot;example-oauth-subject&quot;
       },
       &quot;createdAtUtc&quot;: &quot;2026-12-26T00:00:00Z&quot;,
       &quot;updatedAtUtc&quot;: &quot;2026-12-26T00:00:00Z&quot;,
@@ -79,6 +80,7 @@ Content-Type: application/json
       &quot;statusLabel&quot;: &quot;待处理&quot;,
       &quot;likeCount&quot;: 2,
       &quot;likedByMe&quot;: false,
+      &quot;isMine&quot;: true,
       &quot;linkedApplication&quot;: null,
       &quot;claimedByDeveloperName&quot;: &quot;&quot;,
       &quot;claimedByUsername&quot;: &quot;&quot;,
@@ -167,7 +169,7 @@ Content-Type: application/json
 <td>—</td>
 </tr>
 <tr>
-<td>items[].githubRepo</td>
+<td>items[].gitHubRepo</td>
 <td>string</td>
 <td>是</td>
 <td>—</td>
@@ -201,6 +203,12 @@ Content-Type: application/json
 <td>string</td>
 <td>是</td>
 <td>—</td>
+</tr>
+<tr>
+<td>items[].author.oauthSubject</td>
+<td>string/null</td>
+<td>是</td>
+<td>稳定 OAuth subject；未绑定时为 null，不是本地用户 GUID</td>
 </tr>
 <tr>
 <td>items[].createdAtUtc</td>
@@ -237,6 +245,12 @@ Content-Type: application/json
 <td>boolean</td>
 <td>是</td>
 <td>—</td>
+</tr>
+<tr>
+<td>items[].isMine</td>
+<td>boolean</td>
+<td>是</td>
+<td>服务端计算；当前用户发布的条目为 true</td>
 </tr>
 <tr>
 <td>items[].linkedApplication</td>

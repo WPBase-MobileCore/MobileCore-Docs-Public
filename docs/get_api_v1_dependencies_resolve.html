@@ -5,7 +5,7 @@
 <p><strong>Dependencies · 匿名公开 · v1</strong></p>
 <pre><code>GET https://api.mobilecore.win/api/v1/dependencies/resolve
 </code></pre>
-<p>按声明信息独立解析已审核框架；缺少可信来源时不会返回任意下载地址。 按名称、发布者、最低版本、架构和系统版本独立解析已收录框架。只接受固定的 Microsoft 发布者与已审核摘要；没有匹配来源时返回 404 FRAMEWORK_SOURCE_UNVERIFIED，不重定向到任意 URL。</p>
+<p>按声明信息独立解析已审核框架；缺少可信来源时不会返回任意下载地址。 按名称、发布者、最低版本、架构和系统版本独立解析已收录框架。只接受固定的 Microsoft 发布者、<code>SignatureStatus=Verified</code>、精确版本/架构/SHA-256 pin 与已发布来源；<code>Verified</code> 由框架审核对精确匹配的第一方 Microsoft 零售原件提升，不代表服务端完成证书链验证。没有匹配来源时返回 404 FRAMEWORK_SOURCE_UNVERIFIED，不重定向到任意 URL。</p>
 <p><strong>鉴权</strong>　无需资源访问令牌。</p>
 <h2>参数</h2>
 <table>
@@ -85,7 +85,7 @@ Content-Type: application/json
   &quot;maxSystemVersion&quot;: null,
   &quot;size&quot;: 2830576,
   &quot;sha256&quot;: &quot;16fe2bdb38647361844a6d0538444414920f7cbfffcea2993beb3886307ed82a&quot;,
-  &quot;signatureStatus&quot;: &quot;Present&quot;,
+  &quot;signatureStatus&quot;: &quot;Verified&quot;,
   &quot;sourcePlatform&quot;: &quot;MicrosoftStore&quot;,
   &quot;sourceLabel&quot;: &quot;来自 Microsoft Store&quot;,
   &quot;license&quot;: &quot;Microsoft Store 原始框架组件，按原许可使用&quot;,
@@ -191,7 +191,7 @@ Content-Type: application/json
 <td>signatureStatus</td>
 <td>string</td>
 <td>是</td>
-<td>—</td>
+<td><code>Unsigned</code>/<code>Present</code>/<code>Verified</code>/<code>Failed</code>/<code>Unverifiable</code>；框架解析只接受 <code>Verified</code></td>
 </tr>
 <tr>
 <td>sourcePlatform</td>

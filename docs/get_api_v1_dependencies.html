@@ -5,7 +5,7 @@
 <p><strong>Dependencies · 匿名公开 · v1</strong></p>
 <pre><code>GET https://api.mobilecore.win/api/v1/dependencies
 </code></pre>
-<p>读取已收录依赖组件列表，依赖分类独立展示，不计入应用总数。 列出已审核、隐藏上架且来源为 Microsoft Store 的固定框架组件。依赖分类独立展示，不计入应用总数。仅返回签名原件与已核验摘要。</p>
+<p>读取已收录依赖组件列表，依赖分类独立展示，不计入应用总数。 列出已审核、隐藏上架且来源为 Microsoft Store 的固定框架组件。依赖分类独立展示，不计入应用总数。框架审核仅对固定 Microsoft 发布者、APPX 格式、精确名称/版本/架构/SHA-256 pin、已提交大小与系统范围均匹配且外层签名为 <code>Present</code> 的第一方零售原件提升 <code>Verified</code>，然后才允许收录。保证是精确字节与独立审核摘要匹配，不是服务端验证 Microsoft 证书链；已有 <code>Present</code> 发布行须重新审核。</p>
 <p><strong>鉴权</strong>　无需资源访问令牌。</p>
 <h2>参数</h2>
 <p>未列出的位置无额外业务参数。</p>
@@ -40,7 +40,7 @@ Content-Type: application/json
       &quot;maxSystemVersion&quot;: null,
       &quot;size&quot;: 2830576,
       &quot;sha256&quot;: &quot;16fe2bdb38647361844a6d0538444414920f7cbfffcea2993beb3886307ed82a&quot;,
-      &quot;signatureStatus&quot;: &quot;Present&quot;,
+      &quot;signatureStatus&quot;: &quot;Verified&quot;,
       &quot;sourcePlatform&quot;: &quot;MicrosoftStore&quot;,
       &quot;sourceLabel&quot;: &quot;来自 Microsoft Store&quot;,
       &quot;license&quot;: &quot;Microsoft Store 原始框架组件，按原许可使用&quot;,
@@ -155,7 +155,7 @@ Content-Type: application/json
 <td>items[].signatureStatus</td>
 <td>string</td>
 <td>是</td>
-<td>—</td>
+<td><code>Unsigned</code>/<code>Present</code>/<code>Verified</code>/<code>Failed</code>/<code>Unverifiable</code>；框架收录只接受 <code>Verified</code></td>
 </tr>
 <tr>
 <td>items[].sourcePlatform</td>

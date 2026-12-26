@@ -5,8 +5,9 @@
 <p><strong>Wishes · 第三方授权 · v1</strong></p>
 <pre><code>POST https://api.mobilecore.win/api/v1/wishes
 </code></pre>
-<p>登录用户发布许愿；支持 Idempotency-Key 防止重复提交。 登录用户请求开发新应用或请求收录已有应用。支持 Idempotency-Key/Idempotency-Key 头保证同一作者同一键幂等；重复键返回已有条目（200）。点赞不代表管理员最终审批结果。</p>
+<p>登录用户请求开发新应用或请求收录已有应用。<code>Idempotency-Key</code> 优先，其次 <code>X-Idempotency-Key</code>；键按当前作者绑定。服务端先校验并规范化正文，再计算请求哈希：同键同规范化正文返回已有条目（200），同键不同正文返回 409 <code>CONFLICT</code>。R4 之前 <code>request_hash</code> 为空的旧行继续按原键重放，不能检测旧行正文变化；<code>requestHash</code> 仅内部存储，不在响应返回。点赞不代表管理员最终审批结果。</p>
 <p><strong>鉴权</strong>　需要 Bearer 令牌或对应登录会话；写操作还需满足角色与服务端策略。</p>
+<p>规范化正文包含 <code>title</code>、<code>description</code>、<code>requestType</code>、<code>categorySlug</code>、<code>targetPlatforms</code>、<code>sourceUrl</code>、<code>gitHubRepo</code>：字符串去空白，分类与平台小写，平台排序去重，GitHub 仓库规范化为 <code>owner/repo</code>。客户端应复用同一逻辑请求，不自行依赖服务端内部哈希值。</p>
 <h2>参数</h2>
 <table>
 <thead>
@@ -24,7 +25,14 @@
 <td>header</td>
 <td>否</td>
 <td>string</td>
-<td>最多 64 字符</td>
+<td>优先；去空白后 1–64 个 <code>[A-Za-z0-9._-]</code> 字符</td>
+</tr>
+<tr>
+<td>X-Idempotency-Key</td>
+<td>header</td>
+<td>否</td>
+<td>string</td>
+<td><code>Idempotency-Key</code> 为空时使用；约束相同</td>
 </tr>
 </tbody>
 </table>
@@ -39,7 +47,7 @@
     "android"
   ],
   "sourceUrl": "https://example.invalid/app",
-  "githubRepo": "example/demo-app"
+  "gitHubRepo": "example/demo-app"
 }</p>
 <pre><code>
 ## HTTP 与 curl
@@ -50,14 +58,16 @@
 POST /api/v1/wishes HTTP/1.1
 Host: api.mobilecore.win
 Authorization: Bearer $TOKEN
+Idempotency-Key: example-wish-request-001
 Content-Type: application/json
 
-{&quot;title&quot;:&quot;请求上架示例应用&quot;,&quot;description&quot;:&quot;希望 MobileCore 收录并上架一款适合 Windows 10 Mobile 的示例应用。&quot;,&quot;requestType&quot;:&quot;ListExisting&quot;,&quot;categorySlug&quot;:&quot;tools&quot;,&quot;targetPlatforms&quot;:[&quot;windows-10-mobile&quot;,&quot;android&quot;],&quot;sourceUrl&quot;:&quot;https://example.invalid/app&quot;,&quot;githubRepo&quot;:&quot;example/demo-app&quot;}
+{&quot;title&quot;:&quot;请求上架示例应用&quot;,&quot;description&quot;:&quot;希望 MobileCore 收录并上架一款适合 Windows 10 Mobile 的示例应用。&quot;,&quot;requestType&quot;:&quot;ListExisting&quot;,&quot;categorySlug&quot;:&quot;tools&quot;,&quot;targetPlatforms&quot;:[&quot;windows-10-mobile&quot;,&quot;android&quot;],&quot;sourceUrl&quot;:&quot;https://example.invalid/app&quot;,&quot;gitHubRepo&quot;:&quot;example/demo-app&quot;}
 </code></pre>
 <pre><code class="language-bash">curl -i -X POST '/api/v1/wishes' \
   -H 'Authorization: Bearer $TOKEN' \
+  -H 'Idempotency-Key: example-wish-request-001' \
   -H 'Content-Type: application/json' \
-  -d '{&quot;title&quot;:&quot;请求上架示例应用&quot;,&quot;description&quot;:&quot;希望 MobileCore 收录并上架一款适合 Windows 10 Mobile 的示例应用。&quot;,&quot;requestType&quot;:&quot;ListExisting&quot;,&quot;categorySlug&quot;:&quot;tools&quot;,&quot;targetPlatforms&quot;:[&quot;windows-10-mobile&quot;,&quot;android&quot;],&quot;sourceUrl&quot;:&quot;https://example.invalid/app&quot;,&quot;githubRepo&quot;:&quot;example/demo-app&quot;}'
+  -d '{&quot;title&quot;:&quot;请求上架示例应用&quot;,&quot;description&quot;:&quot;希望 MobileCore 收录并上架一款适合 Windows 10 Mobile 的示例应用。&quot;,&quot;requestType&quot;:&quot;ListExisting&quot;,&quot;categorySlug&quot;:&quot;tools&quot;,&quot;targetPlatforms&quot;:[&quot;windows-10-mobile&quot;,&quot;android&quot;],&quot;sourceUrl&quot;:&quot;https://example.invalid/app&quot;,&quot;gitHubRepo&quot;:&quot;example/demo-app&quot;}'
 </code></pre>
 <h2>响应</h2>
 <p><strong>状态</strong>　200 · 201 · 400 · 401 · 403 · 409 · 429</p>
@@ -77,12 +87,13 @@ Content-Type: application/json
     &quot;android&quot;
   ],
   &quot;sourceUrl&quot;: &quot;https://example.invalid/app&quot;,
-  &quot;githubRepo&quot;: &quot;example/demo-app&quot;,
+  &quot;gitHubRepo&quot;: &quot;example/demo-app&quot;,
   &quot;author&quot;: {
     &quot;id&quot;: &quot;22222222-2222-4222-8222-222222222222&quot;,
     &quot;displayName&quot;: &quot;示例用户&quot;,
     &quot;username&quot;: &quot;example-user&quot;,
-    &quot;avatarUrl&quot;: &quot;&quot;
+    &quot;avatarUrl&quot;: &quot;&quot;,
+    &quot;oauthSubject&quot;: &quot;example-oauth-subject&quot;
   },
   &quot;createdAtUtc&quot;: &quot;2026-12-26T00:00:00Z&quot;,
   &quot;updatedAtUtc&quot;: &quot;2026-12-26T00:00:00Z&quot;,
@@ -90,6 +101,7 @@ Content-Type: application/json
   &quot;statusLabel&quot;: &quot;待处理&quot;,
   &quot;likeCount&quot;: 2,
   &quot;likedByMe&quot;: false,
+  &quot;isMine&quot;: true,
   &quot;linkedApplication&quot;: null,
   &quot;claimedByDeveloperName&quot;: &quot;&quot;,
   &quot;claimedByUsername&quot;: &quot;&quot;,
@@ -166,7 +178,7 @@ Content-Type: application/json
 <td>—</td>
 </tr>
 <tr>
-<td>githubRepo</td>
+<td>gitHubRepo</td>
 <td>string</td>
 <td>是</td>
 <td>—</td>
@@ -200,6 +212,12 @@ Content-Type: application/json
 <td>string</td>
 <td>是</td>
 <td>—</td>
+</tr>
+<tr>
+<td>author.oauthSubject</td>
+<td>string/null</td>
+<td>是</td>
+<td>稳定 OAuth subject；未绑定时为 null，不是本地用户 GUID</td>
 </tr>
 <tr>
 <td>createdAtUtc</td>
@@ -236,6 +254,12 @@ Content-Type: application/json
 <td>boolean</td>
 <td>是</td>
 <td>—</td>
+</tr>
+<tr>
+<td>isMine</td>
+<td>boolean</td>
+<td>是</td>
+<td>服务端比较当前用户与 author.id；匿名访问为 false</td>
 </tr>
 <tr>
 <td>linkedApplication</td>

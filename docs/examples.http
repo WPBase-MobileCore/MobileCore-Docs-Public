@@ -57,3 +57,23 @@ GET https://api.mobilecore.win/api/v1/developer/ownership-claims
 Authorization: Bearer $TOKEN
 Accept: */*
 
+
+### 发布许愿（同一作者、键与规范化正文重试时返回原条目）
+POST https://api.mobilecore.win/api/v1/wishes
+Authorization: Bearer $TOKEN
+X-Idempotency-Key: example-wish-request-001
+Content-Type: application/json
+
+{"title":"请求上架示例应用","description":"希望 MobileCore 收录并上架一款适合 Windows 10 Mobile 的示例应用。","requestType":"ListExisting","categorySlug":"tools","targetPlatforms":["windows-10-mobile","android"],"sourceUrl":"https://example.invalid/app","gitHubRepo":"example/demo-app"}
+
+
+### 读取 Store 应用卡片模板（Card 2.1）
+GET https://api.mobilecore.win/api/v2/cards/mobilecore-store-uwp/store.app
+Authorization: Bearer $TOKEN
+Accept: */*
+
+
+### 读取 Store 许愿卡片模板（Card 2.1）
+GET https://api.mobilecore.win/api/v2/cards/mobilecore-store-uwp/store.wish
+Authorization: Bearer $TOKEN
+Accept: */*
