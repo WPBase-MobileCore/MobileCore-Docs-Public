@@ -5812,8 +5812,10 @@
         ],
         "summary": "读取好友",
         "description": "按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
-        "x-access": "用户会话",
-        "x-scopes": []
+        "x-access": "第三方授权",
+        "x-scopes": [
+          "social.read"
+        ]
       }
     },
     "/api/v1/friends/{userId}": {
@@ -6805,8 +6807,10 @@
         ],
         "summary": "读取媒体",
         "description": "按资产归属和关联内容可见性读取。公开头像不得当作通用下载通道。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
-        "x-access": "用户会话",
-        "x-scopes": []
+        "x-access": "第三方授权",
+        "x-scopes": [
+          "social.read"
+        ]
       }
     },
     "/api/v1/media/{mediaId}/thumbnail": {
@@ -6878,8 +6882,10 @@
         ],
         "summary": "读取缩略图",
         "description": "按资产归属和关联内容可见性读取。公开头像不得当作通用下载通道。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
-        "x-access": "用户会话",
-        "x-scopes": []
+        "x-access": "第三方授权",
+        "x-scopes": [
+          "social.read"
+        ]
       }
     },
     "/api/v1/notifications": {
@@ -8168,8 +8174,10 @@
         ],
         "summary": "读取动态",
         "description": "按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
-        "x-access": "用户会话",
-        "x-scopes": []
+        "x-access": "第三方授权",
+        "x-scopes": [
+          "social.read"
+        ]
       },
       "patch": {
         "tags": [
@@ -8486,8 +8494,10 @@
         ],
         "summary": "读取评论",
         "description": "按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
-        "x-access": "用户会话",
-        "x-scopes": []
+        "x-access": "第三方授权",
+        "x-scopes": [
+          "social.read"
+        ]
       },
       "post": {
         "tags": [
@@ -9800,8 +9810,10 @@
         ],
         "summary": "读取关注列表或动态",
         "description": "按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
-        "x-access": "用户会话",
-        "x-scopes": []
+        "x-access": "第三方授权",
+        "x-scopes": [
+          "social.read"
+        ]
       }
     },
     "/api/v1/timeline/public": {
@@ -9976,8 +9988,10 @@
         ],
         "summary": "读取公开时间线",
         "description": "按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
-        "x-access": "用户会话",
-        "x-scopes": []
+        "x-access": "第三方授权",
+        "x-scopes": [
+          "social.read"
+        ]
       }
     },
     "/api/v1/updates": {
@@ -10195,8 +10209,11 @@
         "parameters": [],
         "summary": "读取我的资料",
         "description": "仅处理本人获准的资料，禁止缓存他人隐私字段。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
-        "x-access": "用户会话",
-        "x-scopes": []
+        "x-access": "第三方授权",
+        "x-scopes": [
+          "profile.read",
+          "social.read"
+        ]
       },
       "patch": {
         "tags": [
@@ -10454,8 +10471,10 @@
         ],
         "summary": "读取搜索",
         "description": "仅处理本人获准的资料，禁止缓存他人隐私字段。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
-        "x-access": "用户会话",
-        "x-scopes": []
+        "x-access": "第三方授权",
+        "x-scopes": [
+          "social.read"
+        ]
       }
     },
     "/api/v1/users/{userId}": {
@@ -10528,8 +10547,10 @@
         ],
         "summary": "读取用户",
         "description": "仅处理本人获准的资料，禁止缓存他人隐私字段。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
-        "x-access": "用户会话",
-        "x-scopes": []
+        "x-access": "第三方授权",
+        "x-scopes": [
+          "social.read"
+        ]
       }
     },
     "/api/v1/users/{userId}/block": {
@@ -10957,8 +10978,10 @@
         ],
         "summary": "读取关注者",
         "description": "按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
-        "x-access": "用户会话",
-        "x-scopes": []
+        "x-access": "第三方授权",
+        "x-scopes": [
+          "social.read"
+        ]
       }
     },
     "/api/v1/users/{userId}/following": {
@@ -11067,8 +11090,10 @@
         ],
         "summary": "读取关注列表或动态",
         "description": "按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
-        "x-access": "用户会话",
-        "x-scopes": []
+        "x-access": "第三方授权",
+        "x-scopes": [
+          "social.read"
+        ]
       }
     },
     "/api/v1/users/{userId}/friend-requests": {
@@ -11384,8 +11409,10 @@
         ],
         "summary": "读取动态",
         "description": "按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
-        "x-access": "用户会话",
-        "x-scopes": []
+        "x-access": "第三方授权",
+        "x-scopes": [
+          "social.read"
+        ]
       }
     },
     "/api/v1/users/{userId}/relationship": {
@@ -11460,8 +11487,10 @@
         ],
         "summary": "读取关系",
         "description": "按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
-        "x-access": "用户会话",
-        "x-scopes": []
+        "x-access": "第三方授权",
+        "x-scopes": [
+          "social.read"
+        ]
       }
     },
     "/api/v1/wishes": {
@@ -12923,8 +12952,8 @@
         "description": "尊重账号总开关、应用授权、活动类型、受众及好友关系。历史与实时授权分开。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
         "x-access": "第三方授权",
         "x-scopes": [
-          "activity.write",
-          "activity.read"
+          "activity.read",
+          "activity.write"
         ]
       },
       "patch": {
@@ -13223,7 +13252,12 @@
         "summary": "读取隐私设置",
         "description": "尊重账号总开关、应用授权、活动类型、受众及好友关系。历史与实时授权分开。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
         "x-access": "第三方授权",
-        "x-scopes": []
+        "x-scopes": [
+          "activity.read",
+          "activity.write",
+          "presence.write",
+          "social.read"
+        ]
       },
       "patch": {
         "tags": [
@@ -13344,7 +13378,11 @@
         "summary": "读取应用共享设置",
         "description": "尊重账号总开关、应用授权、活动类型、受众及好友关系。历史与实时授权分开。PATCH 带最新 revision，修改状态要 presence.write，修改活动类型要 activity.write。409 SHARING_CHANGED 时重读后确认。直接修改 audience 仅限已获指定授权的应用类型。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
         "x-access": "第三方授权",
-        "x-scopes": []
+        "x-scopes": [
+          "activity.read",
+          "activity.write",
+          "presence.write"
+        ]
       },
       "patch": {
         "tags": [
@@ -13415,7 +13453,10 @@
         "summary": "修改应用共享设置",
         "description": "尊重账号总开关、应用授权、活动类型、受众及好友关系。历史与实时授权分开。PATCH 带最新 revision，修改状态要 presence.write，修改活动类型要 activity.write。409 SHARING_CHANGED 时重读后确认。直接修改 audience 仅限已获指定授权的应用类型。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
         "x-access": "第三方授权",
-        "x-scopes": []
+        "x-scopes": [
+          "activity.write",
+          "presence.write"
+        ]
       }
     },
     "/api/v2/activity/timeline": {
@@ -14421,7 +14462,11 @@
         "summary": "读取卡片模板",
         "description": "检查内容归属、受众、撤销和接收人。不得扩大原受众或自动执行卡片动作。R4 第一方 Store 注册 mobilecore-store-uwp、mega-social、mobilecore-social-uwp、mobilecore-social-android 的 store.app/store.wish Card 2.1 模板；template_version 均为 1.0.0。store.app.default 哈希 68e4154776d6eb87、动作 open_app；store.wish.default 哈希 b8d2a0b9a8271fd0、动作 open_wish。完整 payload、模板与回退契约见 reference/cards-store.md。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
         "x-access": "第三方授权",
-        "x-scopes": []
+        "x-scopes": [
+          "activity.read",
+          "content.share",
+          "social.read"
+        ]
       }
     },
     "/api/v2/consents": {
@@ -14847,7 +14892,9 @@
         "description": "检查内容归属、受众、撤销和接收人。不得扩大原受众或自动执行卡片动作。PUT 登记，POST 解析，DELETE 也传 JSON 引用。受众 self、friends、public、activity。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。",
         "x-access": "第三方授权",
         "x-scopes": [
-          "content.share"
+          "activity.read",
+          "content.share",
+          "social.read"
         ]
       },
       "put": {
@@ -16269,7 +16316,11 @@
         "summary": "读取在线状态",
         "description": "状态过期或不可见时隐藏详情，不能推断用户离线。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
         "x-access": "第三方授权",
-        "x-scopes": []
+        "x-scopes": [
+          "activity.read",
+          "presence.write",
+          "social.read"
+        ]
       },
       "put": {
         "tags": [
@@ -16575,7 +16626,11 @@
         "summary": "读取分享",
         "description": "检查内容归属、受众、撤销和接收人。不得扩大原受众或自动执行卡片动作。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
         "x-access": "第三方授权",
-        "x-scopes": []
+        "x-scopes": [
+          "activity.read",
+          "content.share",
+          "social.read"
+        ]
       }
     },
     "/api/v2/social/bookmarks": {
@@ -18378,8 +18433,10 @@
         "operationId": "get_api_v2_social_friends",
         "summary": "读取好友",
         "description": "按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
-        "x-access": "用户会话",
-        "x-scopes": []
+        "x-access": "第三方授权",
+        "x-scopes": [
+          "social.read"
+        ]
       }
     },
     "/api/v2/social/movement/ranking": {
@@ -19198,8 +19255,10 @@
         "operationId": "get_api_v2_social_posts_postId",
         "summary": "读取动态",
         "description": "按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
-        "x-access": "用户会话",
-        "x-scopes": []
+        "x-access": "第三方授权",
+        "x-scopes": [
+          "social.read"
+        ]
       }
     },
     "/api/v2/social/timeline/following": {
@@ -19296,8 +19355,10 @@
         "operationId": "get_api_v2_social_timeline_following",
         "summary": "读取关注列表或动态",
         "description": "按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
-        "x-access": "用户会话",
-        "x-scopes": []
+        "x-access": "第三方授权",
+        "x-scopes": [
+          "social.read"
+        ]
       }
     },
     "/api/v2/social/timeline/public": {
@@ -19394,8 +19455,10 @@
         "operationId": "get_api_v2_social_timeline_public",
         "summary": "读取公开时间线",
         "description": "按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
-        "x-access": "用户会话",
-        "x-scopes": []
+        "x-access": "第三方授权",
+        "x-scopes": [
+          "social.read"
+        ]
       }
     },
     "/api/v2/social/users/{userId}/block": {
@@ -19699,8 +19762,10 @@
         "operationId": "get_api_v2_social_users_userId_followers",
         "summary": "读取关注者",
         "description": "按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
-        "x-access": "用户会话",
-        "x-scopes": []
+        "x-access": "第三方授权",
+        "x-scopes": [
+          "social.read"
+        ]
       }
     },
     "/api/v2/social/users/{userId}/following": {
@@ -19788,8 +19853,10 @@
         "operationId": "get_api_v2_social_users_userId_following",
         "summary": "读取关注列表或动态",
         "description": "按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
-        "x-access": "用户会话",
-        "x-scopes": []
+        "x-access": "第三方授权",
+        "x-scopes": [
+          "social.read"
+        ]
       }
     },
     "/api/v2/social/users/{userId}/relationship": {
@@ -19850,8 +19917,10 @@
         "operationId": "get_api_v2_social_users_userId_relationship",
         "summary": "读取关系",
         "description": "按受众、关系和屏蔽状态显示内容，公开时间线也需要会话。 注册策略要求 Bearer，未声明独立 scope。须确认应用已获业务授权，不能推断任意第三方可用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。",
-        "x-access": "用户会话",
-        "x-scopes": []
+        "x-access": "第三方授权",
+        "x-scopes": [
+          "social.read"
+        ]
       }
     },
     "/assets/{id}": {
@@ -20019,7 +20088,12 @@
           "404": {
             "description": "404"
           }
-        }
+        },
+        "x-scopes": [
+          "activity.read",
+          "content.share",
+          "social.read"
+        ]
       }
     },
     "/api/v2/developer/apps/{appId}/card-types/validate": {
