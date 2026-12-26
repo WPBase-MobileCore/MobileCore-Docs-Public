@@ -6,7 +6,7 @@
 POST https://api.mobilecore.win/api/v1/wishes/{id}/claim
 ~~~
 
-已认证开发者认领许愿并可关联自己的应用。 仅已认证且状态正常的开发者可认领；可同时关联自己可管理的 Store 应用。已完成、重复、隐藏或已删除的许愿会被拒绝。
+仅持有 `Developer` 或 `Administrator` 角色、且具有 `CanManage=true` 的有效 `Developer` 成员资格的开发者可认领；管理员角色本身不能替代有效成员资格。可同时关联自己可管理的 Store 应用，但依赖分类与 `mobilecore-framework-*` 框架应用不能关联。已完成、暂不考虑、重复、隐藏、合并或已删除的许愿会被拒绝；已被其他开发者认领时返回 409。`note` 去空白后由服务端截断到最多 500 字符。
 
 **鉴权**　需要 Bearer 令牌或对应登录会话；写操作还需满足角色与服务端策略。
 
@@ -64,12 +64,13 @@ Content-Type: application/json
     "android"
   ],
   "sourceUrl": "https://example.invalid/app",
-  "githubRepo": "example/demo-app",
+  "gitHubRepo": "example/demo-app",
   "author": {
     "id": "22222222-2222-4222-8222-222222222222",
     "displayName": "示例用户",
     "username": "example-user",
-    "avatarUrl": ""
+    "avatarUrl": "",
+    "oauthSubject": "example-oauth-subject"
   },
   "createdAtUtc": "2026-12-26T00:00:00Z",
   "updatedAtUtc": "2026-12-26T00:00:00Z",
@@ -77,6 +78,7 @@ Content-Type: application/json
   "statusLabel": "已认领",
   "likeCount": 2,
   "likedByMe": false,
+  "isMine": true,
   "linkedApplication": {
     "id": "33333333-3333-4333-8333-333333333333",
     "slug": "example-app",
@@ -117,18 +119,20 @@ Content-Type: application/json
 | categoryName | string | 是 | — |
 | targetPlatforms | array | 是 | — |
 | sourceUrl | string | 是 | — |
-| githubRepo | string | 是 | — |
+| gitHubRepo | string | 是 | — |
 | author | object | 是 | — |
 | author.id | string (uuid) | 是 | — |
 | author.displayName | string | 是 | — |
 | author.username | string | 是 | — |
 | author.avatarUrl | string | 是 | — |
+| author.oauthSubject | string/null | 是 | 稳定 OAuth subject；未绑定时为 null，不是本地用户 GUID |
 | createdAtUtc | string (date-time) | 是 | — |
 | updatedAtUtc | string (date-time) | 是 | — |
 | status | string | 是 | — |
 | statusLabel | string | 是 | — |
 | likeCount | integer | 是 | — |
 | likedByMe | boolean | 是 | — |
+| isMine | boolean | 是 | 服务端比较当前用户与 author.id；匿名访问为 false |
 | linkedApplication | object | 是 | — |
 | linkedApplication.id | string (uuid) | 是 | — |
 | linkedApplication.slug | string | 是 | — |

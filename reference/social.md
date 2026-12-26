@@ -45,4 +45,4 @@
 
 ## 商店与许愿共享卡片
 
-动态和私信可以携带 `store.app` 与 `store.wish` 卡片文本。客户端只接受 `mobilecore://store/app/{slug}`、`mobilecore://store/wish/{guid}` 以及对应的 `https://store.wpbase.org/Apps/{slug}`、`https://store.wpbase.org/Wishes/{guid}` 回退地址；不得接受任意外部域名、用户信息或路径穿越。打开时先尝试原生 Store 深链，失败后回退已验证 HTTPS 页面。许愿进度可通过[许愿详情](get_api_v1_wishes_id.md)读取并分享；许愿池由服务端统一维护，点赞不代表最终审批。
+动态和私信可以携带已注册的 Card 2.1 `store.app` 与 `store.wish` 内容。第一方 `app_id` 为 `mobilecore-store-uwp`、`mega-social`、`mobilecore-social-uwp` 或 `mobilecore-social-android`；模板、哈希与动作以[第一方卡片契约](cards-store.md)为准。客户端只接受 `mobilecore://store/app/{slug}`、`mobilecore://store/wish/{guid}` 以及对应的 `https://store.wpbase.org/Apps/{slug}`、`https://store.wpbase.org/Wishes/{guid}` 回退地址；不得接受任意外部域名、用户信息或路径穿越。打开时先尝试原生 Store 深链，失败后回退已验证 HTTPS 页面。许愿进度可通过[许愿详情](get_api_v1_wishes_id.md)读取并分享；许愿池由服务端统一维护，点赞不代表最终审批。

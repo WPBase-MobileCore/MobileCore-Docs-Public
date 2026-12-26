@@ -6,7 +6,7 @@
 POST https://api.mobilecore.win/api/v1/developer/apps/{id}/ownership-claims
 ~~~
 
-提交外部应用所有权认领与证明；管理员批准后保留应用 ID 和历史数据。 仅已认证且状态正常的开发者可提交。需说明原创或授权证明；GitHub 仓库必须与原收录仓库一致，Microsoft Store 收录不允许仅凭 GitHub 自动证明。管理员批准后才转移管理权并保留应用 ID、版本、包、下载、评分和历史。
+提交外部应用所有权认领与证明；管理员批准后保留应用 ID 和历史数据。 仅已认证且状态正常的开发者可提交。需说明原创或授权证明；GitHub 仓库必须与原收录仓库一致，Microsoft Store 收录不允许仅凭 GitHub 自动证明。管理员批准后才转移管理权并保留应用 ID、版本、包、下载、评分和历史。审核与转移仅管理员可用：`GET /api/v1/admin/external-apps/claims` 与 `POST /api/v1/admin/external-apps/claims/{id}/decision`；这些管理路由不属于第三方公开契约，开发者令牌不能自审或自批。
 
 **鉴权**　需要 Bearer 令牌或对应登录会话；写操作还需满足角色与服务端策略。
 

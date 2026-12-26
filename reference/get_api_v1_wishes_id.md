@@ -6,7 +6,7 @@
 GET https://api.mobilecore.win/api/v1/wishes/{id}
 ~~~
 
-读取许愿详情、关联应用、认领开发者与公开进度。 公开读取单条未隐藏许愿的完整说明、关联应用、认领开发者与公开进度事件。登录用户可携带会话读取 likedByMe。
+读取许愿详情、关联应用、认领开发者与公开进度。 公开读取单条未隐藏许愿的完整说明、关联应用、认领开发者与公开进度事件。登录用户可携带会话读取 `likedByMe`；`author.oauthSubject` 未绑定时为 `null`，`isMine` 由服务端比较当前用户与 `author.id`，匿名访问为 `false`。
 
 **鉴权**　无需资源访问令牌。
 
@@ -53,12 +53,13 @@ Content-Type: application/json
     "android"
   ],
   "sourceUrl": "https://example.invalid/app",
-  "githubRepo": "example/demo-app",
+  "gitHubRepo": "example/demo-app",
   "author": {
     "id": "22222222-2222-4222-8222-222222222222",
     "displayName": "示例用户",
     "username": "example-user",
-    "avatarUrl": ""
+    "avatarUrl": "",
+    "oauthSubject": "example-oauth-subject"
   },
   "createdAtUtc": "2026-12-26T00:00:00Z",
   "updatedAtUtc": "2026-12-26T00:00:00Z",
@@ -66,6 +67,7 @@ Content-Type: application/json
   "statusLabel": "已认领",
   "likeCount": 2,
   "likedByMe": false,
+  "isMine": false,
   "linkedApplication": {
     "id": "33333333-3333-4333-8333-333333333333",
     "slug": "example-app",
@@ -106,18 +108,20 @@ Content-Type: application/json
 | categoryName | string | 是 | — |
 | targetPlatforms | array | 是 | — |
 | sourceUrl | string | 是 | — |
-| githubRepo | string | 是 | — |
+| gitHubRepo | string | 是 | — |
 | author | object | 是 | — |
 | author.id | string (uuid) | 是 | — |
 | author.displayName | string | 是 | — |
 | author.username | string | 是 | — |
 | author.avatarUrl | string | 是 | — |
+| author.oauthSubject | string/null | 是 | 稳定 OAuth subject；未绑定时为 null，不是本地用户 GUID |
 | createdAtUtc | string (date-time) | 是 | — |
 | updatedAtUtc | string (date-time) | 是 | — |
 | status | string | 是 | — |
 | statusLabel | string | 是 | — |
 | likeCount | integer | 是 | — |
 | likedByMe | boolean | 是 | — |
+| isMine | boolean | 是 | 服务端比较当前用户与 author.id；匿名访问为 false |
 | linkedApplication | object | 是 | — |
 | linkedApplication.id | string (uuid) | 是 | — |
 | linkedApplication.slug | string | 是 | — |

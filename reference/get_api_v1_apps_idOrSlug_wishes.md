@@ -6,7 +6,7 @@
 GET https://api.mobilecore.win/api/v1/apps/{idOrSlug}/wishes
 ~~~
 
-读取与公开普通应用关联的许愿。 返回关联到已公开普通应用（不含依赖分类或隐藏框架）的公开许愿，最多 20 条。
+读取与公开普通应用关联的许愿。 返回关联到已公开普通应用（不含依赖分类或隐藏框架）的公开许愿，最多 20 条。`author.oauthSubject` 未绑定时为 `null`；`isMine` 由服务端比较当前用户与 `author.id`，匿名访问为 `false`。
 
 **鉴权**　无需资源访问令牌。
 
@@ -56,12 +56,13 @@ Content-Type: application/json
         "android"
       ],
       "sourceUrl": "https://example.invalid/app",
-      "githubRepo": "example/demo-app",
+      "gitHubRepo": "example/demo-app",
       "author": {
         "id": "22222222-2222-4222-8222-222222222222",
         "displayName": "示例用户",
         "username": "example-user",
-        "avatarUrl": ""
+        "avatarUrl": "",
+        "oauthSubject": "example-oauth-subject"
       },
       "createdAtUtc": "2026-12-26T00:00:00Z",
       "updatedAtUtc": "2026-12-26T00:00:00Z",
@@ -69,6 +70,7 @@ Content-Type: application/json
       "statusLabel": "已认领",
       "likeCount": 2,
       "likedByMe": false,
+      "isMine": false,
       "linkedApplication": {
         "id": "33333333-3333-4333-8333-333333333333",
         "slug": "example-app",
@@ -112,18 +114,20 @@ Content-Type: application/json
 | items[].categoryName | string | 是 | — |
 | items[].targetPlatforms | array | 是 | — |
 | items[].sourceUrl | string | 是 | — |
-| items[].githubRepo | string | 是 | — |
+| items[].gitHubRepo | string | 是 | — |
 | items[].author | object | 是 | — |
 | items[].author.id | string (uuid) | 是 | — |
 | items[].author.displayName | string | 是 | — |
 | items[].author.username | string | 是 | — |
 | items[].author.avatarUrl | string | 是 | — |
+| items[].author.oauthSubject | string/null | 是 | 稳定 OAuth subject；未绑定时为 null，不是本地用户 GUID |
 | items[].createdAtUtc | string (date-time) | 是 | — |
 | items[].updatedAtUtc | string (date-time) | 是 | — |
 | items[].status | string | 是 | — |
 | items[].statusLabel | string | 是 | — |
 | items[].likeCount | integer | 是 | — |
 | items[].likedByMe | boolean | 是 | — |
+| items[].isMine | boolean | 是 | 服务端比较当前用户与 author.id；匿名访问为 false |
 | items[].linkedApplication | object | 是 | — |
 | items[].linkedApplication.id | string (uuid) | 是 | — |
 | items[].linkedApplication.slug | string | 是 | — |

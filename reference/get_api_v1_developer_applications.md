@@ -6,7 +6,7 @@
 GET https://api.mobilecore.win/api/v1/developer/applications
 ~~~
 
-仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 需要 profile.read 和服务端准入的 OAuth 客户端。另需人工认证与应用管理权限。当前账号可管理的应用。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。
+仅管理当前账号拥有或获授权管理的应用。注册表版本和商店包版本独立。 需要 profile.read 和服务端准入的 OAuth 客户端。另需人工认证与应用管理权限。当前账号可管理的应用。响应用作许愿认领的应用选择器，只返回当前用户 `CanManage=true` 且开发者状态有效的应用，并排除依赖分类与 `mobilecore-framework-*` 框架应用；许愿认领、关联和管理员更新仍会再次校验。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。
 
 **鉴权**　Authorization 头使用 Bearer。profile.read。未声明通用分页。 兼容状态见[变更记录](changes.md)。
 

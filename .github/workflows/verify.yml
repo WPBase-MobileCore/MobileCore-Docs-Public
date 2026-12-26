@@ -19,7 +19,7 @@ jobs:
 
   shared-docs-ci:
     name: Shared documentation CI
-    uses: WPBase-MobileCore/.github/.github/workflows/docs-ci.yml@d14a4a78a5b37c51c4b8a3d7e8a5005936ad927a
+    uses: WPBase-MobileCore/.github/.github/workflows/docs-ci.yml@39af0970e6da9e59f364f60a43734b26b0b9ac8d
     with:
       python-version: '3.12'
       requirements-file: requirements.txt

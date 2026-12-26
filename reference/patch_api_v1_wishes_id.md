@@ -27,7 +27,7 @@ PATCH https://api.mobilecore.win/api/v1/wishes/{id}
     "android"
   ],
   "sourceUrl": "https://example.invalid/app",
-  "githubRepo": "example/demo-app"
+  "gitHubRepo": "example/demo-app"
 }
 ~~~
 
@@ -41,14 +41,14 @@ Host: api.mobilecore.win
 Authorization: Bearer $TOKEN
 Content-Type: application/json
 
-{"title":"请求上架示例应用","description":"希望 MobileCore 收录并上架一款适合 Windows 10 Mobile 的示例应用。","requestType":"ListExisting","categorySlug":"tools","targetPlatforms":["windows-10-mobile","android"],"sourceUrl":"https://example.invalid/app","githubRepo":"example/demo-app"}
+{"title":"请求上架示例应用","description":"希望 MobileCore 收录并上架一款适合 Windows 10 Mobile 的示例应用。","requestType":"ListExisting","categorySlug":"tools","targetPlatforms":["windows-10-mobile","android"],"sourceUrl":"https://example.invalid/app","gitHubRepo":"example/demo-app"}
 ~~~
 
 ~~~bash
 curl -i -X PATCH '/api/v1/wishes/11111111-2222-4333-8444-555555555555' \
   -H 'Authorization: Bearer $TOKEN' \
   -H 'Content-Type: application/json' \
-  -d '{"title":"请求上架示例应用","description":"希望 MobileCore 收录并上架一款适合 Windows 10 Mobile 的示例应用。","requestType":"ListExisting","categorySlug":"tools","targetPlatforms":["windows-10-mobile","android"],"sourceUrl":"https://example.invalid/app","githubRepo":"example/demo-app"}'
+  -d '{"title":"请求上架示例应用","description":"希望 MobileCore 收录并上架一款适合 Windows 10 Mobile 的示例应用。","requestType":"ListExisting","categorySlug":"tools","targetPlatforms":["windows-10-mobile","android"],"sourceUrl":"https://example.invalid/app","gitHubRepo":"example/demo-app"}'
 ~~~
 
 ## 响应
@@ -72,12 +72,13 @@ Content-Type: application/json
     "android"
   ],
   "sourceUrl": "https://example.invalid/app",
-  "githubRepo": "example/demo-app",
+  "gitHubRepo": "example/demo-app",
   "author": {
     "id": "22222222-2222-4222-8222-222222222222",
     "displayName": "示例用户",
     "username": "example-user",
-    "avatarUrl": ""
+    "avatarUrl": "",
+    "oauthSubject": "example-oauth-subject"
   },
   "createdAtUtc": "2026-12-26T00:00:00Z",
   "updatedAtUtc": "2026-12-26T00:00:00Z",
@@ -85,6 +86,7 @@ Content-Type: application/json
   "statusLabel": "待处理",
   "likeCount": 2,
   "likedByMe": false,
+  "isMine": true,
   "linkedApplication": null,
   "claimedByDeveloperName": "",
   "claimedByUsername": "",
@@ -108,18 +110,20 @@ Content-Type: application/json
 | categoryName | string | 是 | — |
 | targetPlatforms | array | 是 | — |
 | sourceUrl | string | 是 | — |
-| githubRepo | string | 是 | — |
+| gitHubRepo | string | 是 | — |
 | author | object | 是 | — |
 | author.id | string (uuid) | 是 | — |
 | author.displayName | string | 是 | — |
 | author.username | string | 是 | — |
 | author.avatarUrl | string | 是 | — |
+| author.oauthSubject | string/null | 是 | 稳定 OAuth subject；未绑定时为 null，不是本地用户 GUID |
 | createdAtUtc | string (date-time) | 是 | — |
 | updatedAtUtc | string (date-time) | 是 | — |
 | status | string | 是 | — |
 | statusLabel | string | 是 | — |
 | likeCount | integer | 是 | — |
 | likedByMe | boolean | 是 | — |
+| isMine | boolean | 是 | 服务端比较当前用户与 author.id；匿名访问为 false |
 | linkedApplication | null | 是 | — |
 | claimedByDeveloperName | string | 是 | — |
 | claimedByUsername | string | 是 | — |

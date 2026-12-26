@@ -6,7 +6,7 @@
 GET https://api.mobilecore.win/api/v1/dependencies
 ~~~
 
-读取已收录依赖组件列表，依赖分类独立展示，不计入应用总数。 列出已审核、隐藏上架且来源为 Microsoft Store 的固定框架组件。依赖分类独立展示，不计入应用总数。仅返回签名原件与已核验摘要。
+读取已收录依赖组件列表，依赖分类独立展示，不计入应用总数。 列出已审核、隐藏上架且来源为 Microsoft Store 的固定框架组件。依赖分类独立展示，不计入应用总数。框架审核仅对固定 Microsoft 发布者、APPX 格式、精确名称/版本/架构/SHA-256 pin、已提交大小与系统范围均匹配且外层签名为 `Present` 的第一方零售原件提升 `Verified`，然后才允许收录。保证是精确字节与独立审核摘要匹配，不是服务端验证 Microsoft 证书链；已有 `Present` 发布行须重新审核。
 
 **鉴权**　无需资源访问令牌。
 
@@ -55,7 +55,7 @@ Content-Type: application/json
       "maxSystemVersion": null,
       "size": 2830576,
       "sha256": "16fe2bdb38647361844a6d0538444414920f7cbfffcea2993beb3886307ed82a",
-      "signatureStatus": "Present",
+      "signatureStatus": "Verified",
       "sourcePlatform": "MicrosoftStore",
       "sourceLabel": "来自 Microsoft Store",
       "license": "Microsoft Store 原始框架组件，按原许可使用",
@@ -84,7 +84,7 @@ Content-Type: application/json
 | items[].maxSystemVersion | null | 是 | — |
 | items[].size | integer | 是 | — |
 | items[].sha256 | string | 是 | — |
-| items[].signatureStatus | string | 是 | — |
+| items[].signatureStatus | string | 是 | `Unsigned`/`Present`/`Verified`/`Failed`/`Unverifiable`；框架收录只接受 `Verified` |
 | items[].sourcePlatform | string | 是 | — |
 | items[].sourceLabel | string | 是 | — |
 | items[].license | string | 是 | — |

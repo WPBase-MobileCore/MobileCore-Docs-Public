@@ -6,7 +6,7 @@
 GET https://api.mobilecore.win/api/v1/dependencies/resolve
 ~~~
 
-按声明信息独立解析已审核框架；缺少可信来源时不会返回任意下载地址。 按名称、发布者、最低版本、架构和系统版本独立解析已收录框架。只接受固定的 Microsoft 发布者与已审核摘要；没有匹配来源时返回 404 FRAMEWORK_SOURCE_UNVERIFIED，不重定向到任意 URL。
+按声明信息独立解析已审核框架；缺少可信来源时不会返回任意下载地址。 按名称、发布者、最低版本、架构和系统版本独立解析已收录框架。只接受固定的 Microsoft 发布者、`SignatureStatus=Verified`、精确版本/架构/SHA-256 pin 与已发布来源；`Verified` 由框架审核对精确匹配的第一方 Microsoft 零售原件提升，不代表服务端完成证书链验证。没有匹配来源时返回 404 FRAMEWORK_SOURCE_UNVERIFIED，不重定向到任意 URL。
 
 **鉴权**　无需资源访问令牌。
 
@@ -59,7 +59,7 @@ Content-Type: application/json
   "maxSystemVersion": null,
   "size": 2830576,
   "sha256": "16fe2bdb38647361844a6d0538444414920f7cbfffcea2993beb3886307ed82a",
-  "signatureStatus": "Present",
+  "signatureStatus": "Verified",
   "sourcePlatform": "MicrosoftStore",
   "sourceLabel": "来自 Microsoft Store",
   "license": "Microsoft Store 原始框架组件，按原许可使用",
@@ -84,7 +84,7 @@ Content-Type: application/json
 | maxSystemVersion | null | 是 | — |
 | size | integer | 是 | — |
 | sha256 | string | 是 | — |
-| signatureStatus | string | 是 | — |
+| signatureStatus | string | 是 | `Unsigned`/`Present`/`Verified`/`Failed`/`Unverifiable`；框架解析只接受 `Verified` |
 | sourcePlatform | string | 是 | — |
 | sourceLabel | string | 是 | — |
 | license | string | 是 | — |

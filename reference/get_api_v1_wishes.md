@@ -6,7 +6,7 @@
 GET https://api.mobilecore.win/api/v1/wishes
 ~~~
 
-浏览许愿池。点赞仅表达关注，不代表管理员最终审批结果。 公开浏览需求收集条目，支持按最热、最新、进行中、已完成排序及状态、分类、平台、关联应用和关键词筛选。已隐藏、已删除或已合并条目不会公开返回。
+浏览许愿池。点赞仅表达关注，不代表管理员最终审批结果。 公开浏览需求收集条目，支持按最热、最新、进行中、已完成排序及状态、分类、平台、关联应用和关键词筛选。已隐藏、已删除或已合并条目不会公开返回。`author.oauthSubject` 是稳定 OAuth subject，未绑定时为 `null`；`isMine` 由服务端比较当前用户与 `author.id`，匿名访问为 `false`。
 
 **鉴权**　无需资源访问令牌。
 
@@ -62,12 +62,13 @@ Content-Type: application/json
         "android"
       ],
       "sourceUrl": "https://example.invalid/app",
-      "githubRepo": "example/demo-app",
+      "gitHubRepo": "example/demo-app",
       "author": {
         "id": "22222222-2222-4222-8222-222222222222",
         "displayName": "示例用户",
         "username": "example-user",
-        "avatarUrl": ""
+        "avatarUrl": "",
+        "oauthSubject": "example-oauth-subject"
       },
       "createdAtUtc": "2026-12-26T00:00:00Z",
       "updatedAtUtc": "2026-12-26T00:00:00Z",
@@ -75,6 +76,7 @@ Content-Type: application/json
       "statusLabel": "待处理",
       "likeCount": 2,
       "likedByMe": false,
+      "isMine": false,
       "linkedApplication": null,
       "claimedByDeveloperName": "",
       "claimedByUsername": "",
@@ -105,18 +107,20 @@ Content-Type: application/json
 | items[].categoryName | string | 是 | — |
 | items[].targetPlatforms | array | 是 | — |
 | items[].sourceUrl | string | 是 | — |
-| items[].githubRepo | string | 是 | — |
+| items[].gitHubRepo | string | 是 | — |
 | items[].author | object | 是 | — |
 | items[].author.id | string (uuid) | 是 | — |
 | items[].author.displayName | string | 是 | — |
 | items[].author.username | string | 是 | — |
 | items[].author.avatarUrl | string | 是 | — |
+| items[].author.oauthSubject | string/null | 是 | 稳定 OAuth subject；未绑定时为 null，不是本地用户 GUID |
 | items[].createdAtUtc | string (date-time) | 是 | — |
 | items[].updatedAtUtc | string (date-time) | 是 | — |
 | items[].status | string | 是 | — |
 | items[].statusLabel | string | 是 | — |
 | items[].likeCount | integer | 是 | — |
 | items[].likedByMe | boolean | 是 | — |
+| items[].isMine | boolean | 是 | 服务端比较当前用户与 author.id；匿名访问为 false |
 | items[].linkedApplication | null | 是 | — |
 | items[].claimedByDeveloperName | string | 是 | — |
 | items[].claimedByUsername | string | 是 | — |

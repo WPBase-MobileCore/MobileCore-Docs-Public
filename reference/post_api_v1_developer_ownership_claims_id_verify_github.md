@@ -6,7 +6,7 @@
 POST https://api.mobilecore.win/api/v1/developer/ownership-claims/{id}/verify-github
 ~~~
 
-验证原仓库中的随机 nonce 认领文件；管理员仍会复核。 读取原仓库 .mobilecore-claims/{nonce}.txt 并核对随机 nonce 与应用 GUID。验证通过只代表材料已核对，管理员仍会复核并决定是否转移。
+验证原仓库中的随机 nonce 认领文件；管理员仍会复核。 读取原仓库 .mobilecore-claims/{nonce}.txt 并核对随机 nonce 与应用 GUID。验证通过只代表材料已核对，管理员仍会通过 `POST /api/v1/admin/external-apps/claims/{id}/decision` 复核并决定是否转移；开发者不能自审或自批。
 
 **鉴权**　需要 Bearer 令牌或对应登录会话；写操作还需满足角色与服务端策略。
 

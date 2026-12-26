@@ -6,7 +6,7 @@
 GET https://api.mobilecore.win/api/v1/wishes/mine
 ~~~
 
-读取当前账号发布的许愿。 分页读取当前登录用户发布的许愿，包含待处理、已认领或已关闭等非公开管理状态。
+读取当前账号发布的许愿。 分页读取当前登录用户发布的许愿，包含待处理、已认领或已关闭等非公开管理状态。每项 `isMine` 由服务端计算为 `true`；`author.oauthSubject` 未绑定时为 `null`。
 
 **鉴权**　需要 Bearer 令牌或对应登录会话；写操作还需满足角色与服务端策略。
 
@@ -58,12 +58,13 @@ Content-Type: application/json
         "android"
       ],
       "sourceUrl": "https://example.invalid/app",
-      "githubRepo": "example/demo-app",
+      "gitHubRepo": "example/demo-app",
       "author": {
         "id": "22222222-2222-4222-8222-222222222222",
         "displayName": "示例用户",
         "username": "example-user",
-        "avatarUrl": ""
+        "avatarUrl": "",
+        "oauthSubject": "example-oauth-subject"
       },
       "createdAtUtc": "2026-12-26T00:00:00Z",
       "updatedAtUtc": "2026-12-26T00:00:00Z",
@@ -71,6 +72,7 @@ Content-Type: application/json
       "statusLabel": "待处理",
       "likeCount": 2,
       "likedByMe": false,
+      "isMine": true,
       "linkedApplication": null,
       "claimedByDeveloperName": "",
       "claimedByUsername": "",
@@ -101,18 +103,20 @@ Content-Type: application/json
 | items[].categoryName | string | 是 | — |
 | items[].targetPlatforms | array | 是 | — |
 | items[].sourceUrl | string | 是 | — |
-| items[].githubRepo | string | 是 | — |
+| items[].gitHubRepo | string | 是 | — |
 | items[].author | object | 是 | — |
 | items[].author.id | string (uuid) | 是 | — |
 | items[].author.displayName | string | 是 | — |
 | items[].author.username | string | 是 | — |
 | items[].author.avatarUrl | string | 是 | — |
+| items[].author.oauthSubject | string/null | 是 | 稳定 OAuth subject；未绑定时为 null，不是本地用户 GUID |
 | items[].createdAtUtc | string (date-time) | 是 | — |
 | items[].updatedAtUtc | string (date-time) | 是 | — |
 | items[].status | string | 是 | — |
 | items[].statusLabel | string | 是 | — |
 | items[].likeCount | integer | 是 | — |
 | items[].likedByMe | boolean | 是 | — |
+| items[].isMine | boolean | 是 | 服务端计算；当前用户发布的条目为 true |
 | items[].linkedApplication | null | 是 | — |
 | items[].claimedByDeveloperName | string | 是 | — |
 | items[].claimedByUsername | string | 是 | — |

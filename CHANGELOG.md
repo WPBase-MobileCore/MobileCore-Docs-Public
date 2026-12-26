@@ -18,6 +18,11 @@ changes are additionally documented in [reference/changes.md](reference/changes.
 
 ### Changed
 
+- Correct R4 Store/Wish contracts: registered Card 2.1 templates and actions, authoritative
+  `isMine`/`oauthSubject`, developer claim eligibility, request-hash idempotency conflicts,
+  server-side redistribution denial, Verified framework admission, and migration/rollback limits.
+- Pin shared documentation CI to immutable `.github` commit
+  `39af0970e6da9e59f364f60a43734b26b0b9ac8d`.
 - Expand README with badges, build/test instructions, support scope, publishing,
   contribution, and licensing information. No generated page or test count is changed.
 
