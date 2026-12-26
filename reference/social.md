@@ -42,3 +42,7 @@
 ## 语音与信令边界
 
 当前 [Calls](get_api_v2_social_calls.md) 是第一方策略。普通第三方客户端应禁用拨号、接听、唤醒与语音媒体。获准的官方客户端先核对好友关系，按 requestId 去重拨号，wake 返回后重新查询来电。ringing 时被叫 answer 或 decline，主叫 cancel。active 时由持有会话的一端 hangup。409 重新读取状态，不能重复抢占。媒体链路使用单独 WSS，当前中继包为 324 字节，含小端序号和 20 ms 的 16 kHz 单声道 μ-law 数据。没有麦克风授权、音频焦点或后台保证时停止采集并关闭通话。不得把推送当作持续音频许可。
+
+## 商店与许愿共享卡片
+
+动态和私信可以携带 `store.app` 与 `store.wish` 卡片文本。客户端只接受 `mobilecore://store/app/{slug}`、`mobilecore://store/wish/{guid}` 以及对应的 `https://store.wpbase.org/Apps/{slug}`、`https://store.wpbase.org/Wishes/{guid}` 回退地址；不得接受任意外部域名、用户信息或路径穿越。打开时先尝试原生 Store 深链，失败后回退已验证 HTTPS 页面。许愿进度可通过[许愿详情](get_api_v1_wishes_id.md)读取并分享；许愿池由服务端统一维护，点赞不代表最终审批。

@@ -16,7 +16,7 @@
 - 机器可读输入：OpenAPI 3.1、Postman Collection、独立 HTTP 请求示例。
 - 阅读方式：GitHub Pages、仓库 Markdown、离线 HTML；网页无需脚本即可阅读，并支持断网和窄屏。
 - 示例仅用于说明协议，不得对生产服务整套自动执行 Postman 集合，也不得使用真实用户做写入测试。
-- 当前参考版包含 210 个方法与路径条目，其中 25 个匿名公开、66 个为第三方授权或需要额外准入、80 个只有通用用户会话策略。37 个第一方专用、1 个兼容入口和 1 个停用写入仅供识别。通用用户会话不等于第三方授权。具体注册策略以 OpenAPI 和权限矩阵为准。
+- 当前参考版包含 229 个方法与路径条目，其中 33 个匿名公开、77 个为第三方授权或需要额外准入、80 个只有通用用户会话策略。37 个第一方专用、1 个兼容入口和 1 个停用写入仅供识别。通用用户会话不等于第三方授权。请勿整套自动执行 Postman 集合。
 
 ## 客户端指南
 
@@ -38,8 +38,9 @@
 - [Activity · 15](reference/module-activity.md)
 - [Calls · 6](reference/module-calls.md)
 - [Content · 8](reference/module-content.md)
-- [Developer · 29](reference/module-developer.md)
+- [Developer · 32](reference/module-developer.md)
 - [Discovery · 2](reference/module-discovery.md)
+- [Dependencies · 5](reference/module-dependencies.md)
 - [Media · 11](reference/module-media.md)
 - [Messaging · 21](reference/module-messaging.md)
 - [Movement · 9](reference/module-movement.md)
@@ -50,6 +51,7 @@
 - [Store · 29](reference/module-store.md)
 - [Sync · 3](reference/module-sync.md)
 - [WebSocket · 1](reference/module-websocket.md)
+- [Wishes · 11](reference/module-wishes.md)
 
 ## 浏览与发布
 

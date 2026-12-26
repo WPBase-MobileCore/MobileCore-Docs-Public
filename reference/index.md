@@ -18,7 +18,7 @@
 
 ## API Reference
 
-210 个方法与路径条目，其中 25 个匿名公开、66 个为第三方授权或需要额外准入、80 个只有通用用户会话策略。37 个第一方专用、1 个兼容入口和 1 个停用写入仅供识别。通用用户会话不等于第三方授权。请勿整套自动执行 Postman 集合。
+229 个方法与路径条目，其中 33 个匿名公开、77 个为第三方授权或需要额外准入、80 个只有通用用户会话策略。37 个第一方专用、1 个兼容入口和 1 个停用写入仅供识别。通用用户会话不等于第三方授权。请勿整套自动执行 Postman 集合。
 
 [全部路径与搜索](search.md) · [OpenAPI 3.1](../openapi.json) · [Postman Collection](../postman.json) · [独立 HTTP 请求](../examples.http)
 
@@ -26,7 +26,8 @@
 - [Activity · 15](module-activity.md)
 - [Calls · 6](module-calls.md)
 - [Content · 8](module-content.md)
-- [Developer · 29](module-developer.md)
+- [Developer · 32](module-developer.md)
+- [Dependencies · 5](module-dependencies.md)
 - [Discovery · 2](module-discovery.md)
 - [Media · 11](module-media.md)
 - [Messaging · 21](module-messaging.md)
@@ -37,4 +38,5 @@
 - [Social · 50](module-social.md)
 - [Store · 29](module-store.md)
 - [Sync · 3](module-sync.md)
+- [Wishes · 11](module-wishes.md)
 - [WebSocket · 1](module-websocket.md)

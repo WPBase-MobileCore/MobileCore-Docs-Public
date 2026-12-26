@@ -30,7 +30,8 @@ Content-Type: application/json
       &quot;name&quot;: &quot;Example Reader&quot;,
       &quot;slug&quot;: &quot;example-reader&quot;,
       &quot;description&quot;: &quot;example&quot;,
-      &quot;sortOrder&quot;: 1
+      &quot;sortOrder&quot;: 1,
+      &quot;isDependency&quot;: false
     }
   ]
 }
@@ -80,6 +81,12 @@ Content-Type: application/json
 <td>integer</td>
 <td>是</td>
 <td>—</td>
+</tr>
+<tr>
+<td>items[].isDependency</td>
+<td>boolean</td>
+<td>是</td>
+<td>独立依赖分类标记，不计入应用总数</td>
 </tr>
 </tbody>
 </table>

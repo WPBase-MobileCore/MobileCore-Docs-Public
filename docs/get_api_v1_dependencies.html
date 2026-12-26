@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>读取依赖组件 · MobileCore</title><link rel="stylesheet" href="site.css"></head>
+<body><div class="top"><div><a href="index.html"><b>MobileCore</b></a><a href="search.html">API 检索</a><a href="wp8.html">WP8.x</a><a href="store.html">Store</a><a href="social.html">Social</a><a href="integration.html">应用接入</a></div></div>
+<div class="page article"><div class="tag">开发者参考　/　2026.12.20</div><h1>读取依赖组件</h1>
+<p><strong>Dependencies · 匿名公开 · v1</strong></p>
+<pre><code>GET https://api.mobilecore.win/api/v1/dependencies
+</code></pre>
+<p>读取已收录依赖组件列表，依赖分类独立展示，不计入应用总数。 列出已审核、隐藏上架且来源为 Microsoft Store 的固定框架组件。依赖分类独立展示，不计入应用总数。仅返回签名原件与已核验摘要。</p>
+<p><strong>鉴权</strong>　无需资源访问令牌。</p>
+<h2>参数</h2>
+<p>未列出的位置无额外业务参数。</p>
+<p><strong>正文</strong>　无</p>
+<h2>HTTP 与 curl</h2>
+<p>示例为合成数据，请替换标识、令牌与时间。写操作只在获准的测试环境运行。</p>
+<pre><code class="language-http">GET /api/v1/dependencies HTTP/1.1
+Host: api.mobilecore.win
+
+</code></pre>
+<pre><code class="language-bash">curl -i -X GET '/api/v1/dependencies'
+</code></pre>
+<h2>响应</h2>
+<p><strong>状态</strong>　200 · 429</p>
+<pre><code class="language-http">HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: &quot;11111111-2222-4333-8444-555555555555&quot;,
+      &quot;packageId&quot;: &quot;11111111-2222-4333-8444-555555555555&quot;,
+      &quot;applicationId&quot;: &quot;22222222-2222-4222-8222-222222222222&quot;,
+      &quot;slug&quot;: &quot;mobilecore-framework-framework&quot;,
+      &quot;displayName&quot;: &quot;Microsoft.NET.Native.Framework.1.7&quot;,
+      &quot;name&quot;: &quot;Microsoft.NET.Native.Framework.1.7&quot;,
+      &quot;publisher&quot;: &quot;CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US&quot;,
+      &quot;version&quot;: &quot;1.7.27413.0&quot;,
+      &quot;architecture&quot;: &quot;Arm&quot;,
+      &quot;format&quot;: &quot;Appx&quot;,
+      &quot;minSystemVersion&quot;: &quot;10.0.10049.0&quot;,
+      &quot;maxSystemVersion&quot;: null,
+      &quot;size&quot;: 2830576,
+      &quot;sha256&quot;: &quot;16fe2bdb38647361844a6d0538444414920f7cbfffcea2993beb3886307ed82a&quot;,
+      &quot;signatureStatus&quot;: &quot;Present&quot;,
+      &quot;sourcePlatform&quot;: &quot;MicrosoftStore&quot;,
+      &quot;sourceLabel&quot;: &quot;来自 Microsoft Store&quot;,
+      &quot;license&quot;: &quot;Microsoft Store 原始框架组件，按原许可使用&quot;,
+      &quot;publishedAtUtc&quot;: &quot;2026-12-26T00:00:00Z&quot;,
+      &quot;downloadUrl&quot;: &quot;/api/v1/dependencies/11111111-2222-4333-8444-555555555555/download&quot;
+    }
+  ],
+  &quot;totalCount&quot;: 1
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>items</td>
+<td>array</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].packageId</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].applicationId</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].slug</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].displayName</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].name</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].publisher</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].version</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].architecture</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].format</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].minSystemVersion</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].maxSystemVersion</td>
+<td>null</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].size</td>
+<td>integer</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].sha256</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].signatureStatus</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].sourcePlatform</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].sourceLabel</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].license</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].publishedAtUtc</td>
+<td>string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].downloadUrl</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>totalCount</td>
+<td>integer</td>
+<td>是</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>错误</strong>　常见 code 包括 VALIDATION_FAILED、AUTH_REQUIRED、FORBIDDEN、NOT_FOUND、CONFLICT、FRAMEWORK_SOURCE_UNVERIFIED。错误体可能为空，先判断 HTTP 状态。参见<a href="transport.html">处理规则</a>。</p></div>
+<div class="foot"><a href="scopes.html">权限矩阵</a>　<a href="transport.html">错误处理</a>　<a href="changes.html">兼容性</a>　<a href="index.html">返回首页</a></div></body></html>

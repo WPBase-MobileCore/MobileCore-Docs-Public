@@ -212,3 +212,22 @@
 - [**GET** /api/v1/sync/devices](get_api_v1_sync_devices.md)　读取设备 · 第三方授权 · Sync
 - [**DELETE** /api/v1/sync/devices/{deviceId}](delete_api_v1_sync_devices_deviceId.md)　删除设备 · 第三方授权 · Sync
 - [**GET** /api/v1/ws](get_api_v1_ws.md)　读取实时连接 · 用户会话 · WebSocket
+- [**GET** /api/v1/apps/{idOrSlug}/wishes](get_api_v1_apps_idOrSlug_wishes.md)　读取应用相关许愿 · 匿名公开 · Wishes
+- [**GET** /api/v1/dependencies](get_api_v1_dependencies.md)　读取依赖组件 · 匿名公开 · Dependencies
+- [**GET** /api/v1/dependencies/resolve](get_api_v1_dependencies_resolve.md)　独立解析依赖组件 · 匿名公开 · Dependencies
+- [**GET** /api/v1/dependencies/{id}](get_api_v1_dependencies_id.md)　读取依赖组件元数据 · 匿名公开 · Dependencies
+- [**GET** /api/v1/dependencies/{id}/download](get_api_v1_dependencies_id_download.md)　读取依赖组件文件 · 匿名公开 · Dependencies
+- [**HEAD** /api/v1/dependencies/{id}/download](head_api_v1_dependencies_id_download.md)　检查依赖组件文件 · 匿名公开 · Dependencies
+- [**POST** /api/v1/developer/apps/{id}/ownership-claims](post_api_v1_developer_apps_id_ownership_claims.md)　提交所有权认领 · 第三方授权 · Developer
+- [**GET** /api/v1/developer/ownership-claims](get_api_v1_developer_ownership_claims.md)　读取我的所有权认领 · 第三方授权 · Developer
+- [**POST** /api/v1/developer/ownership-claims/{id}/verify-github](post_api_v1_developer_ownership_claims_id_verify_github.md)　验证 GitHub 认领文件 · 第三方授权 · Developer
+- [**GET** /api/v1/wishes](get_api_v1_wishes.md)　读取许愿池 · 匿名公开 · Wishes
+- [**POST** /api/v1/wishes](post_api_v1_wishes.md)　发布许愿 · 第三方授权 · Wishes
+- [**GET** /api/v1/wishes/mine](get_api_v1_wishes_mine.md)　读取我的许愿 · 第三方授权 · Wishes
+- [**GET** /api/v1/wishes/{id}](get_api_v1_wishes_id.md)　读取许愿详情 · 匿名公开 · Wishes
+- [**PATCH** /api/v1/wishes/{id}](patch_api_v1_wishes_id.md)　修改我的许愿 · 第三方授权 · Wishes
+- [**DELETE** /api/v1/wishes/{id}](delete_api_v1_wishes_id.md)　删除我的许愿 · 第三方授权 · Wishes
+- [**POST** /api/v1/wishes/{id}/claim](post_api_v1_wishes_id_claim.md)　认领许愿 · 第三方授权 · Wishes
+- [**POST** /api/v1/wishes/{id}/likes](post_api_v1_wishes_id_likes.md)　赞许愿 · 第三方授权 · Wishes
+- [**DELETE** /api/v1/wishes/{id}/likes](delete_api_v1_wishes_id_likes.md)　取消赞许愿 · 第三方授权 · Wishes
+- [**PUT** /api/v1/wishes/{id}/linked-app](put_api_v1_wishes_id_linked_app.md)　关联自己的应用 · 第三方授权 · Wishes

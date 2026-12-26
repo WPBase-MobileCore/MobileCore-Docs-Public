@@ -29,3 +29,6 @@
 - [**GET** /api/v2/developer/apps/{appId}/versions](get_api_v2_developer_apps_appId_versions.md)　读取版本历史 · 第三方授权
 - [**POST** /api/v2/developer/apps/{appId}/versions/{version}/activate](post_api_v2_developer_apps_appId_versions_version_activate.md)　提交激活版本 · 第三方授权
 - [**POST** /api/v2/developer/apps/{appId}/versions/{version}/card-types/{cardTypeId}/preview](post_api_v2_developer_apps_appId_versions_version_card_types_cardTypeId_preview.md)　提交卡片预览 · 第三方授权
+- [**GET** /api/v1/developer/ownership-claims](get_api_v1_developer_ownership_claims.md)　读取我的所有权认领 · 第三方授权
+- [**POST** /api/v1/developer/apps/{id}/ownership-claims](post_api_v1_developer_apps_id_ownership_claims.md)　提交所有权认领 · 第三方授权
+- [**POST** /api/v1/developer/ownership-claims/{id}/verify-github](post_api_v1_developer_ownership_claims_id_verify_github.md)　验证 GitHub 认领文件 · 第三方授权
