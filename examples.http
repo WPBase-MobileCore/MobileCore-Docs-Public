@@ -77,3 +77,34 @@ Accept: */*
 GET https://api.mobilecore.win/api/v2/cards/mobilecore-store-uwp/store.wish
 Authorization: Bearer $TOKEN
 Accept: */*
+
+
+### 按协议版本列出应用动态卡片类型（Protocol v2）
+GET https://api.mobilecore.win/api/v2/cards/acme-weather?protocol_version=2
+Authorization: Bearer $TOKEN
+X-MobileCore-Card-Protocol: 2
+Accept: */*
+
+
+### 实时校验第三方动态卡片草稿（Card Studio）
+POST https://api.mobilecore.win/api/v2/developer/apps/acme-weather/card-types/validate
+Authorization: Bearer $TOKEN
+Content-Type: application/json
+
+{"card_type_id":"weather.forecast","content_type_id":"weather.forecast","display_name":"Weather Forecast","allowed_domains":["weather.acme.example"],"allowed_actions":["open_app","open_url","copy"],"schema":{"type":"object","required":["city","condition","tempC"],"properties":{"city":{"type":"string"},"condition":{"type":"string"},"tempC":{"type":"number"}}},"template":{"template_id":"acme.weather.v2","version":"2.0.0","protocol_version":2,"nodes":[{"type":"badge","field":"condition","tone":"accent"},{"type":"text","field":"city","style":"title","max_lines":1},{"type":"metric","label":"温度","field":"tempC","unit":"°C","tone":"accent"},{"type":"action","action_id":"open_forecast","label":"查看完整预报","style":"primary","icon":"open"}]},"sample_payload":{"city":"武汉","condition":"晴转多云","tempC":23}}
+
+
+### 停用指定卡片类型
+POST https://api.mobilecore.win/api/v2/developer/apps/acme-weather/card-types/weather.forecast/disable
+Authorization: Bearer $TOKEN
+Content-Type: application/json
+
+{"reason":"Temporarily pause weather forecast card"}
+
+
+### 回滚应用注册表版本
+POST https://api.mobilecore.win/api/v2/developer/apps/acme-weather/versions/1.0.0/rollback
+Authorization: Bearer $TOKEN
+Content-Type: application/json
+
+{"reason":"Revert regression in forecast template"}

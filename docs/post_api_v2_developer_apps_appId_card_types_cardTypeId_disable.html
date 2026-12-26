@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>停用卡片类型 · MobileCore</title><link rel="stylesheet" href="site.css"></head>
+<body><div class="top"><div><a href="index.html"><b>MobileCore</b></a><a href="search.html">API 检索</a><a href="wp8.html">WP8.x</a><a href="store.html">Store</a><a href="social.html">Social</a><a href="integration.html">应用接入</a></div></div>
+<div class="page article"><div class="tag">开发者参考　/　2026.12.20</div><h1>停用卡片类型</h1>
+<p><strong>Developer · 第三方授权 · v2 草案</strong></p>
+<pre><code>POST https://api.mobilecore.win/api/v2/developer/apps/{appId}/card-types/{cardTypeId}/disable
+</code></pre>
+<p>停用当前生效注册表中的单个卡片类型并记录审计事件（<code>card_type_disabled</code>）。停用后，新内容注册与分享被拒绝，读取模板返回 <code>404</code>，旧动态和历史分享中的卡片安全降级为标题摘要且不再暴露交互动作。仅管理当前账号拥有或获授权管理的应用。默认全局 600 次/60 秒，developer 策略每 60 秒 60 次，429 遵守 Retry-After。</p>
+<p><strong>鉴权</strong>　Authorization 头使用 Bearer。未声明固定范围。未声明通用分页。 兼容状态见<a href="changes.html">变更记录</a>。</p>
+<h2>参数</h2>
+<p>未列出的位置无额外业务参数。— 表示未声明固定值，允许 null 与可省略分别判断。字段必填列以绑定契约为准，条件要求见上文。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>path · appId</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>path · cardTypeId</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>正文</strong>　application/json</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reason</td>
+<td>string</td>
+<td>否</td>
+<td>停用原因，写入审计事件（最多 500 字符）</td>
+</tr>
+</tbody>
+</table>
+<h2>HTTP 与 curl</h2>
+<p>示例为合成数据，请替换标识、令牌与时间。写操作只在获准的测试环境运行。</p>
+<pre><code class="language-http">POST /api/v2/developer/apps/acme-weather/card-types/weather.forecast/disable HTTP/1.1
+Host: api.mobilecore.win
+Authorization: Bearer ACCESS_TOKEN
+Content-Type: application/json
+
+{&quot;reason&quot;:&quot;Temporarily pause weather forecast card&quot;}
+</code></pre>
+<pre><code class="language-bash">curl -i -X POST 'https://api.mobilecore.win/api/v2/developer/apps/acme-weather/card-types/weather.forecast/disable' -H &quot;Authorization: Bearer $ACCESS_TOKEN&quot; -H 'Content-Type: application/json' --data-binary '{&quot;reason&quot;:&quot;Temporarily pause weather forecast card&quot;}'
+</code></pre>
+<h2>响应</h2>
+<pre><code class="language-http">HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  &quot;app_id&quot;: &quot;acme-weather&quot;,
+  &quot;version&quot;: &quot;2.0.0&quot;,
+  &quot;status&quot;: &quot;active&quot;,
+  &quot;definitions&quot;: {},
+  &quot;created_at&quot;: &quot;2026-12-26T00:00:00Z&quot;
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>app_id</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>version</td>
+<td>string</td>
+<td>是</td>
+<td>当前生效版本号</td>
+</tr>
+<tr>
+<td>status</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>definitions</td>
+<td>JSON</td>
+<td>是</td>
+<td>更新后的定义文档</td>
+</tr>
+<tr>
+<td>created_at</td>
+<td>string</td>
+<td>是</td>
+<td>ISO 8601 UTC 时间</td>
+</tr>
+</tbody>
+</table>
+<p><strong>状态</strong>　200 OK · 400 Bad Request · 401 Unauthorized · 403 Forbidden · 404 Not Found · 429 Too Many Requests</p>
+<p><strong>错误</strong>　常见 code 包括 VALIDATION_FAILED、AUTH_REQUIRED、FORBIDDEN、NOT_FOUND。错误体可能为空，先判断 HTTP 状态。参见<a href="transport.html">处理规则</a>。</p></div>
+<div class="foot"><a href="scopes.html">权限矩阵</a>　<a href="transport.html">错误处理</a>　<a href="changes.html">兼容性</a>　<a href="index.html">返回首页</a></div></body></html>

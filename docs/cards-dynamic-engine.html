@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>动态卡片引擎与模板接入 · MobileCore</title><link rel="stylesheet" href="site.css"></head>
+<body><div class="top"><div><a href="index.html"><b>MobileCore</b></a><a href="search.html">API 检索</a><a href="wp8.html">WP8.x</a><a href="store.html">Store</a><a href="social.html">Social</a><a href="integration.html">应用接入</a></div></div>
+<div class="page article"><div class="tag">开发者参考　/　2026.12.20</div><h1>动态卡片引擎与模板接入</h1>
+<p>MobileCore Dynamic Card Engine 允许第一方与第三方应用通过服务端 Card Registry 注册卡片数据结构（JSON Schema）、声明式原生布局模板（Protocol v1 / v2）以及受控交互动作策略。<strong>Social UWP（Windows 10 Mobile Build 10240）与 Social Android（Jetpack Compose Material 3）客户端无需修改代码或重新编译，即可渲染并安全交互新注册的卡片类型。</strong></p>
+<p>相关文档：<a href="cards-store.html">Store 与许愿第一方卡片契约</a> · <a href="integration.html">第三方应用接入</a> · <a href="get_api_v2_cards_appId_cardTypeId.html">读取卡片模板</a> · <a href="get_api_v2_cards_appId.html">列出应用卡片类型</a></p>
+<h2>一、架构与端到端闭环</h2>
+<ol>
+<li><strong>服务端统一注册（Card Registry）</strong>：开发者在开发者中心 Card Studio（<code>/Developer/Cards</code>）或通过 <a href="post_api_v2_apps_appId_versions.html">版本登记</a> 登记 <code>content_types</code>、<code>card_types</code>（含 JSON Schema、布局模板、多协议版本兼容模板、缓存 TTL、允许域名与动作策略），通过<a href="post_api_v2_developer_apps_appId_card_types_validate.html">草稿校验</a>与<a href="post_api_v2_developer_apps_appId_versions_version_card_types_cardTypeId_preview.html">预览</a>后激活发布。</li>
+<li><strong>内容登记与分享</strong>：应用调用 <a href="put_api_v2_content.html">PUT /api/v2/content</a> 与 <a href="post_api_v2_shares.html">POST /api/v2/shares</a> 签发带 <code>template_version</code> 与 <code>template_hash</code> 的 Card 2.1 封套，也可关联实时活动（<a href="post_api_v2_activities_live.html">POST /api/v2/activities/live</a>）。</li>
+<li><strong>协议协商与模板分发</strong>：客户端通过 <a href="get_api_v2_cards_appId_cardTypeId.html">GET /api/v2/cards/{appId}/{cardTypeId}</a> 携带 <code>?protocol_version=2</code>（或请求头 <code>X-MobileCore-Card-Protocol: 2</code>）获取与自身兼容的模板；服务端返回 <code>ETag</code> 与 <code>Cache-Control: private, max-age=&lt;ttl&gt;</code>，支持 <code>If-None-Match</code> 返回 <code>304 Not Modified</code>。</li>
+<li><strong>客户端原生声明式渲染</strong>：Social UWP（XAML 原生控件）与 Social Android（Jetpack Compose Material 3）按同一份模板树动态创建原生控件，严格校验 <code>template_hash</code>、节点数、嵌套深度及动作白名单；不依赖 WebView、任意 XAML/HTML/JS、表达式或反射。</li>
+<li><strong>动态更新、停用与回滚</strong>：模板发布新版本后，客户端在缓存 TTL 到期或刷新时自动获取新版布局；卡片被<a href="post_api_v2_developer_apps_appId_card_types_cardTypeId_disable.html">停用</a>或分享被撤销时，旧内容安全降级为标题摘要并移除所有动作；必要时可通过<a href="post_api_v2_developer_apps_appId_versions_version_rollback.html">版本回滚</a>恢复历史版本。</li>
+</ol>
+<h2>二、模板 Schema 与约束</h2>
+<p>模板顶层为 JSON 对象，仅允许以下字段：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>template_id</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>^[a-z][a-z0-9._-]{0,95}$</code></td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>string</td>
+<td>是</td>
+<td>三段语义版本 <code>^[0-9]+\.[0-9]+\.[0-9]+$</code></td>
+</tr>
+<tr>
+<td><code>protocol_version</code></td>
+<td>integer</td>
+<td>否</td>
+<td><code>1</code> 或 <code>2</code>（省略时按节点自动推断；不得低于节点所需的协议版本）</td>
+</tr>
+<tr>
+<td><code>nodes</code></td>
+<td>array</td>
+<td>是</td>
+<td>1–20 个根节点</td>
+</tr>
+</tbody>
+</table>
+<p>安全配额硬限制：</p>
+<ul>
+<li>模板原始 UTF-8 JSON 体积上限：<strong>32,768 字节（32 KiB）</strong>。</li>
+<li>整棵模板树总节点数上限：<strong>200</strong>。</li>
+<li>容器最大嵌套深度上限：<strong>8</strong>。</li>
+<li><code>template_hash</code>：<strong>精确原始 UTF-8 模板 JSON 文本的 SHA-256 小写前 16 位十六进制字符</strong>。客户端与服务端均直接对原始 <code>template</code> JSON 文本计算哈希，不得对模板重排键序后再比对。</li>
+</ul>
+<h2>三、全部 14 种安全原生组件</h2>
+<table>
+<thead>
+<tr>
+<th>组件 <code>type</code></th>
+<th>最低协议</th>
+<th>必填属性</th>
+<th>允许属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text</code></td>
+<td>v1</td>
+<td><code>field</code> 或 <code>text</code></td>
+<td><code>style</code>, <code>max_lines</code>, <code>weight</code>, <code>tone</code>, <code>align</code>, <code>prefix</code>, <code>suffix</code></td>
+<td>文本展示（<code>title</code>/<code>subtitle</code>/<code>body</code>/<code>caption</code>/<code>badge</code>）</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>v1</td>
+<td><code>field</code> 或 <code>url</code></td>
+<td><code>style</code>, <code>aspect</code>, <code>fit</code>, <code>radius</code>, <code>alt</code>, <code>alt_field</code></td>
+<td>HTTPS 图片或已鉴权媒体 UUID；静态 <code>url</code> 须安全 HTTPS</td>
+</tr>
+<tr>
+<td><code>badge</code></td>
+<td>v1</td>
+<td><code>field</code> 或 <code>text</code></td>
+<td><code>style</code>, <code>tone</code></td>
+<td>状态/分类标签胶囊</td>
+</tr>
+<tr>
+<td><code>progress</code></td>
+<td>v1</td>
+<td><code>field</code> 或 <code>value_field</code></td>
+<td><code>min</code>, <code>max</code>, <code>label</code>, <code>label_field</code>, <code>style</code>, <code>tone</code></td>
+<td>数值进度条（<code>max &gt; min</code>）</td>
+</tr>
+<tr>
+<td><code>action</code></td>
+<td>v1</td>
+<td><code>action_id</code></td>
+<td><code>label</code>, <code>label_field</code>, <code>style</code>, <code>icon</code></td>
+<td>绑定封套 <code>actions[]</code> 中的受控按钮，禁止自动触发</td>
+</tr>
+<tr>
+<td><code>stack</code></td>
+<td>v1</td>
+<td><code>children</code>（1–20）</td>
+<td><code>direction</code>, <code>style</code>, <code>spacing</code>, <code>align</code>, <code>padding</code></td>
+<td>水平或垂直线性布局容器</td>
+</tr>
+<tr>
+<td><code>grid</code></td>
+<td>v1</td>
+<td><code>children</code>（1–8）</td>
+<td><code>columns</code>（1–4）, <code>spacing</code></td>
+<td>等宽网格布局容器</td>
+</tr>
+<tr>
+<td><code>divider</code></td>
+<td>v2</td>
+<td>—</td>
+<td><code>style</code>, <code>spacing</code></td>
+<td>分隔线</td>
+</tr>
+<tr>
+<td><code>spacer</code></td>
+<td>v2</td>
+<td>—</td>
+<td><code>size</code>（<code>xs</code>/<code>sm</code>/<code>md</code>/<code>lg</code>）</td>
+<td>垂直留白</td>
+</tr>
+<tr>
+<td><code>key_value</code></td>
+<td>v2</td>
+<td>(<code>label</code>/<code>label_field</code>) 与 (<code>field</code>/<code>value</code>)</td>
+<td><code>tone</code>, <code>max_lines</code></td>
+<td>左右对齐键值行</td>
+</tr>
+<tr>
+<td><code>metric</code></td>
+<td>v2</td>
+<td>(<code>label</code>/<code>label_field</code>) 与 (<code>field</code>/<code>value</code>)</td>
+<td><code>unit</code>, <code>tone</code></td>
+<td>核心数值指标块</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td>v2</td>
+<td><code>name</code></td>
+<td><code>size</code>（<code>sm</code>/<code>md</code>/<code>lg</code>）, <code>tone</code></td>
+<td>白名单原生矢量图标（见下方）</td>
+</tr>
+<tr>
+<td><code>avatar</code></td>
+<td>v2</td>
+<td>—</td>
+<td><code>field</code>, <code>url</code>, <code>name</code>, <code>name_field</code>, <code>size</code></td>
+<td>圆形头像或首字母占位</td>
+</tr>
+<tr>
+<td><code>image_gallery</code></td>
+<td>v2</td>
+<td><code>field</code></td>
+<td><code>columns</code>（1–3）, <code>aspect</code>, <code>max_items</code>（1–4）</td>
+<td>多图网格预览</td>
+</tr>
+</tbody>
+</table>
+<p>属性取值约束：</p>
+<ul>
+<li><code>field</code> / <code>*_field</code>：支持点路径绑定（如 <code>station.name</code>），匹配 <code>^[a-zA-Z][a-zA-Z0-9_.-]{0,127}$</code>。</li>
+<li><code>tone</code>：<code>default</code>、<code>muted</code>、<code>accent</code>、<code>success</code>、<code>warning</code>、<code>danger</code>。</li>
+<li><code>weight</code>：<code>regular</code>、<code>medium</code>、<code>semibold</code>、<code>bold</code>。</li>
+<li><code>align</code>：<code>start</code>、<code>center</code>、<code>end</code>。</li>
+<li><code>aspect</code>：<code>auto</code>、<code>square</code>、<code>wide</code>、<code>tall</code>、<code>banner</code>；<code>fit</code>：<code>cover</code>、<code>contain</code>；<code>radius</code>：<code>none</code>、<code>sm</code>、<code>md</code>、<code>lg</code>、<code>full</code>。</li>
+<li><code>icon</code> 白名单（21 个安全名称）：<code>open</code>、<code>link</code>、<code>play</code>、<code>music</code>、<code>book</code>、<code>map</code>、<code>route</code>、<code>share</code>、<code>copy</code>、<code>store</code>、<code>star</code>、<code>info</code>、<code>download</code>、<code>chat</code>、<code>external</code>、<code>clock</code>、<code>person</code>、<code>location</code>、<code>tag</code>、<code>check</code>、<code>warning</code>。</li>
+</ul>
+<h2>四、受控动作与安全边界</h2>
+<p>卡片动作仅在用户显式点击按钮时触发，服务端与客户端均执行双重校验：</p>
+<table>
+<thead>
+<tr>
+<th>动作 <code>kind</code></th>
+<th>行为</th>
+<th>校验规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>open_app</code></td>
+<td>启动已注册应用协议，失败时回退到已校验的 HTTPS <code>fallback_url</code></td>
+<td>URI 协议必须属于当前应用已注册并核准的 <code>protocol_uris</code></td>
+</tr>
+<tr>
+<td><code>open_url</code></td>
+<td>打开外部 HTTPS 页面</td>
+<td>必须为默认端口 443 的 HTTPS，主机必须命中 <code>allowed_domains</code>（含子域）</td>
+</tr>
+<tr>
+<td><code>internal_route</code></td>
+<td>跳转 MobileCore 内部安全路由</td>
+<td>仅允许 <code>mobilecore://store/app/{slug}</code>、<code>mobilecore://store/wish/{uuid}</code>、<code>mobilecore://social/post/{uuid}</code>、<code>mobilecore://social/user/{uuid}</code></td>
+</tr>
+<tr>
+<td><code>share</code></td>
+<td>调起系统分享或复制分享链接</td>
+<td>链接须通过上述 URI 校验</td>
+</tr>
+<tr>
+<td><code>copy</code></td>
+<td>复制文本/链接至剪贴板</td>
+<td>链接须通过上述 URI 校验</td>
+</tr>
+</tbody>
+</table>
+<p>强制拒绝以下恶意输入：</p>
+<ul>
+<li>未注册或被伪造的 <code>app_id</code>、<code>content_ref.app_id</code> 与令牌归属不匹配。</li>
+<li>危险协议：<code>http:</code>、<code>file:</code>、<code>javascript:</code>、<code>data:</code>、<code>blob:</code>、<code>about:</code>、<code>shell:</code>、<code>powershell:</code>、<code>cmd:</code>、<code>windows:</code>、<code>intent:</code>、<code>content:</code>、<code>android-app:</code>、<code>tel:</code>、<code>sms:</code>、<code>mailto:</code>、<code>megasocial:</code> 及任意 <code>ms-*</code>。</li>
+<li>路径穿越（<code>..</code>、<code>%2e%2e</code>）、用户信息混淆（<code>user@host</code>）、片段 <code>#</code>、反斜杠 <code>\</code>、控制字符、非默认 HTTPS 端口、回环与内网 IP（<code>127.0.0.0/8</code>、<code>10.0.0.0/8</code>、<code>172.16.0.0/12</code>、<code>192.168.0.0/16</code>、<code>169.254.0.0/16</code>、<code>localhost</code>、<code>.local</code>）。</li>
+<li>过期（<code>expires_at</code> 已过）、已撤销分享、权限不足或跨账号访问。客户端在执行涉及分享或活动的外部打开动作前，向服务端重新验证当前可用性与动作列表。</li>
+</ul>
+<h2>五、版本兼容、缓存与撤销语义</h2>
+<ul>
+<li><strong>多协议版本兼容</strong>：在卡片定义中设置主 <code>template</code>（如 Protocol v2），并在 <code>alternate_templates</code> 中提供 Protocol v1 降级模板。服务端按 <code>?protocol_version=</code> 与 <code>X-MobileCore-Card-Protocol</code> 返回客户端可解析的最高版本模板。</li>
+<li><strong>历史模板引用</strong>：请求携带 <code>?template_version=1.0.0</code> 时，服务端先检查当前版本，未命中时向历史 <code>app_versions</code> 查找兼容模板；已停用的卡片类型返回 <code>404</code> 或 <code>available: false</code>。</li>
+<li><strong>缓存策略</strong>：客户端按「账号主体 + <code>app_id</code> + <code>card_type_id</code> + <code>template_version</code> + <code>template_hash</code>」分区缓存模板，遵循 <code>cache_ttl_seconds</code>（0–86400 秒，默认 300 秒）与 <code>ETag</code>。切换账号或退出登录时清空当前账号缓存。</li>
+<li><strong>离线降级</strong>：离线时若存在已验签缓存则展示缓存模板并标注「离线缓存」；无缓存时按安全声明式回退模板展示 <code>fallback_title</code> 与基础文本，不暴露未校验动作。</li>
+</ul>
+<h2>六、开发者中心 Card Studio 操作指引</h2>
+<p>登录开发者中心后进入 **Card Studio（<code>/Developer/Cards</code>）**：</p>
+<ol>
+<li>选择你拥有的已登记应用，在 <strong>Protocol / Allowed Domains / Allowed Actions</strong> 栏配置该应用获准的自定义 URI Scheme、HTTPS 域名白名单与动作权限。</li>
+<li>新建或编辑卡片类型，通过可视化组件编辑器或 JSON 编辑器维护 <strong>Payload JSON Schema</strong> 与 <strong>Layout Template</strong>，并填写测试 Payload。</li>
+<li>实时触发服务端校验（<a href="post_api_v2_developer_apps_appId_card_types_validate.html">POST /api/v2/developer/apps/{appId}/card-types/validate</a>），查看精确错误定位、协议版本推断与兼容性提示。</li>
+<li>在双端实时预览面板切换 <strong>UWP Fluent</strong> 与 <strong>Android Material 3</strong> 的浅色 / 深色主题检查布局效果。</li>
+<li>保存为草稿版本，预览确认后执行 <strong>发布激活</strong>；如需下线某张卡片可单独执行 <strong>停用 / 启用</strong>，或在版本历史与审计日志中一键 <strong>回滚</strong> 至任意历史版本。</li>
+</ol>
+<h2>七、跨平台接入示例</h2>
+<h3>1. 服务端登记全新第三方卡片（HTTP / curl）</h3>
+<pre><code class="language-bash"># 1) 实时校验草稿（无需先写入版本）
+curl -i -X POST 'https://api.mobilecore.win/api/v2/developer/apps/acme-weather/card-types/validate' \
+  -H &quot;Authorization: Bearer $DEV_TOKEN&quot; \
+  -H 'Content-Type: application/json' \
+  --data-binary '{
+    &quot;card_type_id&quot;: &quot;weather.forecast&quot;,
+    &quot;content_type_id&quot;: &quot;weather.forecast&quot;,
+    &quot;display_name&quot;: &quot;Weather Forecast&quot;,
+    &quot;allowed_domains&quot;: [&quot;weather.acme.example&quot;],
+    &quot;allowed_actions&quot;: [&quot;open_app&quot;, &quot;open_url&quot;, &quot;copy&quot;],
+    &quot;schema&quot;: {&quot;type&quot;:&quot;object&quot;,&quot;required&quot;:[&quot;city&quot;,&quot;condition&quot;,&quot;tempC&quot;],&quot;properties&quot;:{&quot;city&quot;:{&quot;type&quot;:&quot;string&quot;,&quot;maxLength&quot;:64},&quot;condition&quot;:{&quot;type&quot;:&quot;string&quot;,&quot;maxLength&quot;:64},&quot;tempC&quot;:{&quot;type&quot;:&quot;number&quot;}}},
+    &quot;template&quot;: {&quot;template_id&quot;:&quot;acme.weather.v2&quot;,&quot;version&quot;:&quot;2.0.0&quot;,&quot;protocol_version&quot;:2,&quot;nodes&quot;:[{&quot;type&quot;:&quot;badge&quot;,&quot;field&quot;:&quot;condition&quot;,&quot;tone&quot;:&quot;accent&quot;},{&quot;type&quot;:&quot;text&quot;,&quot;field&quot;:&quot;city&quot;,&quot;style&quot;:&quot;title&quot;,&quot;max_lines&quot;:1},{&quot;type&quot;:&quot;metric&quot;,&quot;label&quot;:&quot;温度&quot;,&quot;field&quot;:&quot;tempC&quot;,&quot;unit&quot;:&quot;°C&quot;,&quot;tone&quot;:&quot;accent&quot;},{&quot;type&quot;:&quot;action&quot;,&quot;action_id&quot;:&quot;open_forecast&quot;,&quot;label&quot;:&quot;查看完整预报&quot;,&quot;style&quot;:&quot;primary&quot;,&quot;icon&quot;:&quot;open&quot;}]},
+    &quot;sample_payload&quot;: {&quot;city&quot;:&quot;武汉&quot;,&quot;condition&quot;:&quot;晴转多云&quot;,&quot;tempC&quot;:23}
+  }'
+
+# 2) 客户端按协议版本拉取模板（支持 ETag / 304）
+curl -i -X GET 'https://api.mobilecore.win/api/v2/cards/acme-weather/weather.forecast?protocol_version=2' \
+  -H &quot;Authorization: Bearer $ACCESS_TOKEN&quot; \
+  -H 'X-MobileCore-Card-Protocol: 2'
+</code></pre>
+<h3>2. MobileCore SDK（UWP / C# 通用动态构建）</h3>
+<p>无需为新卡片类型编写专用 SDK 类，直接基于服务端返回的 <code>MegaCardType</code> 构建并发布：</p>
+<pre><code class="language-csharp">var cardType = await client.GetCardTypeAsync(&quot;acme-weather&quot;, &quot;weather.forecast&quot;, protocolVersion: 2, templateVersion: null, ct);
+if (!DynamicCardProtocol.TryVerifyCardType(cardType, out var error))
+    throw new InvalidOperationException(error);
+
+var builder = DynamicCardBuilder.ForRegistration(cardType, &quot;wuhan-2026-12-26&quot;)
+    .WithPayload(p =&gt; p
+        .Set(&quot;city&quot;, &quot;武汉&quot;)
+        .Set(&quot;condition&quot;, &quot;晴转多云&quot;)
+        .Set(&quot;tempC&quot;, 23))
+    .WithFallback(&quot;武汉 · 晴转多云 23°C&quot;, &quot;https://weather.acme.example/forecast/wuhan&quot;)
+    .WithAction(&quot;open_forecast&quot;, &quot;查看完整预报&quot;, &quot;acmeweather://forecast/wuhan&quot;, kind: &quot;open_app&quot;,
+        requiresInstalledApp: true, fallbackUrl: &quot;https://weather.acme.example/forecast/wuhan&quot;);
+
+var published = await client.PublishDynamicCardShareAsync(builder, channel: &quot;draft&quot;, audience: &quot;friends&quot;, message: null, ct);
+</code></pre>
+<h3>3. Social Android（Kotlin / Jetpack Compose）</h3>
+<pre><code class="language-kotlin">val envelope = DynamicCardParser.decodeEnvelope(shareResponse = shareJson)
+if (envelope != null) {
+    DynamicCardView(
+        envelope = envelope,
+        owner = activeOwner,
+        mediaRepository = mediaRepository,
+        onFetchTemplate = viewModel::fetchCardTemplate,
+        onRevalidateShare = viewModel::revalidateShare,
+    )
+}
+</code></pre>
+<h2>八、生态卡片统一状态</h2>
+<table>
+<thead>
+<tr>
+<th>生态类型</th>
+<th>卡片 ID</th>
+<th>协议版本</th>
+<th>渲染路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MobileCore Store 应用</td>
+<td><code>store.app</code> (<code>store.app.default</code>)</td>
+<td>Card 2.1（兼容 2.0）</td>
+<td>服务端模板 + 通用动态渲染器（UWP 已移除 <code>RenderStoreCard</code>）</td>
+</tr>
+<tr>
+<td>Wish Pool 许愿池</td>
+<td><code>store.wish</code> (<code>store.wish.default</code>)</td>
+<td>Card 2.1（兼容 2.0）</td>
+<td>服务端模板 + 通用动态渲染器</td>
+</tr>
+<tr>
+<td>Maps 地点与路线（含多途经点）</td>
+<td><code>amap.place</code>、<code>amap.route</code></td>
+<td>Card 2.1 / 兼容 2.0</td>
+<td>生态卡片目录迁移 + 通用动态渲染器</td>
+</tr>
+<tr>
+<td>Voyage / Bilibili 视频、剧集、直播</td>
+<td><code>bilibili.video</code>、<code>bilibili.episode</code>、<code>bilibili.live</code></td>
+<td>Card 2.1 / 兼容 2.0</td>
+<td>生态卡片目录迁移 + 通用动态渲染器</td>
+</tr>
+<tr>
+<td>Petrichor 音乐、专辑</td>
+<td><code>petrichor.track</code>、<code>petrichor.album</code>、<code>petrichor.song</code></td>
+<td>Card 2.1 / 兼容 2.0</td>
+<td>生态卡片目录迁移 + 通用动态渲染器</td>
+</tr>
+<tr>
+<td>NovReader 书籍</td>
+<td><code>novreader.book</code></td>
+<td>Card 2.1 / 兼容旧文本</td>
+<td>生态卡片目录迁移 + 通用动态渲染器</td>
+</tr>
+<tr>
+<td>普通网页链接</td>
+<td><code>web.link</code></td>
+<td>Card 2.1 / 兼容 2.0</td>
+<td>生态卡片目录迁移 + 通用动态渲染器</td>
+</tr>
+<tr>
+<td>任意第三方应用自定义卡片</td>
+<td>开发者自定 <code>card_type_id</code></td>
+<td>Card 2.1（v1/v2 模板）</td>
+<td>零客户端更新，服务端注册即渲染</td>
+</tr>
+</tbody>
+</table></div>
+<div class="foot"><a href="scopes.html">权限矩阵</a>　<a href="transport.html">错误处理</a>　<a href="changes.html">兼容性</a>　<a href="index.html">返回首页</a></div></body></html>

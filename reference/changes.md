@@ -21,6 +21,7 @@
 | 许愿 viewer 字段 | `author.oauthSubject` 是稳定 OAuth subject，未绑定时为 `null`；`isMine` 由服务端比较当前用户与 `author.id`，匿名访问为 `false`。客户端不得用 `oauthSubject` 推断本地作者身份 |
 | 开发者认领资格 | 许愿认领要求 Developer 或 Administrator 角色，并要求 `CanManage=true` 的有效 Developer 成员资格；管理员角色本身不够。关联应用必须属于同一开发者 |
 | 商店/许愿卡片 | 已注册 `store.app`/`store.wish` Card 2.1，第一方 app ID、模板版本、哈希、payload 与动作见[第一方卡片契约](cards-store.md)。客户端仅接受固定商店域名和严格 slug/GUID，原生打开失败时回退网页 |
+| 动态卡片引擎 v2 | 新增声明式卡片协议 v2（14 种安全原生组件、5 种受控动作、协议协商 `protocol_version` / `X-MobileCore-Card-Protocol`、历史模板回溯、`ETag`/`304` 缓存、草稿实时校验、单卡片停用/启用、版本回滚、Card Studio 开发者中心与统一生态卡片目录）；保持 v1 模板、`store.app.default`（`68e4154776d6eb87`）与 `store.wish.default`（`b8d2a0b9a8271fd0`）完全向后兼容，见[动态卡片引擎指南](cards-dynamic-engine.md) |
 
 ## R4 迁移与回滚边界
 

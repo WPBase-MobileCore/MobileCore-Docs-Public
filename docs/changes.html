@@ -61,7 +61,7 @@
 </tr>
 <tr>
 <td>外部自动更新准入</td>
-<td>Curated 外部收录应用的自动更新候选在必需原作者/发布者/来源归属或许可信息不完整时失败关闭；空更新结果不等于已经是最新版本。见 <a href="https://github.com/WPBase-MobileCore/MobileCore-Platform/commit/68c2328a4dd5e8f7ac257f81936e654a1053087e">Platform <code>68c2328</code></a></td>
+<td>Curated 外部收录应用的自动更新候选在必需原作者/发布者/来源归属或许可信息不完整时失败关闭；空更新结果不等于已经是最新版本。见 [Platform <code>68c2328</code>](https://github.com/WPBase-MobileCore/MobileCore-Platform/commit/68c2328a4dd5e8f7ac257f81936e654a1053087e)</td>
 </tr>
 <tr>
 <td>许愿幂等</td>
@@ -78,6 +78,10 @@
 <tr>
 <td>商店/许愿卡片</td>
 <td>已注册 <code>store.app</code>/<code>store.wish</code> Card 2.1，第一方 app ID、模板版本、哈希、payload 与动作见<a href="cards-store.html">第一方卡片契约</a>。客户端仅接受固定商店域名和严格 slug/GUID，原生打开失败时回退网页</td>
+</tr>
+<tr>
+<td>动态卡片引擎 v2</td>
+<td>新增声明式卡片协议 v2（14 种安全原生组件、5 种受控动作、协议协商 <code>protocol_version</code> / <code>X-MobileCore-Card-Protocol</code>、历史模板回溯、<code>ETag</code>/<code>304</code> 缓存、草稿实时校验、单卡片停用/启用、版本回滚、Card Studio 开发者中心与统一生态卡片目录）；保持 v1 模板、<code>store.app.default</code>（<code>68e4154776d6eb87</code>）与 <code>store.wish.default</code>（<code>b8d2a0b9a8271fd0</code>）完全向后兼容，见<a href="cards-dynamic-engine.html">动态卡片引擎指南</a></td>
 </tr>
 </tbody>
 </table>

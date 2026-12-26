@@ -18,6 +18,10 @@ GET https://api.mobilecore.win/api/v2/cards/{appId}/{cardTypeId}
 |---|---|---|---|
 | path · appId | string | 是 | — |
 | path · cardTypeId | string | 是 | — |
+| query · protocol_version | integer | 否 | 客户端支持的最高渲染协议版本（`1` 或 `2`，默认 `1`）；用于多模板兼容协商 |
+| query · template_version | string | 否 | 请求指定历史模板版本（三段语义版本） |
+| header · X-MobileCore-Card-Protocol | integer | 否 | 未传 `protocol_version` query 时生效 |
+| header · If-None-Match | string | 否 | 匹配当前模板 `ETag` 时返回 `304 Not Modified` |
 
 
 **正文**　无
@@ -69,9 +73,15 @@ Content-Type: application/json
 | template_version | string | 是 | — |
 | template_hash | string | 是 | — |
 | template | JSON | 是 | — |
-| cache_ttl_seconds | integer | 是 | — |
+| cache_ttl_seconds | integer | 是 | 缓存有效期（0–86400 秒，默认 300）；同时输出 `ETag` 与 `Cache-Control` 响应头 |
+| protocol_version | integer | 否 | 返回模板对应的渲染协议版本（`1` 或 `2`） |
+| status | string | 否 | 卡片状态（`active` / `deprecated` / `disabled`） |
+| description | string/null | 否 | 卡片类型说明 |
+| protocol_uris | array → string | 否 | 应用获准的自定义 URI Scheme 列表 |
+| allowed_domains | array → string | 否 | 卡片动作获准的 HTTPS 域名白名单 |
+| allowed_actions | array → string | 否 | 卡片获准使用的动作类型白名单 |
 
 
-**状态**　200 OK · 401 Unauthorized · 403 Forbidden · 404 Not Found · 429 Too Many Requests
+**状态**　200 OK · 304 Not Modified · 401 Unauthorized · 403 Forbidden · 404 Not Found · 429 Too Many Requests
 
 **错误**　常见 code 包括 VALIDATION_FAILED、AUTH_REQUIRED、FORBIDDEN、NOT_FOUND。本模块还可能返回 SHARE_INVALID、SHARE_AUDIENCE_INVALID。错误体可能为空，先判断 HTTP 状态。参见[处理规则](transport.md)。
