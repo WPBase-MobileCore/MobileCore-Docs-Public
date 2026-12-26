@@ -18,6 +18,8 @@ changes are additionally documented in [reference/changes.md](reference/changes.
 
 ### Changed
 
+- Document the fail-closed attribution/license gate for curated external automatic updates
+  introduced by Platform `68c2328a4dd5e8f7ac257f81936e654a1053087e`.
 - Correct R4 Store/Wish contracts: registered Card 2.1 templates and actions, authoritative
   `isMine`/`oauthSubject`, developer claim eligibility, request-hash idempotency conflicts,
   server-side redistribution denial, Verified framework admission, and migration/rollback limits.
