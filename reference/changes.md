@@ -7,7 +7,7 @@
 | /api/v1 与 /api/v2 | 并存。v2 仍按草案兼容。没有全局废弃 v1。v2 Social 仍需 v1 执行部分好友、互动、附件和撤回操作 |
 | 字段命名 | v1 消息常用 clientMessageId，v2 使用 client_message_id。v2 的 beforeSeq、afterSeq 仍是驼峰查询名。按字段映射，读端允许未知字段 |
 | OAuth | token 与 revoke 接收 JSON。刷新会轮换，不能并发复用。用户信息含 subject 与 sub，按实际返回字段读取 |
-| 活动 | 读取单个 live 需要 activity.write 和 activity.read。共享偏好引入 revision 冲突检查。心跳可以发空对象 |
+| 活动 | 读取单个 live 支持 activity.read 或 activity.write（OR 语义；仅持 activity.write 时仅可读取本应用创建的本人活动）。共享偏好引入 revision 冲突检查与按字段级 Scope 校验（presence_enabled 需 presence.write，活动字段需 activity.write）。心跳可以发空对象；支持在注册表中独立登记带 payload_schema、default_ttl_seconds、allow_live、allow_event 的 Activity Type |
 | 商店 | 分页历史与精确历史有两种响应。目录筛选使用 minSystemVersion，详情设备筛选用 systemVersion。区分签名包和离线套件 |
 | 旧版更新 | [Social 旧更新清单](get_updates_social_json.md)是兼容入口，可能未配置。新客户端按包身份走 updates/check。没有官方删除日期 |
 | 开发者资格 | POST /api/v1/developer/applications 当前固定 403，转人工认证。不要依赖它自动批准。OAuth 登记走 v2 apps |
@@ -22,6 +22,7 @@
 | 开发者认领资格 | 许愿认领要求 Developer 或 Administrator 角色，并要求 `CanManage=true` 的有效 Developer 成员资格；管理员角色本身不够。关联应用必须属于同一开发者 |
 | 商店/许愿卡片 | 已注册 `store.app`/`store.wish` Card 2.1，第一方 app ID、模板版本、哈希、payload 与动作见[第一方卡片契约](cards-store.md)。客户端仅接受固定商店域名和严格 slug/GUID，原生打开失败时回退网页 |
 | 动态卡片引擎 v2 | 新增声明式卡片协议 v2（14 种安全原生组件、5 种受控动作、协议协商 `protocol_version` / `X-MobileCore-Card-Protocol`、历史模板回溯、`ETag`/`304` 缓存、草稿实时校验、单卡片停用/启用、版本回滚、Card Studio 开发者中心与统一生态卡片目录）；保持 v1 模板、`store.app.default`（`68e4154776d6eb87`）与 `store.wish.default`（`b8d2a0b9a8271fd0`）完全向后兼容，见[动态卡片引擎指南](cards-dynamic-engine.md) |
+| 开放平台 R3 权限矩阵与生命周期 | 补全 R3 Token Boundary 公开端点的 Scope 策略（含多 Scope OR 语义与 `PATCH /api/v2/activity/privacy/app` 字段级校验），开放需审核的只读 `social.read`（不授予任何写入、私信或账户管理能力），修复 OAuth 非安全资料编辑无故撤销用户授权的问题，新增独立 Activity Type 注册、版本前后差异对比、配额诊断及历史客户端兼容迁移 |
 
 ## R4 迁移与回滚边界
 

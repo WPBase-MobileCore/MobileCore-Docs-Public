@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Social Client Implementation Guide · MobileCore</title><link rel="stylesheet" href="site.css"></head>
 <body><div class="top"><div><a href="index.html"><b>MobileCore</b></a><a href="search.html">API 检索</a><a href="wp8.html">WP8.x</a><a href="store.html">Store</a><a href="social.html">Social</a><a href="integration.html">应用接入</a></div></div>
 <div class="page article"><div class="tag">开发者参考　/　2026.12.20</div><h1>Social Client Implementation Guide</h1>
-<p>从<a href="oauth.html">系统浏览器授权</a>和本人资料开始。用户会话类接口只有在平台允许本应用用途、用户知情并且服务端授权通过时才能启用。若没有这些条件，隐藏对应入口。通话、通讯录备注、草稿、运动和部分管理动作有更严格的策略。</p>
+<p>从<a href="oauth.html">系统浏览器授权</a>和本人资料开始。经独立审核获得 <code>social.read</code> 权限的第三方客户端可只读访问可见的动态、时间线、搜索、评论、公开资料、关注/好友关系及可见动态/头像媒体（绝不包含私信附件）；<code>social.read</code> 绝不授予发帖、编辑、删除、点赞、评论、关注、好友操作、私信/群聊、通知、通话、运动或账户管理等写入与第一方能力。若无对应授权，请隐藏相应入口。</p>
 <h2>动态和关系</h2>
 <ul>
 <li>用 <a href="get_api_v1_users_search.html">用户搜索</a> 查用户名或昵称，q 去空白后为 1–64 字符。用用户 UUID 打开资料，按 relationship 更新关注、好友申请和屏蔽状态。关注是单向动作，好友需要申请和对方接受。拒绝、取消和删除好友后重新查询，禁止从 404 推断对方屏蔽了谁。</li>

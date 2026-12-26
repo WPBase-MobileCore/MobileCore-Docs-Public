@@ -4,7 +4,7 @@
 <div class="page article"><div class="tag">开发者参考　/　2026.12.20</div><h1>Third-party App Integration Guide</h1>
 <p>用一个阅读器串联账号、活动、卡片与同步。示例标识均需替换成本应用的登记值。每一项能力都允许用户单独关闭，关闭后仍能离线阅读。</p>
 <h2>申请与隔离</h2>
-<p>按<a href="scopes.html">权限矩阵</a>登记，完成 <a href="oauth.html">PKCE</a> 后从 userinfo 读取 subject、app_id 与 consent_id。按服务源、应用和 subject 分区存储。跨设备账号关联使用 subject，授权撤销跟踪 consent_id，设备 ID 使用本应用随机 UUID。不要采集不可重置的硬件标识。</p>
+<p>在开发者中心（<code>/Developer/OAuth</code>）创建逻辑应用与 OAuth 客户端获取 <code>app-r3-*</code> 标识，按<a href="scopes.html">权限矩阵</a>申请所需 Scope 并完成独立审核。仅修改名称、图标、隐私政策或说明不会撤销现有用户授权。通过 <code>/Developer/Cards</code> 可独立注册 Activity Type（支持 <code>allow_live</code>、<code>allow_event</code>、<code>default_ttl_seconds</code> 与可选 <code>payload_schema</code>），不要求先创建卡片。完成 <a href="oauth.html">PKCE</a> 后从 userinfo 读取 subject、app_id 与 consent_id。按服务源、应用和 subject 分区存储。跨设备账号关联使用 subject，授权撤销跟踪 consent_id，设备 ID 使用本应用随机 UUID。不要采集不可重置的硬件标识。</p>
 <h2>活动、状态和个人时间线</h2>
 <ol>
 <li>读取<a href="get_api_v2_activity_privacy_app.html">当前应用共享设置</a>。账号总开关与应用偏好都满足后才能上报。<a href="patch_api_v2_activity_privacy_app.html">PATCH</a> 只发送用户更改的字段及 revision。遇 SHARING_CHANGED 重新读取，让用户确认。不能将旧快照全部覆盖回去。</li>

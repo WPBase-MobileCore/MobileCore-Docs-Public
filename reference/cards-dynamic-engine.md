@@ -6,7 +6,7 @@ MobileCore Dynamic Card Engine 允许第一方与第三方应用通过服务端 
 
 ## 一、架构与端到端闭环
 
-1. **服务端统一注册（Card Registry）**：开发者在开发者中心 Card Studio（`/Developer/Cards`）或通过 [版本登记](post_api_v2_apps_appId_versions.md) 登记 `content_types`、`card_types`（含 JSON Schema、布局模板、多协议版本兼容模板、缓存 TTL、允许域名与动作策略），通过[草稿校验](post_api_v2_developer_apps_appId_card_types_validate.md)与[预览](post_api_v2_developer_apps_appId_versions_version_card_types_cardTypeId_preview.md)后激活发布。
+1. **服务端统一注册（Card & Activity Registry）**：开发者在开发者中心「卡片与活动定义」（`/Developer/Cards`）或通过所有者鉴权的 [版本登记](post_api_v2_apps_appId_versions.md) 独立管理 `activity_types`（不要求先创建卡片）、`content_types` 与 `card_types`（含 JSON Schema、布局模板、多协议版本兼容模板、缓存 TTL、允许域名与动作策略），通过[草稿校验](post_api_v2_developer_apps_appId_card_types_validate.md)、修改前后版本差异对比与[预览](post_api_v2_developer_apps_appId_versions_version_card_types_cardTypeId_preview.md)后激活发布。注册表 3 段版本与商店安装包 4 段版本完全解耦，且版本激活不会绕过 OAuth 权限审核。
 2. **内容登记与分享**：应用调用 [PUT /api/v2/content](put_api_v2_content.md) 与 [POST /api/v2/shares](post_api_v2_shares.md) 签发带 `template_version` 与 `template_hash` 的 Card 2.1 封套，也可关联实时活动（[POST /api/v2/activities/live](post_api_v2_activities_live.md)）。
 3. **协议协商与模板分发**：客户端通过 [GET /api/v2/cards/{appId}/{cardTypeId}](get_api_v2_cards_appId_cardTypeId.md) 携带 `?protocol_version=2`（或请求头 `X-MobileCore-Card-Protocol: 2`）获取与自身兼容的模板；服务端返回 `ETag` 与 `Cache-Control: private, max-age=<ttl>`，支持 `If-None-Match` 返回 `304 Not Modified`。
 4. **客户端原生声明式渲染**：Social UWP（XAML 原生控件）与 Social Android（Jetpack Compose Material 3）按同一份模板树动态创建原生控件，严格校验 `template_hash`、节点数、嵌套深度及动作白名单；不依赖 WebView、任意 XAML/HTML/JS、表达式或反射。
@@ -84,15 +84,15 @@ MobileCore Dynamic Card Engine 允许第一方与第三方应用通过服务端 
 - **缓存策略**：客户端按「账号主体 + `app_id` + `card_type_id` + `template_version` + `template_hash`」分区缓存模板，遵循 `cache_ttl_seconds`（0–86400 秒，默认 300 秒）与 `ETag`。切换账号或退出登录时清空当前账号缓存。
 - **离线降级**：离线时若存在已验签缓存则展示缓存模板并标注「离线缓存」；无缓存时按安全声明式回退模板展示 `fallback_title` 与基础文本，不暴露未校验动作。
 
-## 六、开发者中心 Card Studio 操作指引
+## 六、开发者中心开放平台定义与 Card Studio 操作指引
 
-登录开发者中心后进入 **Card Studio（`/Developer/Cards`）**：
+登录开发者中心后进入「卡片与活动定义」（`/Developer/Cards`）：
 
-1. 选择你拥有的已登记应用，在 **Protocol / Allowed Domains / Allowed Actions** 栏配置该应用获准的自定义 URI Scheme、HTTPS 域名白名单与动作权限。
-2. 新建或编辑卡片类型，通过可视化组件编辑器或 JSON 编辑器维护 **Payload JSON Schema** 与 **Layout Template**，并填写测试 Payload。
-3. 实时触发服务端校验（[POST /api/v2/developer/apps/{appId}/card-types/validate](post_api_v2_developer_apps_appId_card_types_validate.md)），查看精确错误定位、协议版本推断与兼容性提示。
-4. 在双端实时预览面板切换 **UWP Fluent** 与 **Android Material 3** 的浅色 / 深色主题检查布局效果。
-5. 保存为草稿版本，预览确认后执行 **发布激活**；如需下线某张卡片可单独执行 **停用 / 启用**，或在版本历史与审计日志中一键 **回滚** 至任意历史版本。
+1. 在顶部选择器中选中目标 **OAuth Client ID**（`app_id`）（非商店项目 ID），查看当前注册表版本、生效/待审 Scope、有效授权人数与配额（应用数、版本数、Activity/Content/Card 数量）。
+2. **Activity Types 标签页**：独立创建或编辑 `activity_types`（含 `activity_type_id`、`display_name`、`default_ttl_seconds`、`allow_live`、`allow_event`、可选 `payload_schema` 以及可选关联的 `content_type_id`/`card_type_id`），无需先创建卡片类型；保存时严格保留既有 Content / Card 定义。
+3. **Content Types 与 Card Types 标签页**：通过可视化组件编辑器或 JSON 编辑器维护 **Payload JSON Schema**、`card.schema`、**Layout Template**、允许域名与受控动作策略，并填写测试 Payload；在双端实时预览面板切换 UWP Fluent 与 Android Material 3 浅色 / 深色主题与 Protocol v1 / v2。
+4. **JSON 导入导出与版本差异对比标签页**：导入或导出完整定义 JSON 并定位语法/路径错误，对比当前草稿与生效版本或任意两个历史版本的逐行差异及 Schema 兼容性提示。
+5. 实时触发服务端校验（[POST /api/v2/developer/apps/{appId}/card-types/validate](post_api_v2_developer_apps_appId_card_types_validate.md)）后保存为草稿或直接发布激活；如需下线某张卡片可单独执行停用 / 启用，或在版本历史与审计日志中一键回滚至任意历史版本。
 
 ## 七、跨平台接入示例
 

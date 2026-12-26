@@ -4,7 +4,7 @@
 
 ## 申请与隔离
 
-按[权限矩阵](scopes.md)登记，完成 [PKCE](oauth.md) 后从 userinfo 读取 subject、app_id 与 consent_id。按服务源、应用和 subject 分区存储。跨设备账号关联使用 subject，授权撤销跟踪 consent_id，设备 ID 使用本应用随机 UUID。不要采集不可重置的硬件标识。
+在开发者中心（`/Developer/OAuth`）创建逻辑应用与 OAuth 客户端获取 `app-r3-*` 标识，按[权限矩阵](scopes.md)申请所需 Scope 并完成独立审核。仅修改名称、图标、隐私政策或说明不会撤销现有用户授权。通过 `/Developer/Cards` 可独立注册 Activity Type（支持 `allow_live`、`allow_event`、`default_ttl_seconds` 与可选 `payload_schema`），不要求先创建卡片。完成 [PKCE](oauth.md) 后从 userinfo 读取 subject、app_id 与 consent_id。按服务源、应用和 subject 分区存储。跨设备账号关联使用 subject，授权撤销跟踪 consent_id，设备 ID 使用本应用随机 UUID。不要采集不可重置的硬件标识。
 
 ## 活动、状态和个人时间线
 

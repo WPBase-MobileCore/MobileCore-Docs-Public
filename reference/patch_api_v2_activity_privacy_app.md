@@ -8,7 +8,7 @@ PATCH https://api.mobilecore.win/api/v2/activity/privacy/app
 
 尊重账号总开关、应用授权、活动类型、受众及好友关系。历史与实时授权分开。PATCH 带最新 revision，修改状态要 presence.write，修改活动类型要 activity.write。409 SHARING_CHANGED 时重读后确认。直接修改 audience 仅限已获指定授权的应用类型。 默认全局 600 次/60 秒，write 策略每 60 秒 120 次，429 遵守 Retry-After。客户端默认不持久缓存。不保证重复提交安全，先查询结果再重试。
 
-**鉴权**　Authorization 头使用 Bearer。未声明固定范围。未声明通用分页。 兼容状态见[变更记录](changes.md)。
+**鉴权**　Authorization 头使用 Bearer。需具备 `activity.write` 或 `presence.write` 任一 Scope（OR 语义），并按字段独立校验：修改 `presence_enabled` 须含 `presence.write`，修改活动类型字段须含 `activity.write`。未声明通用分页。 兼容状态见[变更记录](changes.md)。
 
 ## 参数
 

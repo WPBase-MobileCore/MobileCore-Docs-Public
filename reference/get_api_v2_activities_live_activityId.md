@@ -8,7 +8,7 @@ GET https://api.mobilecore.win/api/v2/activities/live/{activityId}
 
 尊重账号总开关、应用授权、活动类型、受众及好友关系。历史与实时授权分开。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。
 
-**鉴权**　Authorization 头使用 Bearer。activity.write + activity.read。未声明通用分页。 兼容状态见[变更记录](changes.md)。
+**鉴权**　Authorization 头使用 Bearer。需具备 `activity.read` 或 `activity.write` 任一 Scope（OR 语义；仅持 `activity.write` 时仅可读取本应用创建的本人活动）。未声明通用分页。 兼容状态见[变更记录](changes.md)。
 
 ## 参数
 

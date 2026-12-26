@@ -8,7 +8,7 @@ GET https://api.mobilecore.win/api/v2/cards/{appId}
 
 列出指定已注册应用当前生效的所有动态卡片类型，按客户端声明的渲染协议版本返回兼容模板与安全策略（`protocol_uris`、`allowed_domains`、`allowed_actions`）。停用状态的卡片类型不包含在返回列表中。详见[动态卡片引擎指南](cards-dynamic-engine.md)。默认全局 600 次/60 秒，429 遵守 Retry-After。支持可缓存读取，读取可有限退避重试。
 
-**鉴权**　Authorization 头使用 Bearer。未声明固定范围。未声明通用分页。 兼容状态见[变更记录](changes.md)。
+**鉴权**　Authorization 头使用 Bearer。需具备 `content.share`、`activity.read` 或 `social.read` 任一 Scope（OR 语义，兼容直接用户会话）。未声明通用分页。 兼容状态见[变更记录](changes.md)。
 
 ## 参数
 

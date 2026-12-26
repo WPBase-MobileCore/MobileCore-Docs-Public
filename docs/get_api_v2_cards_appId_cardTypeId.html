@@ -6,7 +6,7 @@
 <pre><code>GET https://api.mobilecore.win/api/v2/cards/{appId}/{cardTypeId}
 </code></pre>
 <p>检查内容归属、受众、撤销和接收人。不得扩大原受众或自动执行卡片动作。R4 第一方 Store 注册 <code>mobilecore-store-uwp</code>、<code>mega-social</code>、<code>mobilecore-social-uwp</code>、<code>mobilecore-social-android</code> 的 <code>store.app</code>/<code>store.wish</code> Card 2.1 模板；版本均为 <code>1.0.0</code>，哈希与动作见<a href="cards-store.html">第一方卡片契约</a>。默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。</p>
-<p><strong>鉴权</strong>　Authorization 头使用 Bearer。未声明固定范围。未声明通用分页。 兼容状态见<a href="changes.html">变更记录</a>。</p>
+<p><strong>鉴权</strong>　Authorization 头使用 Bearer。需具备 <code>content.share</code>、<code>activity.read</code> 或 <code>social.read</code> 任一 Scope（OR 语义，兼容直接用户会话）。未声明通用分页。 兼容状态见<a href="changes.html">变更记录</a>。</p>
 <h2>参数</h2>
 <p>未列出的位置无额外业务参数。— 表示未声明固定值，允许 null 与可省略分别判断。字段必填列以绑定契约为准，条件要求见上文。</p>
 <table>
