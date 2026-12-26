@@ -6,7 +6,7 @@
 <pre><code>GET https://api.mobilecore.win/api/v2/cards/{appId}/{cardTypeId}
 </code></pre>
 <p>检查内容归属、受众、撤销和接收人。不得扩大原受众或自动执行卡片动作。R4 第一方 Store 注册 <code>mobilecore-store-uwp</code>、<code>mega-social</code>、<code>mobilecore-social-uwp</code>、<code>mobilecore-social-android</code> 的 <code>store.app</code>/<code>store.wish</code> Card 2.1 模板；版本均为 <code>1.0.0</code>，哈希与动作见<a href="cards-store.html">第一方卡片契约</a>。默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。</p>
-<p><strong>鉴权</strong>　Authorization 头使用 Bearer。未声明固定范围。未声明通用分页。 兼容状态见<a href="changes.html">变更记录</a>。</p>
+<p><strong>鉴权</strong>　Authorization 头使用 Bearer。需具备 <code>content.share</code>、<code>activity.read</code> 或 <code>social.read</code> 任一 Scope（OR 语义，兼容直接用户会话）。未声明通用分页。 兼容状态见<a href="changes.html">变更记录</a>。</p>
 <h2>参数</h2>
 <p>未列出的位置无额外业务参数。— 表示未声明固定值，允许 null 与可省略分别判断。字段必填列以绑定契约为准，条件要求见上文。</p>
 <table>
@@ -30,6 +30,30 @@
 <td>string</td>
 <td>是</td>
 <td>—</td>
+</tr>
+<tr>
+<td>query · protocol_version</td>
+<td>integer</td>
+<td>否</td>
+<td>客户端支持的最高渲染协议版本（<code>1</code> 或 <code>2</code>，默认 <code>1</code>）；用于多模板兼容协商</td>
+</tr>
+<tr>
+<td>query · template_version</td>
+<td>string</td>
+<td>否</td>
+<td>请求指定历史模板版本（三段语义版本）</td>
+</tr>
+<tr>
+<td>header · X-MobileCore-Card-Protocol</td>
+<td>integer</td>
+<td>否</td>
+<td>未传 <code>protocol_version</code> query 时生效</td>
+</tr>
+<tr>
+<td>header · If-None-Match</td>
+<td>string</td>
+<td>否</td>
+<td>匹配当前模板 <code>ETag</code> 时返回 <code>304 Not Modified</code></td>
 </tr>
 </tbody>
 </table>
@@ -129,10 +153,46 @@ Content-Type: application/json
 <td>cache_ttl_seconds</td>
 <td>integer</td>
 <td>是</td>
-<td>—</td>
+<td>缓存有效期（0–86400 秒，默认 300）；同时输出 <code>ETag</code> 与 <code>Cache-Control</code> 响应头</td>
+</tr>
+<tr>
+<td>protocol_version</td>
+<td>integer</td>
+<td>否</td>
+<td>返回模板对应的渲染协议版本（<code>1</code> 或 <code>2</code>）</td>
+</tr>
+<tr>
+<td>status</td>
+<td>string</td>
+<td>否</td>
+<td>卡片状态（<code>active</code> / <code>deprecated</code> / <code>disabled</code>）</td>
+</tr>
+<tr>
+<td>description</td>
+<td>string/null</td>
+<td>否</td>
+<td>卡片类型说明</td>
+</tr>
+<tr>
+<td>protocol_uris</td>
+<td>array → string</td>
+<td>否</td>
+<td>应用获准的自定义 URI Scheme 列表</td>
+</tr>
+<tr>
+<td>allowed_domains</td>
+<td>array → string</td>
+<td>否</td>
+<td>卡片动作获准的 HTTPS 域名白名单</td>
+</tr>
+<tr>
+<td>allowed_actions</td>
+<td>array → string</td>
+<td>否</td>
+<td>卡片获准使用的动作类型白名单</td>
 </tr>
 </tbody>
 </table>
-<p><strong>状态</strong>　200 OK · 401 Unauthorized · 403 Forbidden · 404 Not Found · 429 Too Many Requests</p>
+<p><strong>状态</strong>　200 OK · 304 Not Modified · 401 Unauthorized · 403 Forbidden · 404 Not Found · 429 Too Many Requests</p>
 <p><strong>错误</strong>　常见 code 包括 VALIDATION_FAILED、AUTH_REQUIRED、FORBIDDEN、NOT_FOUND。本模块还可能返回 SHARE_INVALID、SHARE_AUDIENCE_INVALID。错误体可能为空，先判断 HTTP 状态。参见<a href="transport.html">处理规则</a>。</p></div>
 <div class="foot"><a href="scopes.html">权限矩阵</a>　<a href="transport.html">错误处理</a>　<a href="changes.html">兼容性</a>　<a href="index.html">返回首页</a></div></body></html>

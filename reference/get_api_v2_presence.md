@@ -8,7 +8,7 @@ GET https://api.mobilecore.win/api/v2/presence
 
 状态过期或不可见时隐藏详情，不能推断用户离线。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。
 
-**鉴权**　Authorization 头使用 Bearer。未声明固定范围。未声明通用分页。 兼容状态见[变更记录](changes.md)。
+**鉴权**　Authorization 头使用 Bearer。需具备 `presence.write`、`activity.read` 或 `social.read` 任一 Scope（OR 语义，兼容直接用户会话）。未声明通用分页。 兼容状态见[变更记录](changes.md)。
 
 ## 参数
 

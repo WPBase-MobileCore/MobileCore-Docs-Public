@@ -6,7 +6,7 @@
 <pre><code>GET https://api.mobilecore.win/api/v2/activities/live/{activityId}
 </code></pre>
 <p>尊重账号总开关、应用授权、活动类型、受众及好友关系。历史与实时授权分开。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。</p>
-<p><strong>鉴权</strong>　Authorization 头使用 Bearer。activity.write + activity.read。未声明通用分页。 兼容状态见<a href="changes.html">变更记录</a>。</p>
+<p><strong>鉴权</strong>　Authorization 头使用 Bearer。需具备 <code>activity.read</code> 或 <code>activity.write</code> 任一 Scope（OR 语义；仅持 <code>activity.write</code> 时仅可读取本应用创建的本人活动）。未声明通用分页。 兼容状态见<a href="changes.html">变更记录</a>。</p>
 <h2>参数</h2>
 <p>未列出的位置无额外业务参数。— 表示未声明固定值，允许 null 与可省略分别判断。字段必填列以绑定契约为准，条件要求见上文。</p>
 <table>

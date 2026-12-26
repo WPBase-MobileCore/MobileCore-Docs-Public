@@ -1,6 +1,6 @@
 # Store 与许愿第一方卡片契约
 
-本页说明 R4 已注册的 Store Card 2.1 内容类型、模板、动作和客户端边界。契约来源为 [Platform `8b1c9c1`](https://github.com/WPBase-MobileCore/MobileCore-Platform/blob/90e95b8ec2d034bde15e7dbacfe6863675e9b45a/src/Server/MegaApp.Server/Infrastructure/Persistence/Migrations/20261226114500_AddFirstPartyStoreCards.cs) 与[模板示例](https://github.com/WPBase-MobileCore/MobileCore-Platform/blob/90e95b8ec2d034bde15e7dbacfe6863675e9b45a/src/Contracts/Examples/card-templates.store.json)。源码存在不等于已经部署；客户端仍须处理 404、旧模板和未知字段。
+本页说明 R4 已注册的 Store Card 2.1 内容类型、模板、动作和客户端边界。通用动态卡片协议（Protocol v2、14 种安全原生组件、第三方零客户端更新接入与 Card Studio 操作指南）见[动态卡片引擎与模板接入](cards-dynamic-engine.md)。契约来源为 [Platform `8b1c9c1`](https://github.com/WPBase-MobileCore/MobileCore-Platform/blob/90e95b8ec2d034bde15e7dbacfe6863675e9b45a/src/Server/MegaApp.Server/Infrastructure/Persistence/Migrations/20261226114500_AddFirstPartyStoreCards.cs) 与[模板示例](https://github.com/WPBase-MobileCore/MobileCore-Platform/blob/90e95b8ec2d034bde15e7dbacfe6863675e9b45a/src/Contracts/Examples/card-templates.store.json)。源码存在不等于已经部署；客户端仍须处理 404、旧模板和未知字段。Social UWP 与 Social Android 均已通过通用声明式渲染引擎渲染上述模板，同时严格保持 `1.0.0` 模板哈希与安全校验边界不变。
 
 ## 注册范围
 

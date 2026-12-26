@@ -25,7 +25,7 @@
 </tr>
 <tr>
 <td>活动</td>
-<td>读取单个 live 需要 activity.write 和 activity.read。共享偏好引入 revision 冲突检查。心跳可以发空对象</td>
+<td>读取单个 live 支持 activity.read 或 activity.write（OR 语义；仅持 activity.write 时仅可读取本应用创建的本人活动）。共享偏好引入 revision 冲突检查与按字段级 Scope 校验（presence_enabled 需 presence.write，活动字段需 activity.write）。心跳可以发空对象；支持在注册表中独立登记带 payload_schema、default_ttl_seconds、allow_live、allow_event 的 Activity Type</td>
 </tr>
 <tr>
 <td>商店</td>
@@ -78,6 +78,14 @@
 <tr>
 <td>商店/许愿卡片</td>
 <td>已注册 <code>store.app</code>/<code>store.wish</code> Card 2.1，第一方 app ID、模板版本、哈希、payload 与动作见<a href="cards-store.html">第一方卡片契约</a>。客户端仅接受固定商店域名和严格 slug/GUID，原生打开失败时回退网页</td>
+</tr>
+<tr>
+<td>动态卡片引擎 v2</td>
+<td>新增声明式卡片协议 v2（14 种安全原生组件、5 种受控动作、协议协商 <code>protocol_version</code> / <code>X-MobileCore-Card-Protocol</code>、历史模板回溯、<code>ETag</code>/<code>304</code> 缓存、草稿实时校验、单卡片停用/启用、版本回滚、Card Studio 开发者中心与统一生态卡片目录）；保持 v1 模板、<code>store.app.default</code>（<code>68e4154776d6eb87</code>）与 <code>store.wish.default</code>（<code>b8d2a0b9a8271fd0</code>）完全向后兼容，见<a href="cards-dynamic-engine.html">动态卡片引擎指南</a></td>
+</tr>
+<tr>
+<td>开放平台 R3 权限矩阵与生命周期</td>
+<td>补全 R3 Token Boundary 公开端点的 Scope 策略（含多 Scope OR 语义与 <code>PATCH /api/v2/activity/privacy/app</code> 字段级校验），开放需审核的只读 <code>social.read</code>（不授予任何写入、私信或账户管理能力），修复 OAuth 非安全资料编辑无故撤销用户授权的问题，新增独立 Activity Type 注册、版本前后差异对比、配额诊断及历史客户端兼容迁移</td>
 </tr>
 </tbody>
 </table>

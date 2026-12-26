@@ -8,7 +8,7 @@ GET https://api.mobilecore.win/api/v2/shares/{shareRef}
 
 检查内容归属、受众、撤销和接收人。不得扩大原受众或自动执行卡片动作。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。
 
-**鉴权**　Authorization 头使用 Bearer。未声明固定范围。未声明通用分页。 兼容状态见[变更记录](changes.md)。
+**鉴权**　Authorization 头使用 Bearer。需具备 `content.share`、`activity.read` 或 `social.read` 任一 Scope（OR 语义，兼容直接用户会话）；仍严格校验受众、所有权、屏蔽状态与接收人。未声明通用分页。 兼容状态见[变更记录](changes.md)。
 
 ## 参数
 

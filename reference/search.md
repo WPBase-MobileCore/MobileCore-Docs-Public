@@ -37,6 +37,7 @@
 - [**POST** /api/v2/social/calls/{id}/{action}](post_api_v2_social_calls_id_action.md)　变更通话状态 · 第一方专用 · Calls
 - [**GET** /api/v2/social/conversations/{id}/recalls](get_api_v2_social_conversations_id_recalls.md)　读取撤回序号 · 第一方专用 · Calls
 - [**GET** /api/v2/activity/{activityId}/content](get_api_v2_activity_activityId_content.md)　读取内容引用 · 第三方授权 · Content
+- [**GET** /api/v2/cards/{appId}](get_api_v2_cards_appId.md)　列出应用卡片类型 · 第三方授权 · Content
 - [**GET** /api/v2/cards/{appId}/{cardTypeId}](get_api_v2_cards_appId_cardTypeId.md)　读取卡片模板 · 第三方授权 · Content
 - [**DELETE** /api/v2/content](delete_api_v2_content.md)　撤销内容 · 第三方授权 · Content
 - [**POST** /api/v2/content](post_api_v2_content.md)　解析内容 · 第三方授权 · Content
@@ -72,7 +73,11 @@
 - [**POST** /api/v2/developer/apps/{appId}/revoke](post_api_v2_developer_apps_appId_revoke.md)　提交撤销 · 第三方授权 · Developer
 - [**GET** /api/v2/developer/apps/{appId}/versions](get_api_v2_developer_apps_appId_versions.md)　读取版本历史 · 第三方授权 · Developer
 - [**POST** /api/v2/developer/apps/{appId}/versions/{version}/activate](post_api_v2_developer_apps_appId_versions_version_activate.md)　提交激活版本 · 第三方授权 · Developer
+- [**POST** /api/v2/developer/apps/{appId}/versions/{version}/rollback](post_api_v2_developer_apps_appId_versions_version_rollback.md)　回滚应用注册表版本 · 第三方授权 · Developer
 - [**POST** /api/v2/developer/apps/{appId}/versions/{version}/card-types/{cardTypeId}/preview](post_api_v2_developer_apps_appId_versions_version_card_types_cardTypeId_preview.md)　提交卡片预览 · 第三方授权 · Developer
+- [**POST** /api/v2/developer/apps/{appId}/card-types/validate](post_api_v2_developer_apps_appId_card_types_validate.md)　实时校验卡片草稿 · 第三方授权 · Developer
+- [**POST** /api/v2/developer/apps/{appId}/card-types/{cardTypeId}/disable](post_api_v2_developer_apps_appId_card_types_cardTypeId_disable.md)　停用卡片类型 · 第三方授权 · Developer
+- [**POST** /api/v2/developer/apps/{appId}/card-types/{cardTypeId}/enable](post_api_v2_developer_apps_appId_card_types_cardTypeId_enable.md)　重新启用卡片类型 · 第三方授权 · Developer
 - [**GET** /.well-known/mobilecore/v1](get_well_known_mobilecore_v1.md)　读取服务发现 · 匿名公开 · Discovery
 - [**GET** /updates/social.json](get_updates_social_json.md)　读取旧版更新清单 · 旧版兼容 · Discovery
 - [**POST** /api/v1/media](post_api_v1_media.md)　提交媒体 · 用户会话 · Media

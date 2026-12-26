@@ -1895,6 +1895,94 @@
             "url": "{{api}}/api/v1/developer/ownership-claims/11111111-2222-4333-8444-555555555555/verify-github",
             "description": "第三方授权。读取原仓库 .mobilecore-claims/{nonce}.txt 并核对随机 nonce 与应用 GUID。验证通过只代表材料已核对，管理员仍会复核并决定是否转移。 审核与转移仅管理员通过 /api/v1/admin/external-apps/claims 与 /decision 处理，不属于第三方公开契约。"
           }
+        },
+        {
+          "name": "实时校验卡片草稿 · POST /api/v2/developer/apps/{appId}/card-types/validate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"card_type_id\": \"weather.forecast\",\n  \"content_type_id\": \"weather.forecast\",\n  \"display_name\": \"Weather Forecast\",\n  \"schema\": {\n    \"type\": \"object\",\n    \"required\": [\n      \"city\"\n    ],\n    \"properties\": {\n      \"city\": {\n        \"type\": \"string\"\n      }\n    }\n  },\n  \"template\": {\n    \"template_id\": \"acme.weather.v2\",\n    \"version\": \"2.0.0\",\n    \"protocol_version\": 2,\n    \"nodes\": [\n      {\n        \"type\": \"text\",\n        \"field\": \"city\",\n        \"style\": \"title\"\n      }\n    ]\n  },\n  \"sample_payload\": {\n    \"city\": \"武汉\"\n  }\n}"
+            },
+            "url": "{{api}}/api/v2/developer/apps/acme-weather/card-types/validate",
+            "description": "第三方授权。实时校验动态卡片 JSON Schema、模板与测试 Payload。"
+          }
+        },
+        {
+          "name": "回滚应用注册表版本 · POST /api/v2/developer/apps/{appId}/versions/{version}/rollback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Revert regression in forecast template\"\n}"
+            },
+            "url": "{{api}}/api/v2/developer/apps/acme-weather/versions/1.0.0/rollback",
+            "description": "第三方授权。将应用注册表回滚至历史版本并写入审计日志。"
+          }
+        },
+        {
+          "name": "停用卡片类型 · POST /api/v2/developer/apps/{appId}/card-types/{cardTypeId}/disable",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Temporarily pause weather forecast card\"\n}"
+            },
+            "url": "{{api}}/api/v2/developer/apps/acme-weather/card-types/weather.forecast/disable",
+            "description": "第三方授权。停用单个卡片类型，旧内容自动安全降级。"
+          }
+        },
+        {
+          "name": "重新启用卡片类型 · POST /api/v2/developer/apps/{appId}/card-types/{cardTypeId}/enable",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Resume weather forecast card\"\n}"
+            },
+            "url": "{{api}}/api/v2/developer/apps/acme-weather/card-types/weather.forecast/enable",
+            "description": "第三方授权。重新启用已停用的卡片类型。"
+          }
         }
       ]
     },
@@ -2755,6 +2843,24 @@
             ],
             "url": "{{api}}/api/v2/shares/EXAMPLE_REF",
             "description": "第三方授权。检查内容归属、受众、撤销和接收人。不得扩大原受众或自动执行卡片动作。 默认全局 600 次/60 秒，429 遵守 Retry-After。客户端默认不持久缓存。读取可有限退避重试。"
+          }
+        },
+        {
+          "name": "列出应用卡片类型 · GET /api/v2/cards/{appId}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "X-MobileCore-Card-Protocol",
+                "value": "2"
+              }
+            ],
+            "url": "{{api}}/api/v2/cards/acme-weather?protocol_version=2",
+            "description": "第三方授权。列出已注册应用当前生效的所有动态卡片类型，按客户端协议版本协商模板。"
           }
         }
       ]
