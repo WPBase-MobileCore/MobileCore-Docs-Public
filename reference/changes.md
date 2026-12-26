@@ -16,6 +16,7 @@
 | 依赖组件与许愿池 | 新增依赖组件列表/独立解析/下载与许愿池公开、成员、开发者认领接口；分类响应增加 isDependency。依赖分类不计入应用总数。外部收录应用通过来源归属字段区分原公布者与 MobileCore 维护者 |
 | 框架签名信任 | 隐藏 Microsoft 框架在审核时仅对固定发布者、APPX、精确名称/版本/架构/SHA-256 pin、大小/系统范围均匹配且外层签名为 `Present` 的第一方零售原件提升为 `Verified`，然后才允许收录与解析。保证是精确字节与独立审核摘要匹配，不是服务端完成 Microsoft 证书链验证；已有 `Present` 行会失败关闭至重新审核，Windows 部署端仍须验证签名 |
 | 再分发授权 | `redistributionAllowed=false` 的外部应用仍显示公开元数据，但服务端不返回可分发版本、包、安装身份、更新、依赖/框架解析与下载内容；不得镜像安装包 |
+| 外部自动更新准入 | Curated 外部收录应用的自动更新候选在必需原作者/发布者/来源归属或许可信息不完整时失败关闭；空更新结果不等于已经是最新版本。见 [Platform `68c2328`](https://github.com/WPBase-MobileCore/MobileCore-Platform/commit/68c2328a4dd5e8f7ac257f81936e654a1053087e) |
 | 许愿幂等 | `Idempotency-Key` 优先，`X-Idempotency-Key` 次之，按当前作者与规范化正文哈希绑定。同键同正文返回原条目，同键不同正文返回 409 `CONFLICT`；R4 前空哈希旧行继续重放 |
 | 许愿 viewer 字段 | `author.oauthSubject` 是稳定 OAuth subject，未绑定时为 `null`；`isMine` 由服务端比较当前用户与 `author.id`，匿名访问为 `false`。客户端不得用 `oauthSubject` 推断本地作者身份 |
 | 开发者认领资格 | 许愿认领要求 Developer 或 Administrator 角色，并要求 `CanManage=true` 的有效 Developer 成员资格；管理员角色本身不够。关联应用必须属于同一开发者 |
