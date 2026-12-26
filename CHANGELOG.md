@@ -11,6 +11,11 @@ changes are additionally documented in [reference/changes.md](reference/changes.
 - Call the pinned organization documentation workflow alongside the existing verify
   job while retaining the real build, OpenAPI validation, and generated-diff steps.
 
+### Added
+
+- Document Store dependency listing/independent resolution/download, Wish Pool public/member endpoints, developer ownership claim endpoints, store.app/store.wish cards, and category `isDependency`.
+- Regenerate the offline HTML after adding the new OpenAPI operations and Postman examples.
+
 ### Changed
 
 - Expand README with badges, build/test instructions, support scope, publishing,

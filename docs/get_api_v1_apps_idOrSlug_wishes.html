@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>读取应用相关许愿 · MobileCore</title><link rel="stylesheet" href="site.css"></head>
+<body><div class="top"><div><a href="index.html"><b>MobileCore</b></a><a href="search.html">API 检索</a><a href="wp8.html">WP8.x</a><a href="store.html">Store</a><a href="social.html">Social</a><a href="integration.html">应用接入</a></div></div>
+<div class="page article"><div class="tag">开发者参考　/　2026.12.20</div><h1>读取应用相关许愿</h1>
+<p><strong>Wishes · 匿名公开 · v1</strong></p>
+<pre><code>GET https://api.mobilecore.win/api/v1/apps/{idOrSlug}/wishes
+</code></pre>
+<p>读取与公开普通应用关联的许愿。 返回关联到已公开普通应用（不含依赖分类或隐藏框架）的公开许愿，最多 20 条。</p>
+<p><strong>鉴权</strong>　无需资源访问令牌。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>位置</th>
+<th>必填</th>
+<th>类型</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>idOrSlug</td>
+<td>path</td>
+<td>是</td>
+<td>string (uuid)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>limit</td>
+<td>query</td>
+<td>否</td>
+<td>integer</td>
+<td>默认 6，最小 1，最大 20</td>
+</tr>
+</tbody>
+</table>
+<p><strong>正文</strong>　无</p>
+<h2>HTTP 与 curl</h2>
+<p>示例为合成数据，请替换标识、令牌与时间。写操作只在获准的测试环境运行。</p>
+<pre><code class="language-http">GET /api/v1/apps/{idOrSlug}/wishes HTTP/1.1
+Host: api.mobilecore.win
+
+</code></pre>
+<pre><code class="language-bash">curl -i -X GET '/api/v1/apps/example-app/wishes?limit=6'
+</code></pre>
+<h2>响应</h2>
+<p><strong>状态</strong>　200 · 404 · 429</p>
+<pre><code class="language-http">HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: &quot;11111111-2222-4333-8444-555555555555&quot;,
+      &quot;title&quot;: &quot;请求上架示例应用&quot;,
+      &quot;description&quot;: &quot;希望 MobileCore 收录并上架一款适合 Windows 10 Mobile 的示例应用。&quot;,
+      &quot;requestType&quot;: &quot;ListExisting&quot;,
+      &quot;requestTypeLabel&quot;: &quot;请求收录已有应用&quot;,
+      &quot;categorySlug&quot;: &quot;tools&quot;,
+      &quot;categoryName&quot;: &quot;工具&quot;,
+      &quot;targetPlatforms&quot;: [
+        &quot;windows-10-mobile&quot;,
+        &quot;android&quot;
+      ],
+      &quot;sourceUrl&quot;: &quot;https://example.invalid/app&quot;,
+      &quot;githubRepo&quot;: &quot;example/demo-app&quot;,
+      &quot;author&quot;: {
+        &quot;id&quot;: &quot;22222222-2222-4222-8222-222222222222&quot;,
+        &quot;displayName&quot;: &quot;示例用户&quot;,
+        &quot;username&quot;: &quot;example-user&quot;,
+        &quot;avatarUrl&quot;: &quot;&quot;
+      },
+      &quot;createdAtUtc&quot;: &quot;2026-12-26T00:00:00Z&quot;,
+      &quot;updatedAtUtc&quot;: &quot;2026-12-26T00:00:00Z&quot;,
+      &quot;status&quot;: &quot;Claimed&quot;,
+      &quot;statusLabel&quot;: &quot;已认领&quot;,
+      &quot;likeCount&quot;: 2,
+      &quot;likedByMe&quot;: false,
+      &quot;linkedApplication&quot;: {
+        &quot;id&quot;: &quot;33333333-3333-4333-8333-333333333333&quot;,
+        &quot;slug&quot;: &quot;example-app&quot;,
+        &quot;name&quot;: &quot;Example App&quot;,
+        &quot;iconUrl&quot;: null,
+        &quot;status&quot;: &quot;Published&quot;,
+        &quot;developerName&quot;: &quot;Example Developer&quot;
+      },
+      &quot;claimedByDeveloperName&quot;: &quot;Example Developer&quot;,
+      &quot;claimedByUsername&quot;: &quot;example-developer&quot;,
+      &quot;claimNote&quot;: &quot;计划在下次更新上架。&quot;,
+      &quot;isHidden&quot;: false,
+      &quot;mergedIntoWishId&quot;: null,
+      &quot;deletedAtUtc&quot;: null,
+      &quot;events&quot;: [
+        {
+          &quot;id&quot;: &quot;33333333-3333-4333-8333-333333333333&quot;,
+          &quot;eventType&quot;: &quot;wish.created&quot;,
+          &quot;fromStatus&quot;: null,
+          &quot;toStatus&quot;: &quot;Pending&quot;,
+          &quot;note&quot;: &quot;发布许愿&quot;,
+          &quot;actorName&quot;: &quot;示例用户&quot;,
+          &quot;createdAtUtc&quot;: &quot;2026-12-26T00:00:00Z&quot;
+        }
+      ],
+      &quot;adminNote&quot;: &quot;&quot;
+    }
+  ]
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>items</td>
+<td>array</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].title</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].description</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].requestType</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].requestTypeLabel</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].categorySlug</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].categoryName</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].targetPlatforms</td>
+<td>array</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].sourceUrl</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].githubRepo</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].author</td>
+<td>object</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].author.id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].author.displayName</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].author.username</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].author.avatarUrl</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].createdAtUtc</td>
+<td>string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].updatedAtUtc</td>
+<td>string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].status</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].statusLabel</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].likeCount</td>
+<td>integer</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].likedByMe</td>
+<td>boolean</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].linkedApplication</td>
+<td>object</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].linkedApplication.id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].linkedApplication.slug</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].linkedApplication.name</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].linkedApplication.iconUrl</td>
+<td>null</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].linkedApplication.status</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].linkedApplication.developerName</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].claimedByDeveloperName</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].claimedByUsername</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].claimNote</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].isHidden</td>
+<td>boolean</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].mergedIntoWishId</td>
+<td>null</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].deletedAtUtc</td>
+<td>null</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].events</td>
+<td>array</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].events[].id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].events[].eventType</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].events[].fromStatus</td>
+<td>null</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].events[].toStatus</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].events[].note</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].events[].actorName</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].events[].createdAtUtc</td>
+<td>string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>items[].adminNote</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>错误</strong>　常见 code 包括 VALIDATION_FAILED、AUTH_REQUIRED、FORBIDDEN、NOT_FOUND、CONFLICT、FRAMEWORK_SOURCE_UNVERIFIED。错误体可能为空，先判断 HTTP 状态。参见<a href="transport.html">处理规则</a>。</p></div>
+<div class="foot"><a href="scopes.html">权限矩阵</a>　<a href="transport.html">错误处理</a>　<a href="changes.html">兼容性</a>　<a href="index.html">返回首页</a></div></body></html>

@@ -1,0 +1,43 @@
+# 删除我的许愿
+
+**Wishes · 第三方授权 · v1**
+
+~~~
+DELETE https://api.mobilecore.win/api/v1/wishes/{id}
+~~~
+
+发布者删除待处理或已关注的许愿。 仅发布者本人可删除待处理或已关注的许愿；进入认领或开发流程后需联系管理员处理。
+
+**鉴权**　需要 Bearer 令牌或对应登录会话；写操作还需满足角色与服务端策略。
+
+## 参数
+
+| 参数 | 位置 | 必填 | 类型 | 默认值与约束 |
+|---|---|---|---|---|
+| id | path | 是 | string (uuid) | — |
+
+**正文**　无
+
+## HTTP 与 curl
+
+示例为合成数据，请替换标识、令牌与时间。写操作只在获准的测试环境运行。
+
+~~~http
+DELETE /api/v1/wishes/{id} HTTP/1.1
+Host: api.mobilecore.win
+Authorization: Bearer $TOKEN
+
+~~~
+
+~~~bash
+curl -i -X DELETE '/api/v1/wishes/11111111-2222-4333-8444-555555555555' \
+  -H 'Authorization: Bearer $TOKEN'
+~~~
+
+## 响应
+
+**状态**　204 · 401 · 403 · 404 · 409 · 429
+
+HTTP/1.1 204 No Content
+
+**错误**　常见 code 包括 VALIDATION_FAILED、AUTH_REQUIRED、FORBIDDEN、NOT_FOUND、CONFLICT、FRAMEWORK_SOURCE_UNVERIFIED。错误体可能为空，先判断 HTTP 状态。参见[处理规则](transport.md)。

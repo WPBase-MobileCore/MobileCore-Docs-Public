@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>验证 GitHub 认领文件 · MobileCore</title><link rel="stylesheet" href="site.css"></head>
+<body><div class="top"><div><a href="index.html"><b>MobileCore</b></a><a href="search.html">API 检索</a><a href="wp8.html">WP8.x</a><a href="store.html">Store</a><a href="social.html">Social</a><a href="integration.html">应用接入</a></div></div>
+<div class="page article"><div class="tag">开发者参考　/　2026.12.20</div><h1>验证 GitHub 认领文件</h1>
+<p><strong>Developer · 第三方授权 · v1</strong></p>
+<pre><code>POST https://api.mobilecore.win/api/v1/developer/ownership-claims/{id}/verify-github
+</code></pre>
+<p>验证原仓库中的随机 nonce 认领文件；管理员仍会复核。 读取原仓库 .mobilecore-claims/{nonce}.txt 并核对随机 nonce 与应用 GUID。验证通过只代表材料已核对，管理员仍会复核并决定是否转移。</p>
+<p><strong>鉴权</strong>　需要 Bearer 令牌或对应登录会话；写操作还需满足角色与服务端策略。</p>
+<h2>参数</h2>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>位置</th>
+<th>必填</th>
+<th>类型</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>path</td>
+<td>是</td>
+<td>string (uuid)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>正文</strong>　无</p>
+<h2>HTTP 与 curl</h2>
+<p>示例为合成数据，请替换标识、令牌与时间。写操作只在获准的测试环境运行。</p>
+<pre><code class="language-http">POST /api/v1/developer/ownership-claims/{id}/verify-github HTTP/1.1
+Host: api.mobilecore.win
+Authorization: Bearer $TOKEN
+
+</code></pre>
+<pre><code class="language-bash">curl -i -X POST '/api/v1/developer/ownership-claims/11111111-2222-4333-8444-555555555555/verify-github' \
+  -H 'Authorization: Bearer $TOKEN'
+</code></pre>
+<h2>响应</h2>
+<p><strong>状态</strong>　200 · 401 · 403 · 404 · 409 · 429</p>
+<pre><code class="language-http">HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  &quot;claim&quot;: {
+    &quot;id&quot;: &quot;11111111-2222-4333-8444-555555555555&quot;,
+    &quot;applicationId&quot;: &quot;22222222-2222-4222-8222-222222222222&quot;,
+    &quot;claimantUserId&quot;: &quot;33333333-3333-4333-8333-333333333333&quot;,
+    &quot;claimantName&quot;: &quot;示例开发者&quot;,
+    &quot;claimantUsername&quot;: &quot;example-developer&quot;,
+    &quot;proofSummary&quot;: &quot;我是该仓库的维护者，并附上发布记录。&quot;,
+    &quot;proofUrl&quot;: &quot;https://example.invalid/proof&quot;,
+    &quot;githubRepo&quot;: &quot;example/demo-app&quot;,
+    &quot;verificationNonce&quot;: &quot;example-nonce-123456&quot;,
+    &quot;githubVerified&quot;: false,
+    &quot;githubProofUrl&quot;: &quot;&quot;,
+    &quot;status&quot;: &quot;Pending&quot;,
+    &quot;reviewNote&quot;: &quot;&quot;,
+    &quot;reviewerName&quot;: &quot;&quot;,
+    &quot;createdAtUtc&quot;: &quot;2026-12-26T00:00:00Z&quot;,
+    &quot;reviewedAtUtc&quot;: null,
+    &quot;transferredAtUtc&quot;: null
+  }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认值与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>claim</td>
+<td>object</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>claim.id</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>claim.applicationId</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>claim.claimantUserId</td>
+<td>string (uuid)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>claim.claimantName</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>claim.claimantUsername</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>claim.proofSummary</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>claim.proofUrl</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>claim.githubRepo</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>claim.verificationNonce</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>claim.githubVerified</td>
+<td>boolean</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>claim.githubProofUrl</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>claim.status</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>claim.reviewNote</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>claim.reviewerName</td>
+<td>string</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>claim.createdAtUtc</td>
+<td>string (date-time)</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>claim.reviewedAtUtc</td>
+<td>null</td>
+<td>是</td>
+<td>—</td>
+</tr>
+<tr>
+<td>claim.transferredAtUtc</td>
+<td>null</td>
+<td>是</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>错误</strong>　常见 code 包括 VALIDATION_FAILED、AUTH_REQUIRED、FORBIDDEN、NOT_FOUND、CONFLICT、FRAMEWORK_SOURCE_UNVERIFIED。错误体可能为空，先判断 HTTP 状态。参见<a href="transport.html">处理规则</a>。</p></div>
+<div class="foot"><a href="scopes.html">权限矩阵</a>　<a href="transport.html">错误处理</a>　<a href="changes.html">兼容性</a>　<a href="index.html">返回首页</a></div></body></html>
